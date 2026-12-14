@@ -59,6 +59,7 @@ try{
   await cf.getByRole("button",{name:"候補を絞り込む"}).click();
   assert.equal(await page.locator("#coin-table tbody tr:visible").count(),1);
   assert.equal(await page.locator("#coin-table tbody tr:visible").getAttribute("data-coin"),"5-diet");
+  assert.match(await page.locator("#coin-table tbody tr:visible .coin-year-result").innerText(),/179,692/);
   assert.equal(await page.locator("[data-photo-coin]:visible").count(),1);
   await page.route("https://www.mof.go.jp/policy/currency/coin/general_coin/images/**",r=>r.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144"><rect width="144" height="144" fill="gray"/></svg>'}));
   await page.locator("[data-photo-coin]:visible summary").click();

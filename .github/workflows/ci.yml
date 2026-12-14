@@ -33,6 +33,10 @@ jobs:
         if: always()
         run: node scripts/aerial-live-probe.mjs
         continue-on-error: true
+      - name: Verify official coin photos (one-time transport check)
+        if: always() && github.event_name == 'push' && contains(github.event.head_commit.message, 'coin mintage')
+        run: node scripts/coin-live-probe.mjs
+        continue-on-error: true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

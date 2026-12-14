@@ -20,9 +20,16 @@
   ],
   "differentiation": "Photo links and comparison, exact known zero-production exceptions, optional era, structured dimensions, printable collection ledger; not a market appraisal.",
   "pending": [
-    "latest CI incl browser fixture",
-    "actual in-site screenshot and external image rendering",
-    "full mintage database not implemented; disclosed partial coverage",
+    "latest CI incl full dataset regression and browser checks",
+    "official image live transport probe and site visual review",
     "SEO indexing and deployment unverified"
-  ]
+  ],
+  "mintage": {
+    "source": "https://www.mint.go.jp/media/2025/02/nenmeibetsu_r6.pdf",
+    "verified": "PDF screenshots pp.1–2; 79 year inscriptions × 15 categories, all row and column totals agree",
+    "grandTotalThousands": 129534916,
+    "scope": "1948–2024, 2025+ no mintage values",
+    "dash": null,
+    "zero": 0
+  }
 }

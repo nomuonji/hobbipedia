@@ -1,7 +1,5 @@
-// Japan Mint, year-inscribed coin production (through 2023), pp.1–2.
-// A zero means the source's thousand-coin rounded figure is zero; it is not a counterfeit judgment.
-export const mintageSource="https://www.mint.go.jp/media/2024/02/nenmeibetsu_r5.pdf";
-export const exceptions={"5-kaisho":[1954,1955,1956],"10-ridged":[1956],"100-rice":[1962],"1-al":[1968]};
+import {mintageFor,mintageRecords,mintageIds} from "./coin-mintage.mjs";
+export {mintageSource} from "./coin-mintage.mjs";
 const eras={showa:[1926,1989],heisei:[1989,2019],reiwa:[2019,9999]};
 export function matchCoin(r,{value="",hole="",year="",era=""}={}){
  const y=year===""?null:Number(year);
@@ -9,8 +7,8 @@ export function matchCoin(r,{value="",hole="",year="",era=""}={}){
  if(hole!==""&&String(r.hole)!==String(hole))return false;
  if(y!==null&&(!Number.isInteger(y)||y<1948||y<Number(r.start)||y>Number(r.end??9999)))return false;
  if(y!==null&&era&&(!eras[era]||y<eras[era][0]||y>eras[era][1]))return false;
- if(y!==null&&(exceptions[r.id]??[]).includes(y))return false;
- if(y===1989&&era==="showa"&&["50-current","100-current"].includes(r.id))return false;
+ if(y!==null&&y<=2024)return mintageFor(r.id,y,era).some(x=>x.thousands!==null&&x.thousands>0);
+ if(y===null&&era){const i=mintageIds.indexOf(r.id);return mintageRecords.some(x=>x.era===era&&x.v[i]>0)||(era==="reiwa"&&Number(r.end??9999)>2024); }
  return true;
 }
 export const examples=[
