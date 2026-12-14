@@ -11,7 +11,7 @@ export const resources=[
 ["coins-museum","貨幣博物館","日本銀行金融研究所","https://www.imes.boj.or.jp/cm/","鑑賞・資料","coins local-history","貨幣の歴史や展示について調べる。","発行時代や意匠の背景を知る。所蔵品の鑑賞と市場価格の判断は区別する。"],
 ["shogi-basics","将棋とは？","日本将棋連盟","https://www.shogi.or.jp/knowledge/about/","入門","shogi","将棋の基本を学ぶ公式案内。","駒の動きと基本ルールから確認する。"],
 ["shogi-school","将棋教室","日本将棋連盟","https://www.shogi.or.jp/school/","体験","shogi","教室・講座の情報を探す。","対象年齢・開催地・参加条件を個別に確認する。"],
-["bonsai-academy","さいたま国際盆栽アカデミー","大宮盆栽美術館","https://www.bonsai-art-museum.jp/ja/post-2115/","体験","bonsai","盆栽を体系的に学ぶ公的な学習プログラムの案内。","過年度の情報も含まれるため、次回募集の有無・日程を最新案内で確認する。"],
+["bonsai-academy","さいたま国際盆栽アカデミー","大宮盆栽美術館","https://www.bonsai-art-museum.jp/ja/academy/","体験","bonsai","盆栽を体系的に学ぶ公的な学習プログラムの案内。","目的・カリキュラムを読み、新着情報から募集の有無・日程を確認する。"],
 ["maff-seeds","種苗法に関する一般的な質問","農林水産省","https://www.maff.go.jp/j/kanbo/tizai/brand/syubyo_top/faq.html","利用条件","vegetables orchids","種苗の増殖・譲渡などに関する公式FAQ。","栽培の技術指導とは別の資料。登録品種の取扱いなど、必要な条件を確認する。"]
 ].map(([id,name,provider,url,type,ids,description,next])=>({id,name,provider,url,type,hobbyIds:ids.split(" "),description,next,checkedAt:"2026-12-14",relationship:"independent"}));
 export const resourcesFor=id=>resources.filter(r=>r.hobbyIds.includes(id));
