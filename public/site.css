@@ -394,3 +394,24 @@ main .home-features.digest{display:block}
  .more-ideas{margin-top:8px}
 }
 .outings .choose-hint{font-size:.94rem;color:var(--muted);margin-top:4px;line-height:1.5;text-wrap:balance}.today h2{text-wrap:pretty}.today p{line-break:strict}
+
+/* Evidence-first field guide */
+.aerial-feature .guide-copy{max-width:900px}
+.aerial-feature .aerial-table{overflow-x:auto;max-width:100%;border:1px solid #b9b7a8;border-radius:4px}
+.aerial-feature table{border-collapse:collapse;width:100%;min-width:640px;font-size:1rem;line-height:1.65}
+.aerial-feature th,.aerial-feature td{padding:.85rem;text-align:left;border-bottom:1px solid #d8d4c7;vertical-align:top}
+.aerial-feature thead th{background:#e7ebdf;color:#263e31}
+.aerial-feature tbody th{font-weight:700;background:#f4f1e8}
+.aerial-feature caption{text-align:left;padding:.7rem;font-weight:600}
+.aerial-case{padding:1.2rem 1.4rem;margin:1.4rem 0;border:1px solid #c5c2b5;border-left:4px solid #60785f;background:#f8f6ee}
+.aerial-feature .aerial-case dt,.aerial-feature .aerial-faq dt{font-weight:700;color:#263e31;margin:1rem 0 .3rem}
+.aerial-feature .aerial-case dd,.aerial-feature .aerial-faq dd{margin:0 0 .8rem}
+.aerial-feature .aerial-steps{padding-left:1.5rem}
+.aerial-feature .aerial-steps li{padding:.3rem 0 .6rem}
+.aerial-sheet{border:1px solid #b9b7a8;padding:1.2rem;margin:1.5rem 0;background:#fcfaf3}
+.aerial-sheet dl{margin:1.4rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.aerial-sheet dt{font-weight:600}
+.aerial-sheet dd{margin:0;min-height:2.5rem;border-bottom:1px dotted #727668}
+.aerial-sources a,.aerial-case a{overflow-wrap:anywhere}
+@media(max-width:600px){.aerial-sheet dl{grid-template-columns:1fr}.aerial-case,.aerial-sheet{padding:1rem}.aerial-feature table{font-size:.95rem}}
+@media print{body:has(.aerial-feature) header,body:has(.aerial-feature) footer,body:has(.aerial-feature) .breadcrumb,body:has(.aerial-feature) .guide-toc,body:has(.aerial-feature) .aerial-sheet .btn{display:none!important}.aerial-case,.aerial-sheet{break-inside:avoid}.aerial-table{overflow:visible}.aerial-feature table{min-width:0;font-size:9pt}}

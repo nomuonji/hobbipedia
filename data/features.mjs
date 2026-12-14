@@ -1,3 +1,4 @@
+import {aerialPhotoGuide} from "./aerial-photo-guide.mjs";
 // Original editorial decision guides. Scenarios and schedules are examples, not surveys or guarantees.
 export const features=[
 {id:"after-retirement",title:"定年後の趣味の選び方｜退職後の一週間をつくる8つの候補",lead:"肩書きが変わっても、自分の時間まで空白にする必要はない。定年後の趣味は、活動の種類より先に、どんな一週間を過ごしたいかから考えたい。",thesis:"毎日の小さな楽しみと、週に一度の外出・交流を別々に選ぶ。",sections:[
@@ -49,4 +50,6 @@ cases:[["公開資料から","oldmaps","classics"],["手持ちの道具から","
 ["予定を固定する必要があるか確認する","植物の水やりのように日常の管理が必要な趣味、散歩のように日程を動かしやすい趣味、教室のように開催日時が決まるものがあります。一人で始めても、管理の自由度には違いがあります。"],
 ["安全とプライバシーは自分のペースとは別に考える","外出時は天候、道、帰宅手段を確認し、立入禁止区域や撮影の許可に配慮します。オンラインで記録を公開するときは、住所や詳細な行動予定などを不用意に載せないようにしましょう。"]],
 cases:[["静かに手を動かす","watercolor","haiku"],["一人で知識を深める","classics","local-history"],["好きな日に観察する","oldmaps","birdwatching"]],action:"一人で完結する体験を一つ選び、必要なら後から交流を追加する。",ids:["watercolor","haiku","classics","local-history","oldmaps","birdwatching"],sourceIds:["aozora","gsi-maps","wbsj-intro"]}
+,
+aerialPhotoGuide
 ];
