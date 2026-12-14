@@ -12,13 +12,18 @@ try{
  for(const width of [320,390,768,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
-  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
+  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);
    assert.ok(await page.locator("h1").isVisible(),path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+" "+path+" horizontal overflow");
    if(path==="/"){const lines=await page.locator(".hero h1 span").evaluateAll(nodes=>nodes.map(n=>({width:n.scrollWidth,client:n.clientWidth,height:n.getBoundingClientRect().height,line:parseFloat(getComputedStyle(n).lineHeight)})));assert.equal(lines.length,2);for(const line of lines){assert.ok(line.width<=line.client+1,width+" hero text overflow");assert.ok(line.height<=line.line+1,width+" hero unexpected line wrap");}}
    const ids=await page.locator("[id]").evaluateAll(nodes=>nodes.map(n=>n.id));assert.equal(new Set(ids).size,ids.length,path+" duplicate IDs");
   }
+  await page.goto(origin+"/hobbies/oldmaps/");
+  assert.ok(await page.locator('#resources a[href="https://service.gsi.go.jp/map-photos/app/"]').isVisible());
+  await page.goto(origin+"/");
+  await page.keyboard.press("Tab");assert.equal(await page.evaluate(()=>document.activeElement.className),"skip");
+  await page.keyboard.press("Enter");assert.equal(await page.evaluate(()=>document.activeElement.id),"main");
   await page.goto(origin+"/hobbies/birdwatching/");
   await page.locator('#equipment a[href="/equipment/binoculars/"]').click();
   assert.equal(new URL(page.url()).pathname,"/equipment/binoculars/");

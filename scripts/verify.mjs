@@ -11,7 +11,7 @@ assert.equal(pages.size,manifest.length);assert.equal(new Set(manifest.map(p=>p.
 const titles=new Set(),descs=new Set(),indexed=[];
 for(const p of manifest){
  const html=pages.get(p.path);assert.ok(html,p.path);
- assert.match(html,/<html lang="ja">/);assert.equal((html.match(/<h1[ >]/g)||[]).length,1,p.path);assert.match(html,/<main id="main">/);
+ assert.match(html,/<html lang="ja">/);assert.equal((html.match(/<h1[ >]/g)||[]).length,1,p.path);assert.match(html,/<main\b[^>]*\bid="main"[^>]*>/);
  assert.ok(p.title&&p.description);assert.ok(!titles.has(p.title),"duplicate title "+p.title);titles.add(p.title);
  if(p.indexed){assert.ok(origin);assert.ok(!descs.has(p.description),"duplicate indexed description "+p.path);descs.add(p.description);indexed.push(origin+p.path);}
  assert.ok(html.includes('<meta name="robots" content="'+(p.indexed?"index,follow":"noindex,follow")+'">'),p.path);
