@@ -1,3 +1,4 @@
+import {renderContourArticle,contourLedger,contourSamples} from "./contour-article.mjs";
 import {renderArchiveArticle,archiveCsv,archiveLedger} from "./ndl-archive-article.mjs";
 import {renderMoonArticle,moonCsv,moonLedger} from "./moonrise-article.mjs";
 import {fieldEditions,fieldOpening,fieldCard} from "./field-editions.mjs";
@@ -104,6 +105,8 @@ await copyFile("scripts/coin-mintage.mjs",join(root,"assets/coin-mintage.mjs"));
 await copyFile("data/moonrise-guide.mjs",join(root,"assets/moonrise-data.mjs"));
 await copyFile("public/moonrise-ui.mjs",join(root,"assets/moonrise-ui.mjs"));
 await copyFile("public/ndl-archive-ui.mjs",join(root,"assets/ndl-archive-ui.mjs"));
+await copyFile("public/contour-ui.mjs",join(root,"assets/contour-ui.mjs"));
+await copyFile("scripts/contour-logic.mjs",join(root,"assets/contour-logic.mjs"));
 await copyFile("scripts/ndl-archive-logic.mjs",join(root,"assets/ndl-archive-logic.mjs"));
 await copyFile("scripts/moonrise-observation.mjs",join(root,"assets/moonrise-observation.mjs"));
 await cp("public/cast",join(root,"cast"),{recursive:true});
@@ -125,6 +128,7 @@ await page("/start/","趣味の体験プラン","暮らしに合う趣味を選�
 await page("/compare/","趣味を比較","最大3つの趣味を選んで、始め方や準備を比較する。",intro("COMPARE","趣味を比較する","最大3つの趣味を並べて、違いを見てみましょう。")+'<section class="wrap section"><form id="compare-form" class="compare-form">'+[0,1,2].map(i=>'<label>趣味 '+(i+1)+'<select name="h'+i+'"><option value="">選択してください</option>'+opts(Object.fromEntries(hobbies.map(h=>[h.id,h.name])))+'</select></label>').join("")+'<button type="button" id="clear-compare" class="btn outline">選択をクリア</button></form><p id="compare-status" role="status"></p><div id="comparison" class="table-scroll" role="region" aria-label="趣味比較表" tabindex="0"></div><noscript>比較にはJavaScriptが必要です。</noscript>'+link("/discover/","趣味を探しに戻る →","more")+'</section>',{noindex:true});
 await page("/guides/","余暇の読みもの","人生の転換期や暮らしの条件に合わせた趣味の選び方。",intro("JOURNAL","余暇の読みもの","これからの時間をどう使うか、考えるための小さなガイド。")+'<div class="wrap">'+roster()+'</div>'+'<div class="wrap"><a class="read-story" href="'+story.url+'">巻頭特集　'+story.title+' →</a></div>'+section("趣味との出会い","GUIDES",guideCards()));
 for(const g of guides){
+if(g.id==="contour-reading"){await writeFile(join(root,"assets/contour-observation-ledger.csv"),contourLedger);await writeFile(join(root,"assets/contour-profile-examples.csv"),contourSamples);await page("/guides/"+g.id+"/",g.title,g.lead,fieldOpening(g,guideVoice)+renderContourArticle(),{noindex:true});continue;}
 if(g.id==="ndl-digital-archive"){await writeFile(join(root,"assets/ndl-material-examples.csv"),archiveCsv);await writeFile(join(root,"assets/ndl-research-ledger.csv"),archiveLedger);await page("/guides/"+g.id+"/",g.title,g.lead,fieldOpening(g,guideVoice)+renderArchiveArticle(),{noindex:true});continue;}
 if(g.id==="moonrise-direction"){await writeFile(join(root,"assets/moonrise-2026-12.csv"),moonCsv);await writeFile(join(root,"assets/moon-observation-ledger.csv"),moonLedger);await page("/guides/"+g.id+"/",g.title,g.lead,fieldOpening(g,guideVoice)+renderMoonArticle(),{noindex:true});continue;}
 if(g.id==="showa-coin-catalog"){await writeFile(join(root,"assets/showa-coin-catalog.csv"),coinCsv);await writeFile(join(root,"assets/coin-collection-ledger.csv"),ledgerCsv);await writeFile(join(root,"assets/coin-mintage-1948-2024.csv"),mintageCsv);await page("/guides/"+g.id+"/",g.title,g.lead,fieldOpening(g,guideVoice)+renderCoinArticle(),{noindex:true});continue;}

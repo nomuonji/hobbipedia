@@ -24,5 +24,12 @@
     "No verified search hit counts for generated queries",
     "Images transport probe and latest browser visual QA pending",
     "Noindex retained; no actual commissioned quote"
-  ]
+  ],
+  "editorialDecision": {
+    "result": "editorial_target_met",
+    "date": "2026-12-14",
+    "basis": "CI 49311406312 success, 60 accessibility views zero automated violations; earlier run 49311275375 image transport 5/5; access aid and research terms tested",
+    "publication": "noindex retained pending production visual QA",
+    "price": "internal target only"
+  }
 }

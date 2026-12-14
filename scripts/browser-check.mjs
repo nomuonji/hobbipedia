@@ -15,7 +15,7 @@ try{
   // Keep external-image fixtures active from the first navigation; lazy decoding is checked separately.
   await page.route(/^https:\/\/dl\.ndl\.go\.jp\/api\/iiif\//,r=>r.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="gray"/></svg>'}));
 
-  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/guides/historical-aerial-photos/","/guides/showa-coin-catalog/","/guides/moonrise-direction/","/guides/ndl-digital-archive/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
+  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/guides/historical-aerial-photos/","/guides/showa-coin-catalog/","/guides/moonrise-direction/","/guides/ndl-digital-archive/","/guides/contour-reading/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);
    assert.ok(await page.locator("h1").isVisible(),path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+" "+path+" horizontal overflow");
@@ -52,7 +52,7 @@ try{
    const next=await page.locator(".exchange a").getAttribute("href");
    assert.ok(rooms.includes(next)&&next!==path);
   }
-  for(const [article,host] of [["historical-aerial-photos","tatsu"],["showa-coin-catalog","mame"],["moonrise-direction","rui"],["ndl-digital-archive","tatsu"]]){
+  for(const [article,host] of [["historical-aerial-photos","tatsu"],["showa-coin-catalog","mame"],["moonrise-direction","rui"],["ndl-digital-archive","tatsu"],["contour-reading","tatsu"]]){
    const url="/guides/"+article+"/";
    await page.goto(origin+url);
    assert.equal(await page.locator(".field-opening svg[role=img]").count(),1);
@@ -65,9 +65,19 @@ try{
    assert.ok(await page.locator('.room-field-editions a[href="'+url+'"]').isVisible());
   }
   await page.goto(origin+"/guides/");
-  assert.equal(await page.locator(".field-guide-card svg").count(),4);
+  assert.equal(await page.locator(".field-guide-card svg").count(),5);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 
+  await page.goto(origin+"/guides/contour-reading/");
+  const gradeForm=page.locator("#contour-grade");
+  await gradeForm.locator('[name="distance"]').fill("50");
+  await gradeForm.getByRole("button",{name:"平均勾配を確認"}).click();
+  assert.match(await gradeForm.getByRole("status").innerText(),/20.0%（上り）/);
+  await gradeForm.locator('[name="delta"]').fill("-10");
+  await gradeForm.getByRole("button",{name:"平均勾配を確認"}).click();
+  assert.match(await gradeForm.getByRole("status").innerText(),/-20.0%（下り）/);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/contour-reading-"+width+".png",fullPage:true});
   await page.goto(origin+"/guides/ndl-digital-archive/");
   assert.equal(await page.locator(".archive-specimen").count(),5);
   const ndl=page.locator("#archive-route-form");

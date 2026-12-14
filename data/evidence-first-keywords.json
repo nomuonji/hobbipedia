@@ -106,8 +106,9 @@
           "demandStatus": "measured_nonzero",
           "organicDifficulty": null,
           "priority": "validate_first",
-          "status": "stocked_not_published",
-          "artifactStatus": "not_built"
+          "status": "draft_created",
+          "artifactStatus": "implemented_pending_QA",
+          "articlePath": "/guides/contour-reading/"
         },
         {
           "keyword": "地形図 等高線",
@@ -117,8 +118,9 @@
           "demandStatus": "measured_nonzero",
           "organicDifficulty": null,
           "priority": "validate_first",
-          "status": "stocked_not_published",
-          "artifactStatus": "not_built"
+          "status": "draft_created",
+          "artifactStatus": "implemented_pending_QA",
+          "articlePath": "/guides/contour-reading/"
         },
         {
           "keyword": "旧版地形図",
@@ -139,8 +141,9 @@
           "demandStatus": "measured_nonzero",
           "organicDifficulty": null,
           "priority": "validate_first",
-          "status": "stocked_not_published",
-          "artifactStatus": "not_built"
+          "status": "draft_created",
+          "artifactStatus": "implemented_pending_QA",
+          "articlePath": "/guides/contour-reading/"
         },
         {
           "keyword": "地理院地図 距離 測定",

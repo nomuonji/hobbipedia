@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-14",
+  "article": "/guides/contour-reading/",
+  "sources": [
+    [
+      "国土地理院・主曲線",
+      "https://www.gsi.go.jp/KIDS/map-sign-tizukigou-2022-syukyokusen.htm"
+    ],
+    [
+      "国土地理院・計曲線",
+      "https://www.gsi.go.jp/KIDS/map-sign-tizukigou-2022-keikyokusen.htm"
+    ],
+    [
+      "国土地理院・地図のQ&A（Q3.3）",
+      "https://www.gsi.go.jp/kohokocho/FAQ3.html"
+    ],
+    [
+      "国土地理院・尾根と谷を読み解く",
+      "https://www.gsi.go.jp/CHIRIKYOUIKU/one_tani.html"
+    ],
+    [
+      "国土地理院・断面図の使い方",
+      "https://maps.gsi.go.jp/help/intro/kinolist/4-danmen.html"
+    ],
+    [
+      "国土地理院・土地の高さを知る",
+      "https://maps.gsi.go.jp/help/intro/school/tochi.html"
+    ],
+    [
+      "国土地理院・沼田市の事例",
+      "https://maps.gsi.go.jp/help/intro/school/gis.html"
+    ]
+  ],
+  "officialImageChecked": "https://www.gsi.go.jp/common/000220503.png",
+  "officialCase": "Numata, GSI GIS teaching example, 2015 population concentration layer",
+  "limits": [
+    "GSI point elevation API requests inaccessible in web tool; no elevation values fabricated",
+    "Numerical examples synthetic and marked",
+    "No field inspection or article visual QA",
+    "Noindex until release QA"
+  ]
+}

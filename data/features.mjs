@@ -1,3 +1,4 @@
+import {contourGuide} from "./contour-guide.mjs";
 import {ndlGuide} from "./ndl-archive-guide.mjs";
 import {moonGuide} from "./moonrise-guide.mjs";
 import {coinGuide} from "./showa-coin-guide.mjs";
@@ -57,5 +58,6 @@ cases:[["静かに手を動かす","watercolor","haiku"],["一人で知識を深
 aerialPhotoGuide,
 coinGuide,
 moonGuide,
-ndlGuide
+ndlGuide,
+contourGuide
 ];
