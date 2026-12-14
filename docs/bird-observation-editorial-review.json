@@ -61,6 +61,31 @@
       "いきものログ「使い方動画」",
       "https://ikilog.biodic.go.jp/Doga/",
       "画面操作を動画で確認する入口"
+    ],
+    [
+      "日本野鳥の会「eBirdとは？」",
+      "https://www.wbsj.org/activity/conservation/ebird/about_ebird/",
+      "eBirdとMerlinの役割、観察データと識別支援の違い"
+    ],
+    [
+      "日本野鳥の会「鳥の声をeBirdに投稿してみよう」",
+      "https://www.wbsj.org/activity/event/ebird-20261026/",
+      "2026年10月時点のMerlin音声識別の日本での対応範囲についての説明"
+    ],
+    [
+      "Merlin Bird ID（App Store）",
+      "https://apps.apple.com/jp/app/merlin-bird-id-by-cornell-lab/id773457673",
+      "日本語対応、写真・音声・質問による識別、国内向けバードパック"
+    ],
+    [
+      "Cornell Lab「BirdNET App」",
+      "https://birdnet.cornell.edu/app/",
+      "録音音声から候補を出すBirdNETの公式説明と信頼度表示"
+    ],
+    [
+      "Cornell Lab「BirdNET Live」",
+      "https://www.birds.cornell.edu/home/birdnet-live-app-ai-powered-wildlife-identification/",
+      "2026年9月公開の端末内・オフライン音声識別アプリ"
     ]
   ],
   "competitorAngle": "Search intent splits between generic birdwatching starter pages, official field-survey manuals, and the Environment Ministry's own reporting platform. The guide's differentiation is an unknown-species-safe notebook, separate visual/acoustic records, downloadable templates, and a clear pre-submission warning about deletion, image rights and location data.",
@@ -69,5 +94,11 @@
     "No login or actual report submission to Ikimono Log; the official public guide and FAQ were checked",
     "No real-user usability test",
     "Noindex retained pending CI and production publication decision"
-  ]
+  ],
+  "appResearch": {
+    "merlinJapanCoverage": "Japan Bird Society campaign page dated 2026-10-26 states sound identification covers about 40% of species in Japan; this is coverage, not accuracy.",
+    "birdnet": "Cornell Lab official BirdNET App page explains audio suggestions and confidence; BirdNET Live is a distinct 2026 offline real-time app.",
+    "ebird": "Japan Bird Society describes eBird as observation-data sharing/citizen science, distinct from automated sound identification."
+  },
+  "differentiation": "undefined Adds dated, official comparison of Merlin, BirdNET, BirdNET Live and eBird; clearly separates coverage from accuracy and identification suggestions from confirmed observations."
 }

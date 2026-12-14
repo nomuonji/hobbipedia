@@ -1,7 +1,7 @@
 export const birdGuide={
   "id": "bird-observation-log",
-  "title": "野鳥観察記録の付け方｜観察ノート・鳴き声・いきものログ",
-  "lead": "鳥の名前が分からない日も、観察は記録できます。見た姿・聞いた声・行動・場所を分けて残すノートと、環境省「いきものログ」を使うときの注意点をまとめました。",
+  "title": "野鳥観察記録の付け方｜観察ノート・鳴き声アプリ・いきものログ",
+  "lead": "鳥の名前が分からない日も、観察は記録できます。姿・声・行動を分けて残すノート、鳴き声アプリの使い分け、環境省「いきものログ」の注意点をまとめました。",
   "thesis": "種名を当てることより、いつ・どこで・何を見聞きしたかを残す。未同定は未同定のまま、後から確かめられる記録にする。",
   "sections": [
     [
@@ -149,5 +149,30 @@ export const sources=[
     "いきものログ「使い方動画」",
     "https://ikilog.biodic.go.jp/Doga/",
     "画面操作を動画で確認する入口"
+  ],
+  [
+    "日本野鳥の会「eBirdとは？」",
+    "https://www.wbsj.org/activity/conservation/ebird/about_ebird/",
+    "eBirdとMerlinの役割、観察データと識別支援の違い"
+  ],
+  [
+    "日本野鳥の会「鳥の声をeBirdに投稿してみよう」",
+    "https://www.wbsj.org/activity/event/ebird-20261026/",
+    "2026年10月時点のMerlin音声識別の日本での対応範囲についての説明"
+  ],
+  [
+    "Merlin Bird ID（App Store）",
+    "https://apps.apple.com/jp/app/merlin-bird-id-by-cornell-lab/id773457673",
+    "日本語対応、写真・音声・質問による識別、国内向けバードパック"
+  ],
+  [
+    "Cornell Lab「BirdNET App」",
+    "https://birdnet.cornell.edu/app/",
+    "録音音声から候補を出すBirdNETの公式説明と信頼度表示"
+  ],
+  [
+    "Cornell Lab「BirdNET Live」",
+    "https://www.birds.cornell.edu/home/birdnet-live-app-ai-powered-wildlife-identification/",
+    "2026年9月公開の端末内・オフライン音声識別アプリ"
   ]
 ];
