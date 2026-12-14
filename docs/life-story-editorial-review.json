@@ -2,38 +2,59 @@
   "date": "2026-12-14",
   "article": "/guides/life-story-template/",
   "host": "喫茶のマメ",
-  "sources": [
+  "primarySources": [
     [
-      "一般社団法人自分史活用推進協議会：自分年表作成と写真整理③",
-      "https://jibun-shi.org/howtomake/nenpyotophoto3/"
+      "自分史を楽しむ方法と手順",
+      "https://jibun-shi.org/howtomake/jibunshiwotanoshimuhouhou/",
+      "粗年表、素材探し、思い出の場所、書きたい箇所から始める考え方"
     ],
     [
-      "同：自分年表作成と写真整理④-3",
-      "https://jibun-shi.org/howtomake/jibunnenpyotoshasinseiri4-3/"
+      "ときめきの自分史―自分史づくりは８つのステップで",
+      "https://jibun-shi.org/howtomake/tokimekinojibunshi4/",
+      "目的・読者、形式、粗年表、素材、場所、執筆の順序"
     ],
     [
-      "国立国会図書館：年表から日記を見る",
-      "https://www.ndl.go.jp/nikki/timeline/"
+      "自分年表作成と写真整理③",
+      "https://jibun-shi.org/howtomake/nenpyotophoto3/",
+      "年月を正確にしすぎない粗年表と社会の出来事との照合"
     ],
     [
-      "警視庁：個人情報流出防止",
-      "https://www.keishicho.metro.tokyo.lg.jp/kurashi/cyber/notes/personal_info.html"
+      "自分年表作成と写真整理④-3",
+      "https://jibun-shi.org/howtomake/jibunnenpyotoshasinseiri4-3/",
+      "写真を選びコメントを付ける方法。50枚は一つの目安で必須ではない"
     ],
     [
-      "法務省：SNSは便利で怖い",
-      "https://www.moj.go.jp/seinen/chapter_06/commentary.html"
+      "自分史の様々な表現方法",
+      "https://jibun-shi.org/howtomake/jibunshi-no-samazamana-hyougenhouhou/",
+      "文章・年表・写真・映像・音声などの形式"
+    ],
+    [
+      "国立国会図書館「年表から日記を見る」",
+      "https://www.ndl.go.jp/nikki/timeline/",
+      "当時の資料を探す入口。本人の出来事を証明する資料ではない"
+    ],
+    [
+      "警視庁「個人情報流出防止」",
+      "https://www.keishicho.metro.tokyo.lg.jp/kurashi/cyber/notes/personal_info.html",
+      "写真や背景から個人・生活圏が特定される可能性"
+    ],
+    [
+      "法務省「SNSは便利で怖い」",
+      "https://www.moj.go.jp/seinen/chapter_06/commentary.html",
+      "他人の写真や私生活を本人の同意なく公開しないための注意"
     ]
   ],
-  "competitorReview": [
-    "https://jp.klang.ai/use-cases/life-story/",
-    "https://insight.pohoda.jp/guide/jibunshi-template",
-    "https://msgc.snaptools.jp/guide/life-timeline.php"
+  "serpEvidence": [
+    "https://activechoice.tv-asahi.co.jp/activity-lifestylenews/41388",
+    "https://jibun-shi.org/howtomake/tokimekinojibunshi4/",
+    "https://jibun-shi.org/howtomake/nenpyotophoto3/"
   ],
-  "difference": "Evidence-aware timeline, separates remembered events, document evidence and unresolved detail; local-only note export; free printable and CSV templates; links to historical sources.",
-  "limits": [
+  "differentiation": "一般的な自分史手順にとどめず、粗年表（自分・社会/町・人物・資料・確かさ）と写真台帳を連動。5つのCSVテンプレート、4頁印刷ワークブック、ブラウザ内のみで完結する一頁メモを用意。",
+  "visual": "Mame's existing icon and coffee-room cues (red mill, cups) integrated into topic-specific original SVG; screenshot reviewed at 390 and 1440 widths.",
+  "limitations": [
     "No interviews or usability tests with older readers",
-    "All example stories fictional",
-    "No production screenshot review or index release",
-    "Internal price benchmark not a commissioned quote"
+    "All example stories and photographs are fictional schematic examples",
+    "No commissioned quote; price benchmark is an internal editorial target",
+    "Noindex retained pending final CI and production deployment verification"
   ]
 }

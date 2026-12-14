@@ -15,7 +15,7 @@ try{
   // Keep external-image fixtures active from the first navigation; lazy decoding is checked separately.
   await page.route(/^https:\/\/dl\.ndl\.go\.jp\/api\/iiif\//,r=>r.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="gray"/></svg>'}));
 
-  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/guides/historical-aerial-photos/","/guides/showa-coin-catalog/","/guides/moonrise-direction/","/guides/ndl-digital-archive/","/guides/contour-reading/","/guides/life-story-template/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
+  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/guides/historical-aerial-photos/","/guides/showa-coin-catalog/","/guides/moonrise-direction/","/guides/ndl-digital-archive/","/guides/contour-reading/","/guides/life-story-template/","/guides/life-story-template/workbook/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);
    assert.ok(await page.locator("h1").isVisible(),path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+" "+path+" horizontal overflow");
@@ -56,6 +56,7 @@ try{
    const url="/guides/"+article+"/";
    await page.goto(origin+url);
    assert.equal(await page.locator(".field-opening svg[role=img]").count(),1);
+   if(article==="life-story-template"){assert.equal(await page.locator(".field-host-stamp img").count(),1);assert.ok(await page.locator(".field-host-stamp img").evaluate(img=>img.complete&&img.naturalWidth>0));assert.match(await page.locator(".field-host-stamp").innerText(),/喫茶のマメ/);}
    assert.ok(await page.locator(".field-opening svg").isVisible());
    assert.ok(await page.locator('.guide-voice a[href="/people/'+host+'/"]').isVisible());
    assert.ok(await page.locator(".guide-voice img").evaluate(img=>img.complete&&img.naturalWidth>0));
@@ -77,7 +78,15 @@ try{
   assert.match(await page.locator("#life-preview").innerText(),/未確認のこと.*駅名は不明/s);
   const dlPromise=page.waitForEvent("download");await life.getByRole("button",{name:"テキストを保存"}).click();assert.equal((await dlPromise).suggestedFilename(),"my-life-story.txt");
   await life.getByRole("button",{name:"入力を消す"}).click();assert.equal(await page.locator("#life-preview").innerText(),"");
-  assert.equal(await page.locator(".life-downloads a[download]").count(),4);
+  assert.equal(await page.locator(".life-downloads a[download]").count(),5);
+  assert.equal(await page.locator("#life-preview").getAttribute("role"),"region");
+  await page.goto(origin+"/guides/life-story-template/workbook/");
+  assert.equal(await page.locator(".life-print-page").count(),4);
+  assert.equal(await page.locator(".life-print-page table tbody tr").first().locator("th").innerText(),"1");
+  assert.equal(await page.locator(".life-interview-print > div").count(),8);
+  await page.locator("#life-print").click();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/life-workbook-"+width+".png",fullPage:true});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/life-story-"+width+".png",fullPage:true});
   await page.goto(origin+"/guides/contour-reading/");
