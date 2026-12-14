@@ -32,6 +32,13 @@ try{
   }
   await page.locator(".size-switch").click();
   assert.equal(await size(),normal);
+  await page.goto(origin+"/");
+  await page.locator(".issue-link").click();
+  assert.equal(new URL(page.url()).pathname,"/guides/leaf-colours/");
+  assert.equal(await page.locator(".folio .leaf-photo").evaluate(img=>img.naturalWidth>0),true);
+  await page.locator(".folio a.btn").click();
+  assert.ok(await page.locator(".opening").isVisible());
+  assert.equal(await page.locator(".detail-hero img").evaluate(img=>img.naturalWidth>0),true);
   await page.goto(origin+"/hobbies/oldmaps/#town");
   const town=page.locator("#town");
   assert.ok(await town.getByRole("img",{name:/昔。/}).isVisible());
