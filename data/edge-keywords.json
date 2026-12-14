@@ -1,0 +1,1233 @@
+{
+  "schemaVersion": 1,
+  "site": "HOBBIPEDIA",
+  "researchDate": "2026-12-14",
+  "audience": "50代以降の趣味の発見・比較・入門。年齢語の有無ではなく具体的な利用場面で判定。",
+  "existingBaseline": "data/keyword-research.json (既存10件を保持)",
+  "source": "Keywords Operator / Google Ads keyword volume proxy",
+  "geo": "Japan (2392)",
+  "language": "Japanese (1005)",
+  "batches": {
+    "A": {
+      "fetchedAt": "2026-12-14T13:10:09.423Z",
+      "requested": 50
+    },
+    "B": {
+      "fetchedAt": "2026-12-14T13:10:31.248Z",
+      "requested": 50
+    }
+  },
+  "measurementPeriod": "2025-12 through 2026-11",
+  "summary": {
+    "total": 100,
+    "measuredNonzero": 56,
+    "noHistory": 44,
+    "priorityA": 20,
+    "benchmark": 8,
+    "groups": 11
+  },
+  "methodology": [
+    "monthlyはGoogle Ads推定平均、adCompetitionは広告競合指数0–100。自然検索難易度とは異なる。",
+    "月別履歴なし・0返却は欠測扱い（null）。実際の需要ゼロとは断定しない。プロバイダーが空白を分割した表記は入力語に対応させた。",
+    "Aは編集上の優先検証仮説で上位表示保証ではない。Bは次点候補、benchmarkは広すぎる語・比較対照。検索量の合算は近似語の重複のため行わない。",
+    "一部の群で公開検索結果と一次資料・既存競合を確認。Google日本の固定条件の上位10件やドメイン強度は未取得、全語のorganicDifficultyはnull。",
+    "My Portal daishu-consumer v1.7 rev8を状況別の選択支援という設計レンズとして使用。シニア固有の消費行動の実証ではない。",
+    "公開前に検索意図・競合上位の網羅性・既存ページとのカニバリ・一次資料・独自成果物を照合。同意図は一記事へ統合。記事、URL、デプロイは今回変更しない。"
+  ],
+  "groups": [
+    {
+      "id": "retirement-transition",
+      "label": "退職後の時間・孤立・再設計",
+      "siteFit": "retirement",
+      "editorialAngle": "趣味の羅列ではなく、平日の時間割・一人で始める体験・月額費用の比較。孤独を病気扱いせず交流は任意。",
+      "sourceAndCompetitorObservations": [],
+      "serpStatus": "unverified",
+      "keywords": [
+        {
+          "keyword": "定年後 毎日 何してる",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "定年後 家にいる 夫 趣味",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "定年後 趣味がない 男性",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "退職後 暇すぎる",
+          "monthly": 50,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "A",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "定年後 友達がいない",
+          "monthly": 70,
+          "adCompetition": 1,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "A",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "老後 一人で楽しめる趣味",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "60代 趣味 お金がかからない",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "定年後 趣味 生きがい",
+          "monthly": 20,
+          "adCompetition": 6,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "A",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "定年後 暇",
+          "monthly": 40,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "定年後 無趣味",
+          "monthly": 10,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "定年後 友達",
+          "monthly": 10,
+          "adCompetition": 10,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "老後 趣味 一人",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "B",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "老後 お金のかからない趣味",
+          "monthly": 10,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        }
+      ]
+    },
+    {
+      "id": "participation",
+      "label": "教室・サークルへの初参加",
+      "siteFit": "classes",
+      "editorialAngle": "体験前の連絡例、自治体の募集ページの探し方、会費と材料費、途中参加・見学・退会の確認項目。地域ページの量産はしない。",
+      "sourceAndCompetitorObservations": [],
+      "serpStatus": "unverified",
+      "keywords": [
+        {
+          "keyword": "60代 趣味 友達作り",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "シニア サークル 一人参加",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "公民館 サークル 探し方",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "カルチャーセンター 60代 男性",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "60代 習い事 男性",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "シニア 習い事 自宅",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "座ってできる趣味 高齢者",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "高齢者 手先を使う 趣味",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "公民館 サークル",
+          "monthly": 140,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "シニア サークル",
+          "monthly": 720,
+          "adCompetition": 6,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "高齢者 趣味 室内",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "B",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "60代 習い事 女性",
+          "monthly": 50,
+          "adCompetition": 37,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        }
+      ]
+    },
+    {
+      "id": "personal-archive",
+      "label": "自分史・家系・記憶を残す",
+      "siteFit": "lifelong",
+      "editorialAngle": "写真一枚から始める自分史、聞き書き質問票、年代別年表、出力できる白紙テンプレート。個人情報・写真の公開範囲に注意。",
+      "sourceAndCompetitorObservations": [
+        {
+          "url": "https://hikari-shuppan.gsoholdings.tokyo/personal-history/jibunshi-howto-senior",
+          "note": "競合: シニア向け出版業者の手順・聞き書き導線。",
+          "observedOn": "2026-12-14"
+        },
+        {
+          "url": "https://www.jibunshisakusei.com/",
+          "note": "競合: 印刷用年表等が既にある。無料テンプレートだけでは差別化不足。",
+          "observedOn": "2026-12-14"
+        },
+        {
+          "url": "https://jp.klang.ai/use-cases/life-story/",
+          "note": "競合: 質問・Wordテンプレート・音声からの作成。",
+          "observedOn": "2026-12-14"
+        }
+      ],
+      "serpStatus": "partial_web_spot_check",
+      "keywords": [
+        {
+          "keyword": "自分史 書き方 例文",
+          "monthly": 390,
+          "adCompetition": 1,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "A",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "家系図 自分で 作り方",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "古写真 場所 特定",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "自分史 書き方",
+          "monthly": 1600,
+          "adCompetition": 6,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "benchmark",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "自分史 年表",
+          "monthly": 320,
+          "adCompetition": 14,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "自分史 ノート",
+          "monthly": 320,
+          "adCompetition": 90,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "自分史 テンプレート",
+          "monthly": 1300,
+          "adCompetition": 6,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "家系図 作り方",
+          "monthly": 1600,
+          "adCompetition": 21,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "benchmark",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "家系図 趣味",
+          "monthly": 10,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "昔の写真 整理",
+          "monthly": 110,
+          "adCompetition": 22,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "写真 自分史",
+          "monthly": 10,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        }
+      ]
+    },
+    {
+      "id": "local-history",
+      "label": "古地図・郷土史・旧街道",
+      "siteFit": "oldmaps/local-history/walking",
+      "editorialAngle": "昔の航空写真から実家や通学路を探し、散歩の観察記録へ。年代別比較、自治体史・図書館検索、地図出典と利用条件を整理。",
+      "sourceAndCompetitorObservations": [
+        {
+          "url": "https://service.gsi.go.jp/map-photos/app/map",
+          "note": "一次資料: 国土地理院の地図・空中写真閲覧サービス。",
+          "observedOn": "2026-12-14"
+        },
+        {
+          "url": "https://maps.gsi.go.jp/help/intro/general/walk.html",
+          "note": "一次資料: 街歩きの地理院地図操作。",
+          "observedOn": "2026-12-14"
+        },
+        {
+          "url": "https://maps.gsi.go.jp/development/ichiran.html",
+          "note": "一次資料: 年代別タイルと利用条件。",
+          "observedOn": "2026-12-14"
+        },
+        {
+          "url": "https://ndlsearch.ndl.go.jp/rnavi/humanities/post_101063",
+          "note": "一次資料: 自治体史の調べ方。",
+          "observedOn": "2026-12-14"
+        },
+        {
+          "url": "https://ndlsearch.ndl.go.jp/rnavi/humanities/post_101029",
+          "note": "一次資料: 江戸期以前の古地図の探し方。",
+          "observedOn": "2026-12-14"
+        },
+        {
+          "url": "https://app-liv.jp/maps/chizu/0699/",
+          "note": "競合: 古地図アプリ比較。",
+          "observedOn": "2026-12-14"
+        },
+        {
+          "url": "https://immersamap.github.io/",
+          "note": "競合: 新旧地図比較ツールが既に存在する。",
+          "observedOn": "2026-12-14"
+        }
+      ],
+      "serpStatus": "partial_web_spot_check",
+      "keywords": [
+        {
+          "keyword": "古地図 散歩 アプリ",
+          "monthly": 90,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "A",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "昔の地図 無料 閲覧",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "郷土史 調べ方",
+          "monthly": 40,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "A",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "街道歩き 一人",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "古地図 アプリ",
+          "monthly": 1600,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "benchmark",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "古地図 見る",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "B",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "昔の航空写真",
+          "monthly": 5400,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "明治時代 地図",
+          "monthly": 390,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "地名 由来 調べる",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "B",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "自治体史",
+          "monthly": 90,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "街道歩き",
+          "monthly": 140,
+          "adCompetition": 1,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "旧街道 地図",
+          "monthly": 210,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "城跡 巡り",
+          "monthly": 70,
+          "adCompetition": 2,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        }
+      ]
+    },
+    {
+      "id": "field-collection",
+      "label": "無料・低予算で集める散歩の目的",
+      "siteFit": "coins/walking",
+      "editorialAngle": "地図付き収集ノート、配布公式リンク、休館・在庫確認、交通費、収集マナー。既存専用データベースと正面競争せず最初の一枚の体験を支援。",
+      "sourceAndCompetitorObservations": [
+        {
+          "url": "https://manhole-card.or.jp/faq/",
+          "note": "公式: 入手と収集ルール。",
+          "observedOn": "2026-12-14"
+        },
+        {
+          "url": "https://www.water-kawaguchi.jp/gesuido/1001904/1001620.html",
+          "note": "自治体の配布例: 直接受け取り・無料・一人一枚。",
+          "observedOn": "2026-12-14"
+        },
+        {
+          "url": "https://manholequest.com/cards/",
+          "note": "競合: 全国配布場所DB・在庫確認機能。",
+          "observedOn": "2026-12-14"
+        }
+      ],
+      "serpStatus": "partial_web_spot_check",
+      "keywords": [
+        {
+          "keyword": "御朱印 集め方 初心者",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "マンホールカード 集め方",
+          "monthly": 50,
+          "adCompetition": 2,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "A",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "ダムカード 集め方",
+          "monthly": 10,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "A",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "マンホールカード もらい方",
+          "monthly": 110,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "ダムカード 配布場所",
+          "monthly": 210,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        }
+      ]
+    },
+    {
+      "id": "craft-workspace",
+      "label": "家に設備がない人の工芸",
+      "siteFit": "pottery/kintsugi/woodworking",
+      "editorialAngle": "自宅でできる工程と設備のある教室に任せる工程を分ける。レンタル工房の利用料金・道具・講習・騒音・安全・材料適合性を実資料で比較。",
+      "sourceAndCompetitorObservations": [],
+      "serpStatus": "unverified",
+      "keywords": [
+        {
+          "keyword": "陶芸 自宅 窯なし",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "金継ぎ 本漆 簡易 違い",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "金継ぎ キット 食器 安全",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "木工 趣味 マンション",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "大人 工作 木製 キット",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "オーブン陶土",
+          "monthly": 1000,
+          "adCompetition": 83,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "自宅 陶芸",
+          "monthly": 590,
+          "adCompetition": 93,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "金継ぎ キット",
+          "monthly": 2400,
+          "adCompetition": 100,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "benchmark",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "金継ぎ 独学",
+          "monthly": 30,
+          "adCompetition": 76,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "木工 レンタル 工房",
+          "monthly": 140,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "市民 工房",
+          "monthly": 40,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        }
+      ]
+    },
+    {
+      "id": "small-gardening",
+      "label": "住環境と留守に合わせた園芸",
+      "siteFit": "bonsai/vegetables",
+      "editorialAngle": "日照・水やり・旅行時の管理・置き場所を起点に、一鉢から始める。樹種別管理の根拠を確認し万能な方法を示さない。",
+      "sourceAndCompetitorObservations": [],
+      "serpStatus": "unverified",
+      "keywords": [
+        {
+          "keyword": "ミニ盆栽 室内 初心者",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "盆栽 旅行 水やり",
+          "monthly": 30,
+          "adCompetition": 100,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "A",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "ベランダ 家庭菜園 日当たり悪い",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "ミニ盆栽 初心者",
+          "monthly": 390,
+          "adCompetition": 92,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "盆栽 始め方",
+          "monthly": 1600,
+          "adCompetition": 55,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "benchmark",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "苔テラリウム 作り方",
+          "monthly": 1900,
+          "adCompetition": 62,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "室内 水耕栽培",
+          "monthly": 320,
+          "adCompetition": 78,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        }
+      ]
+    },
+    {
+      "id": "nature-observation",
+      "label": "いつもの散歩を観察に変える",
+      "siteFit": "birdwatching/astronomy",
+      "editorialAngle": "鳴き声から鳥を調べる、双眼鏡購入前の試し方、観察日誌、ベランダからの月観察。光学機器と野生生物の安全を確認。",
+      "sourceAndCompetitorObservations": [],
+      "serpStatus": "unverified",
+      "keywords": [
+        {
+          "keyword": "野鳥観察 双眼鏡 8倍 10倍",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "鳥の鳴き声 調べる アプリ",
+          "monthly": 20,
+          "adCompetition": 16,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "A",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "野鳥観察 初心者 一人",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "天体観察 ベランダ",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "天体望遠鏡 初心者 月",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "野草 名前 調べ方",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "野鳥 鳴き声 アプリ",
+          "monthly": 110,
+          "adCompetition": 5,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "野鳥観察 双眼鏡",
+          "monthly": 590,
+          "adCompetition": 98,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "benchmark",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "野鳥観察 初心者",
+          "monthly": 20,
+          "adCompetition": 9,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        }
+      ]
+    },
+    {
+      "id": "creative-output",
+      "label": "作品を人に届ける・発表する",
+      "siteFit": "haiku/calligraphy",
+      "editorialAngle": "趣味で作ったものを外に出す入口。投句先の応募条件・締切・費用・未発表規定を公式確認し、句会の初参加を案内。",
+      "sourceAndCompetitorObservations": [
+        {
+          "url": "https://itami-im.jp/haiku/itamiikku/",
+          "note": "一次資料: 市立伊丹ミュージアムの無料投句。",
+          "observedOn": "2026-12-14"
+        },
+        {
+          "url": "https://www.haikubito.com/koubo",
+          "note": "競合: 公募締切カレンダー。",
+          "observedOn": "2026-12-14"
+        },
+        {
+          "url": "https://www.haikubito.com/media/haiku-toukou-saki",
+          "note": "競合: 無料投句先・未発表条件の案内。",
+          "observedOn": "2026-12-14"
+        }
+      ],
+      "serpStatus": "partial_web_spot_check",
+      "keywords": [
+        {
+          "keyword": "俳句 投句 無料",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "俳句 句会 初心者",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "俳句 投句",
+          "monthly": 90,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "俳句 公募",
+          "monthly": 720,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "句会 初心者",
+          "monthly": 40,
+          "adCompetition": 3,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "A_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "写経 自宅",
+          "monthly": 50,
+          "adCompetition": 63,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "大人の塗り絵",
+          "monthly": 33100,
+          "adCompetition": 82,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "benchmark",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        }
+      ]
+    },
+    {
+      "id": "skill-restart",
+      "label": "昔の憧れを再開する・独学の壁",
+      "siteFit": "learning/music/shogi/soba",
+      "editorialAngle": "最初の一曲・一局・一作品への練習手順、道具購入前の確認、独学と教室の使い分け。年齢で能力を決めつけない。",
+      "sourceAndCompetitorObservations": [],
+      "serpStatus": "unverified",
+      "keywords": [
+        {
+          "keyword": "60代からピアノ 独学",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "大人 ピアノ 両手 弾けない",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "大人 学び直し 歴史",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "シニア 将棋 初心者",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "蕎麦打ち 初心者 道具 最低限",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "大人 ピアノ 独学",
+          "monthly": 590,
+          "adCompetition": 46,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "ハーモニカ 初心者",
+          "monthly": 1300,
+          "adCompetition": 86,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "benchmark",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        }
+      ]
+    },
+    {
+      "id": "collection-care",
+      "label": "手持ちの道具と収集品を再発見する",
+      "siteFit": "coins/film-photo",
+      "editorialAngle": "古銭・切手・カメラを買い直す前に整理、識別、保存、状態確認。投資価値や真贋を断定しない。",
+      "sourceAndCompetitorObservations": [],
+      "serpStatus": "unverified",
+      "keywords": [
+        {
+          "keyword": "古銭 整理 方法",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "切手 コレクション 整理",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "古いカメラ フィルム 入れ方",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_no_monthly_history",
+          "measurementBatch": "A",
+          "priority": "hold_or_secondary",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "古銭 収納",
+          "monthly": 20,
+          "adCompetition": 96,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        },
+        {
+          "keyword": "切手 整理",
+          "monthly": 50,
+          "adCompetition": 15,
+          "demandStatus": "measured_nonzero",
+          "measurementBatch": "B",
+          "priority": "B_validate",
+          "status": "stocked_not_published",
+          "organicDifficulty": null
+        }
+      ]
+    }
+  ]
+}
