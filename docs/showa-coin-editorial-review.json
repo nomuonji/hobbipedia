@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-14",
+  "article": "/guides/showa-coin-catalog/",
+  "previousCI": {
+    "id": 49304566010,
+    "conclusion": "failure",
+    "cause": "feature section minimum 70 characters; expand substantive sections instead of weakening test"
+  },
+  "sources": [
+    "https://www.mof.go.jp/policy/currency/coin/general_coin/list.htm",
+    "https://www.mof.go.jp/about_mof/notice/index.html",
+    "https://www.mof.go.jp/faq/currency/07af.htm",
+    "https://www.mint.go.jp/media/2024/02/nenmeibetsu_r5.pdf",
+    "https://www.boj.or.jp/about/education/oshiete/money/c20.htm"
+  ],
+  "verification": "All 30 official photographs opened and visually inspected in web; mint PDF pp.1–2 visually checked. No physical coin measurements. Screen-only on-demand official images, direct links, no local copies; print excludes images.",
+  "competitors": [
+    "https://www.uriel-cuore.co.jp/column/coin_showa/",
+    "https://money-school.jp/data/coin/seizou/"
+  ],
+  "differentiation": "Photo links and comparison, exact known zero-production exceptions, optional era, structured dimensions, printable collection ledger; not a market appraisal.",
+  "pending": [
+    "latest CI incl browser fixture",
+    "actual in-site screenshot and external image rendering",
+    "full mintage database not implemented; disclosed partial coverage",
+    "SEO indexing and deployment unverified"
+  ]
+}

@@ -96,6 +96,7 @@ await copyFile("public/outings.mjs",join(root,"assets/outings.mjs"));
 await copyFile("public/aerial-compare.mjs",join(root,"assets/aerial-compare.mjs"));
 await copyFile("scripts/aerial-tiles.mjs",join(root,"assets/aerial-tiles.mjs"));
 await copyFile("public/coin-filter.mjs",join(root,"assets/coin-filter.mjs"));
+await copyFile("scripts/coin-identification.mjs",join(root,"assets/coin-identification.mjs"));
 await cp("public/cast",join(root,"cast"),{recursive:true});
 await cp("public/photos",join(root,"photos"),{recursive:true});
 validateFrontPage(hobbies,guides);
