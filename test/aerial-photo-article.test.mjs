@@ -36,3 +36,5 @@ test("conceptual diagrams and completed sample are distinguishable from actual o
  assert.ok(html.includes("記入見本：東京駅東側の外濠"));
  assert.ok(html.includes("まだ分からないこと"));
 });
+
+test("each case has independent historical corroboration and a limit, not just a photo interpretation",()=>{const html=renderAerialArticle();for(const c of g.caseStudies){assert.match(c.history.url,/^https:\/\/www\.city\./);assert.ok(c.history.fact&&c.history.limit&&html.includes(c.history.date)&&html.includes(c.history.url));}assert.ok(html.includes("1976年は星置駅開業前"));assert.ok(html.includes("決定年を完了年とは扱わない"));});

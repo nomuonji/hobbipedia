@@ -1,0 +1,39 @@
+{
+  "article": "/guides/historical-aerial-photos/",
+  "date": "2026-12-14",
+  "previousCommit": "730ba733adac16618b5decb6033314f8a21d3a1c",
+  "previousCI": {
+    "id": 49303255195,
+    "conclusion": "success",
+    "liveTiles": "8/8, Tokyo old and latest, PNG/JPEG signatures verified",
+    "accessibility": "54 views, 0 automated violations",
+    "gzipInitialBytes": 27679,
+    "browser": "fixture-based comparison workflow passed; real browser image visual inspection not performed"
+  },
+  "competitiveReview": [
+    {
+      "url": "https://maps.gsi.go.jp/",
+      "advantage": "official broad data and arbitrary-place comparison"
+    },
+    {
+      "url": "https://immersamap.github.io/",
+      "advantage": "multiple map archives and overlay"
+    },
+    {
+      "url": "https://kakomap.click/ja/",
+      "advantage": "arbitrary-place historical imagery and elevation features"
+    },
+    {
+      "url": "https://miru-lab.jp/contents/land-history",
+      "advantage": "address-based land-history investigation and reporting"
+    }
+  ],
+  "differentiation": "Historical inference training with cross-checked municipal sources, three conceptual diagrams, printable and CSV worksheet with completed example, on-demand fixed-location imagery. Do not claim map feature superiority or guaranteed rankings.",
+  "pending": [
+    "latest commit CI",
+    "third source PDF screenshot unavailable via web (official extracted visual description and municipal history verified)",
+    "real image human/browser visual review beyond transport and official photo screenshots",
+    "no actual commissioned quote or user performance measurement"
+  ],
+  "release": "noindex retained pending latest verification; do not label verified commissioned value"
+}

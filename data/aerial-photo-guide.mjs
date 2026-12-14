@@ -132,10 +132,17 @@ export const aerialPhotoGuide = {
       "theme": "水面の跡を道路から探す",
       "observation": "国土地理院の比較図では、駅の東側に細長い外濠が認められる。2009年の図では同じ部分が道路になっている。",
       "question": "水路がなくなったのはいつか。道路になった経緯は何か。",
-      "method": "駅の線路群と大きな街区の角を基準に位置を合わせ、1945–1950年・1961–1969年など途中の写真を加える。外濠の埋立時期は区史や都市計画資料で別途確認する。",
+      "method": "駅の線路群と街区の角を合わせ、1945–1950年の単写真を撮影日順に探す。1948年の埋立決定より前か後かを区別し、工事中の写真を探す。",
       "source": "https://www.gsi.go.jp/common/000187374.pdf#page=1",
       "sourceLabel": "国土地理院・2017年公表資料1頁（新旧写真を目視確認）",
-      "map": "https://maps.gsi.go.jp/#16/35.6812/139.7671/"
+      "map": "https://maps.gsi.go.jp/#16/35.6812/139.7671/",
+      "history": {
+        "date": "1948年（昭和23年）",
+        "fact": "千代田区の常盤橋門跡に関する資料では、八重洲橋・呉服橋周辺の外濠川などの埋立が1948年に決定されたと記録している。戦後の瓦礫処理と、埋立地の売却による復興資金の確保が背景にあった。",
+        "limit": "1948年は決定年。比較写真の特定箇所で埋立工事が完了した日は、別途工事資料や単写真を調べる必要がある。",
+        "url": "https://www.city.chiyoda.lg.jp/documents/30576/soan-honpen-2-1.pdf#page=17",
+        "label": "千代田区『常盤橋門跡の概要』第2章・24頁（PDF17頁）"
+      }
     },
     {
       "place": "渋谷駅・北側",
@@ -143,10 +150,17 @@ export const aerialPhotoGuide = {
       "theme": "見えなくなった川の行方を調べる",
       "observation": "戦前の写真で駅北側に見える渋谷川の水面は、2009年の写真の同じ箇所には見えない。国土地理院は暗渠化によるものと説明している。",
       "question": "川の流れは廃止されたのか、それとも地下を流れているのか。",
-      "method": "見えないことを消滅と混同しない。地形図や河川管理者の資料で地下化された区間を調べ、地上の通路と比較する。",
+      "method": "水面が見えない部分と稲荷橋より下流を分けて観察する。区の河川移設資料・旧護岸の写真と照合して、見えなくなった部分と実際の流路を区別する。",
       "source": "https://www.gsi.go.jp/common/000187374.pdf#page=1",
       "sourceLabel": "国土地理院・2017年公表資料1頁（新旧写真を目視確認）",
-      "map": "https://maps.gsi.go.jp/#16/35.6595/139.7005/"
+      "map": "https://maps.gsi.go.jp/#16/35.6595/139.7005/",
+      "history": {
+        "date": "昭和30年代（1955–1964年）",
+        "fact": "渋谷区の解説によれば、高度成長期の道路等の整備に伴い渋谷川を東側へ移し、地下化する工事が進んだ。稲荷橋より下流には地上の河道が残っており、川全体が消えたわけではない。",
+        "limit": "移設区間や個々の工事の完了年は別資料が必要。写真の上の直線をそのまま地下の河道と同定しない。",
+        "url": "https://www.city.shibuya.tokyo.jp/kankyo/shuhen-machizukuri/koremade-torikumi/shibuya_public03.html",
+        "label": "渋谷区「まちの発展により姿を変えてきた渋谷川」"
+      }
     },
     {
       "place": "札幌市手稲区・星置駅周辺",
@@ -154,10 +168,17 @@ export const aerialPhotoGuide = {
       "theme": "農地・森林から住宅地への変化を追う",
       "observation": "国土地理院の操作解説資料では、畑や森林などから住宅地への変化を示す新旧写真を事例に挙げている。",
       "question": "最初の宅地化と道路整備はどの年代に見えるか。",
-      "method": "1979–1983年、1984–1986年、1987–1990年の順に確認し、境界や道路が変わった時期を記録する。開発の理由は市の計画資料で確認する。",
+      "method": "1976年は星置駅開業前なので、鉄道路線・道路の交差を基準にする。1979–1983年、1984–1986年、1987–1990年の順に駅周辺の変化を確認する。",
       "source": "https://www.gsi.go.jp/common/000258107.pdf#page=12",
       "sourceLabel": "国土地理院・2024年6月11日操作解説資料12頁（説明・画像記述確認、原画像の再目視は未実施）",
-      "map": "https://maps.gsi.go.jp/"
+      "map": "https://maps.gsi.go.jp/",
+      "history": {
+        "date": "1985年（昭和60年）",
+        "fact": "札幌市の地域紹介によると、星置では昭和40年代後半から宅地開発が始まり、1985年に星置駅、1995年にほしみ駅が開業した。1976年の写真は現在の星置駅ができる前に当たる。",
+        "limit": "1976年の画像で現在の駅舎を探すのは誤り。鉄道路線・道路の分岐を目印にする。駅の開業だけが宅地化の原因だったとは断定しない。",
+        "url": "https://www.city.sapporo.jp/teine/s320/24014.html",
+        "label": "札幌市手稲区「星置地区の紹介」"
+      }
     }
   ],
   "sources": [
@@ -195,8 +216,23 @@ export const aerialPhotoGuide = {
       "国立国会図書館：デジタルコレクション",
       "https://dl.ndl.go.jp/",
       "地域史の二次調査"
+    ],
+    [
+      "千代田区『常盤橋門跡の概要』第2章・24頁（PDF17頁）",
+      "https://www.city.chiyoda.lg.jp/documents/30576/soan-honpen-2-1.pdf#page=17",
+      "写真で見える変化と地域史の照合"
+    ],
+    [
+      "渋谷区「まちの発展により姿を変えてきた渋谷川」",
+      "https://www.city.shibuya.tokyo.jp/kankyo/shuhen-machizukuri/koremade-torikumi/shibuya_public03.html",
+      "写真で見える変化と地域史の照合"
+    ],
+    [
+      "札幌市手稲区「星置地区の紹介」",
+      "https://www.city.sapporo.jp/teine/s320/24014.html",
+      "写真で見える変化と地域史の照合"
     ]
   ],
   "checked": "2026-12-14",
-  "reviewStatus": "draft_diagrams_added_pending_live_tiles_browser_and_third_image"
+  "reviewStatus": "editorial_cross_source_review_complete_previous_ci_passed_new_ci_pending"
 };
