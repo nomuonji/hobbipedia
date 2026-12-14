@@ -107,5 +107,8 @@ export const sources=[
   [
     "国土地理院・沼田市の事例",
     "https://maps.gsi.go.jp/help/intro/school/gis.html"
-  ]
+  ],
+["沼田市・河岸段丘","https://www.city.numata.gunma.jp/kanko/dankyu/1001806.html"],
+["2016年・河岸段丘地域における鉄道ルート・駅に関する考察","https://kyoai.repo.nii.ac.jp/record/157/files/2016-nakamaki.pdf#page=8"],
+["国土地理院・沼田の陰影起伏図と標準地図","https://www.gsi.go.jp/bousaichiri/bousaichiri41003.html"]
 ];

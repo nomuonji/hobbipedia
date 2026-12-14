@@ -69,6 +69,7 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 
   await page.goto(origin+"/guides/contour-reading/");
+  assert.equal(await page.locator(".contour-real-pair img[alt]").count(),2);
   const gradeForm=page.locator("#contour-grade");
   await gradeForm.locator('[name="distance"]').fill("50");
   await gradeForm.getByRole("button",{name:"平均勾配を確認"}).click();

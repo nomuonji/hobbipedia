@@ -34,9 +34,22 @@
   "officialImageChecked": "https://www.gsi.go.jp/common/000220503.png",
   "officialCase": "Numata, GSI GIS teaching example, 2015 population concentration layer",
   "limits": [
-    "GSI point elevation API requests inaccessible in web tool; no elevation values fabricated",
-    "Numerical examples synthetic and marked",
-    "No field inspection or article visual QA",
-    "Noindex until release QA"
-  ]
+    "No live elevation API or field measurement",
+    "Published historical benchmark and municipal description are not interchangeable",
+    "Latest CI and visual QA pending",
+    "Noindex retained"
+  ],
+  "realEvidence": {
+    "sources": [
+      "https://www.gsi.go.jp/bousaichiri/bousaichiri41003.html",
+      "https://www.city.numata.gunma.jp/kanko/dankyu/1001806.html",
+      "https://kyoai.repo.nii.ac.jp/record/157/files/2016-nakamaki.pdf#page=8"
+    ],
+    "images": [
+      "https://www.gsi.go.jp/common/000151685.jpg",
+      "https://www.gsi.go.jp/common/000151686.jpg"
+    ],
+    "checked": "GSI images opened and visually checked; city official text; paper extracted text p.76; PDF screenshot failed",
+    "limitations": "Not current surveyed elevation or route measurement; image rendering in page unverified."
+  }
 }
