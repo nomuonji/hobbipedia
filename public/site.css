@@ -63,3 +63,19 @@
 #trial-results .empty{grid-column:1/-1}
 #trial-results .empty button{margin:8px}
 .trial-result:focus,#trial-status:focus{outline:2px solid var(--accent);outline-offset:4px}
+
+.town-link{display:inline-block;padding:10px 0;font-size:16px}
+#fieldnote p:last-child{padding:16px 20px;background:#eeecdf;border-left:3px solid var(--accent)}
+.town{max-width:510px;margin:20px auto}
+.town fieldset{margin:0;border:none;padding:0;display:flex;flex-wrap:wrap}
+.town legend{font-size:15px;margin-bottom:6px}
+.town label{padding:10px 5px;flex:1;text-align:center;background:#e9e6da;cursor:pointer;font-size:16px}
+.town label:has(:checked){background:var(--ink);color:white}
+.town input{accent-color:#a15b43;width:17px;height:17px;vertical-align:middle}
+.town svg{display:block;width:100%}
+.town svg:last-child,.town:has(label:last-child :checked) svg:first-of-type{display:none}
+.town:has(label:last-child :checked) svg:last-child{display:block}
+#town summary{cursor:pointer;font-weight:bold;padding:14px;background:#e8e6da}
+#town nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:18px;font-size:16px}
+#town nav a{padding:10px 0}
+@media print{.town svg:first-of-type,.town svg:last-child{display:inline-block!important;width:48%}}

@@ -32,3 +32,15 @@ const search=JSON.parse(await readFile(join(root,"assets/search.json"),"utf8"));
 assert.equal(new Set(search.map(x=>x.url)).size,search.length);
 for(const x of search)assert.ok(pages.has(x.url),x.url);
 console.log("Verified",pages.size,"pages,",indexed.length,"indexable,",search.length,"search records and",clusters.length,"editorial clusters");
+
+const catalog=JSON.parse(await readFile("dist/assets/hobbies.json","utf8"));
+const exercises=new Set();
+for(const h of catalog.hobbies){
+ const page=pages.get("/hobbies/"+h.id+"/");
+ const heading=page.match(/<section id="fieldnote">.*?<h2>([^<]+)<\/h2>/)?.[1];
+ assert.ok(heading&&!exercises.has(heading),h.id+" missing or repeated exercise");
+ exercises.add(heading);
+}
+for(const html of pages.values())for(const [,path] of html.matchAll(/href="([^"]+)#town"/g)){
+ assert.ok(pages.get(path)?.includes('id="town"'),"Broken map link "+path);
+}

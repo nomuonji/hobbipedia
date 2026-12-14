@@ -9,7 +9,7 @@ let browser;const report=[];
 try{
  for(let i=0;i<60;i++){try{if((await fetch(origin)).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
  browser=await chromium.launch({headless:true});
- const routes=["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/compare/","/search/","/equipment/binoculars/","/techniques/bird-field-mark/","/resources/","/guides/after-retirement/","/guides/in-your-60s/","/guides/in-your-70s/","/equipment/","/techniques/"];
+ const routes=["/hobbies/oldmaps/","/hobbies/haiku/","/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/compare/","/search/","/equipment/binoculars/","/techniques/bird-field-mark/","/resources/","/guides/after-retirement/","/guides/in-your-60s/","/guides/in-your-70s/","/equipment/","/techniques/"];
  for(const width of [390,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
   await page.addInitScript(()=>localStorage.setItem("hobbipedia.compare.v1",JSON.stringify(["bonsai","haiku"])));
