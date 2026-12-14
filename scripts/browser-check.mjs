@@ -1,0 +1,44 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import {mkdir} from "node:fs/promises";
+const origin="http://127.0.0.1:4173";
+const server=spawn(process.execPath,["scripts/preview.mjs"],{stdio:"inherit"});
+let browser;
+try{
+ for(let i=0;i<50;i++){try{if((await fetch(origin)).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
+ browser=await chromium.launch({headless:true});
+ await mkdir("qa-screenshots",{recursive:true});
+ for(const width of [390,768,1440]){
+  const page=await browser.newPage({viewport:{width,height:900}});
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/compare/","/equipment/","/calendar/"]){
+   const res=await page.goto(origin+path);assert.equal(res.status(),200,path);
+   assert.ok(await page.locator("h1").isVisible(),path);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+" "+path+" horizontal overflow");
+   const ids=await page.locator("[id]").evaluateAll(nodes=>nodes.map(n=>n.id));assert.equal(new Set(ids).size,ids.length,path+" duplicate IDs");
+  }
+  await page.goto(origin+"/discover/?purpose=explore");
+  await page.waitForFunction(()=>document.querySelector("#result-count").textContent!=="25件の趣味");
+  assert.equal(await page.locator('select[name="purpose"]').inputValue(),"explore");
+  await page.locator('input[name="q"]').fill("古地図");
+  await page.waitForFunction(()=>document.querySelector("#result-count").textContent==="1件の趣味");
+  assert.equal(await page.locator("[data-hobby]:visible").count(),1);
+  await page.locator('input[name="q"]').fill("zzz-no-match");
+  await page.waitForFunction(()=>!document.querySelector("#empty").hidden);
+  await page.locator('button[type="reset"]').click();
+  await page.waitForFunction(()=>document.querySelector("#result-count").textContent==="25件の趣味");
+  for(const id of ["bonsai","haiku","coffee"])await page.locator('[data-compare="'+id+'"]').check();
+  assert.ok(await page.locator('[data-compare="guitar"]').isDisabled());
+  await page.locator("#compare-dock a").click();
+  await page.waitForFunction(()=>document.querySelector("#compare-status").textContent==="3件を比較中");
+  assert.equal(await page.locator("#comparison thead th").count(),4);
+  await page.reload();await page.waitForFunction(()=>document.querySelector("#compare-status").textContent==="3件を比較中");
+  await page.locator("#clear-compare").click();
+  assert.equal(await page.locator("#comparison table").count(),0);
+  for(const path of ["/","/discover/","/hobbies/bonsai/"]){await page.goto(origin+path);await page.screenshot({path:"qa-screenshots/"+width+"-"+(path==="/"?"home":path.split("/").filter(Boolean).join("-"))+".png",fullPage:true});}
+  assert.deepEqual(errors,[],width+" browser errors");
+  await page.close();
+ }
+ console.log("Browser checks passed at 390, 768 and 1440px");
+}finally{if(browser)await browser.close();server.kill();}
