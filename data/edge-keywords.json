@@ -976,8 +976,10 @@
           "demandStatus": "measured_nonzero",
           "measurementBatch": "B",
           "priority": "A_validate",
-          "status": "stocked_not_published",
-          "organicDifficulty": null
+          "status": "draft_created",
+          "organicDifficulty": null,
+          "articlePath": "/guides/bird-observation-log/",
+          "artifactStatus": "implemented_pending_QA"
         },
         {
           "keyword": "野鳥観察 双眼鏡",

@@ -1,3 +1,4 @@
+import {renderBirdArticle,renderBirdWorkbook,fieldCsv,soundCsv,exampleCsv,checklistCsv} from "./bird-observation-article.mjs";
 import {renderLifeArticle,renderLifeWorkbook,timelineCsv,exampleCsv,photoCsv,sceneCsv,interviewCsv} from "./life-story-article.mjs";
 import {renderContourArticle,contourLedger,contourSamples} from "./contour-article.mjs";
 import {renderArchiveArticle,archiveCsv,archiveLedger} from "./ndl-archive-article.mjs";
@@ -107,6 +108,8 @@ await copyFile("data/moonrise-guide.mjs",join(root,"assets/moonrise-data.mjs"));
 await copyFile("public/moonrise-ui.mjs",join(root,"assets/moonrise-ui.mjs"));
 await copyFile("public/ndl-archive-ui.mjs",join(root,"assets/ndl-archive-ui.mjs"));
 await copyFile("public/contour-ui.mjs",join(root,"assets/contour-ui.mjs"));
+await copyFile("public/bird-observation-ui.mjs",join(root,"assets/bird-observation-ui.mjs"));
+await copyFile("scripts/bird-observation-logic.mjs",join(root,"assets/bird-observation-logic.mjs"));
 await copyFile("public/life-story-ui.mjs",join(root,"assets/life-story-ui.mjs"));
 await copyFile("scripts/life-story-logic.mjs",join(root,"assets/life-story-logic.mjs"));
 await copyFile("scripts/contour-logic.mjs",join(root,"assets/contour-logic.mjs"));
@@ -131,6 +134,7 @@ await page("/start/","趣味の体験プラン","暮らしに合う趣味を選�
 await page("/compare/","趣味を比較","最大3つの趣味を選んで、始め方や準備を比較する。",intro("COMPARE","趣味を比較する","最大3つの趣味を並べて、違いを見てみましょう。")+'<section class="wrap section"><form id="compare-form" class="compare-form">'+[0,1,2].map(i=>'<label>趣味 '+(i+1)+'<select name="h'+i+'"><option value="">選択してください</option>'+opts(Object.fromEntries(hobbies.map(h=>[h.id,h.name])))+'</select></label>').join("")+'<button type="button" id="clear-compare" class="btn outline">選択をクリア</button></form><p id="compare-status" role="status"></p><div id="comparison" class="table-scroll" role="region" aria-label="趣味比較表" tabindex="0"></div><noscript>比較にはJavaScriptが必要です。</noscript>'+link("/discover/","趣味を探しに戻る →","more")+'</section>',{noindex:true});
 await page("/guides/","余暇の読みもの","人生の転換期や暮らしの条件に合わせた趣味の選び方。",intro("JOURNAL","余暇の読みもの","これからの時間をどう使うか、考えるための小さなガイド。")+'<div class="wrap">'+roster()+'</div>'+'<div class="wrap"><a class="read-story" href="'+story.url+'">巻頭特集　'+story.title+' →</a></div>'+section("趣味との出会い","GUIDES",guideCards()));
 for(const g of guides){
+if(g.id==="bird-observation-log"){for(const [name,csv] of [["bird-field-log.csv",fieldCsv],["bird-sound-log.csv",soundCsv],["bird-observation-example.csv",exampleCsv],["bird-upload-checklist.csv",checklistCsv]])await writeFile(join(root,"assets/"+name),csv);await page("/guides/"+g.id+"/",g.title,g.lead,fieldOpening(g,guideVoice)+renderBirdArticle(),{noindex:true});await page("/guides/"+g.id+"/workbook/","野鳥観察・印刷用ワークブック","野鳥観察ノート・鳴き声・投稿前確認を印刷する。",renderBirdWorkbook(),{noindex:true});continue;}
 if(g.id==="life-story-template"){for(const [name,csv] of [["life-timeline.csv",timelineCsv],["life-timeline-example.csv",exampleCsv],["life-photo-index.csv",photoCsv],["life-scene.csv",sceneCsv],["life-interview.csv",interviewCsv]])await writeFile(join(root,"assets/"+name),csv);await page("/guides/"+g.id+"/",g.title,g.lead,fieldOpening(g,guideVoice)+renderLifeArticle(),{noindex:true});await page("/guides/"+g.id+"/workbook/","自分史づくり・印刷用ワークブック", "粗年表・写真整理・一頁の思い出帳・聞き取りメモを印刷する。",renderLifeWorkbook(),{noindex:true});continue;}
 if(g.id==="contour-reading"){await writeFile(join(root,"assets/contour-observation-ledger.csv"),contourLedger);await writeFile(join(root,"assets/contour-profile-examples.csv"),contourSamples);await page("/guides/"+g.id+"/",g.title,g.lead,fieldOpening(g,guideVoice)+renderContourArticle(),{noindex:true});continue;}
 if(g.id==="ndl-digital-archive"){await writeFile(join(root,"assets/ndl-material-examples.csv"),archiveCsv);await writeFile(join(root,"assets/ndl-research-ledger.csv"),archiveLedger);await page("/guides/"+g.id+"/",g.title,g.lead,fieldOpening(g,guideVoice)+renderArchiveArticle(),{noindex:true});continue;}

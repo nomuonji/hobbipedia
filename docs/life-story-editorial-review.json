@@ -56,5 +56,31 @@
     "All example stories and photographs are fictional schematic examples",
     "No commissioned quote; price benchmark is an internal editorial target",
     "Noindex retained pending final CI and production deployment verification"
-  ]
+  ],
+  "editorialDecision": {
+    "result": "target_met",
+    "date": "2026-12-14",
+    "ciRun": 49318429981,
+    "checks": {
+      "browserWidths": [
+        320,
+        390,
+        768,
+        1440
+      ],
+      "accessibilityViews": 66,
+      "accessibilityViolations": 0,
+      "articleEstimatedInitialGzipBytes": 34025,
+      "workbookEstimatedInitialGzipBytes": 23601,
+      "templates": 5,
+      "printPages": 4,
+      "localOnlyNoteBuilder": true,
+      "characterArtDirection": "Mame icon and original coffee-room editorial illustration visually checked at desktop and mobile."
+    },
+    "publication": "noindex retained until publication release",
+    "limits": [
+      "No real-user usability test",
+      "No commissioned quote; 500,000 JPY is an internal editorial benchmark, not a market quote"
+    ]
+  }
 }

@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-14",
+  "article": "/guides/bird-observation-log/",
+  "primaryKeyword": "野鳥 観察 記録",
+  "supportingKeywords": [
+    "野鳥 観察 ノート",
+    "野鳥 鳴き声 アプリ",
+    "いきものログ"
+  ],
+  "demandEvidence": {
+    "野鳥観察記録": {
+      "monthly": 90,
+      "adCompetition": 1
+    },
+    "野鳥観察ノート": {
+      "monthly": 40,
+      "adCompetition": 60
+    },
+    "野鳥鳴き声アプリ": {
+      "monthly": 110,
+      "adCompetition": 5
+    },
+    "いきものログ": {
+      "monthly": 720,
+      "adCompetition": 0
+    },
+    "organicDifficulty": "not provided by provider; do not infer from ad competition"
+  },
+  "sources": [
+    [
+      "日本野鳥の会「バードウォッチングをはじめよう」",
+      "https://www.wbsj.org/activity/spread-and-education/bbw/begin/",
+      "観察の始め方、道具、野鳥観察の基本"
+    ],
+    [
+      "日本望遠鏡工業会「バードウォッチングの楽しみ方」",
+      "https://www.jtmas.jp/fun/birdwatch/bird_tools.html",
+      "観察の流れ、ノートに残す項目"
+    ],
+    [
+      "林野庁「森林生態系多様性基礎調査・鳥類調査」",
+      "https://www.rinya.maff.go.jp/j/kokuyu_rinya/sizen_kankyo/pdf/zentai_4.pdf#page=46",
+      "姿・さえずり・地鳴き等の記録方法。調査様式の一例"
+    ],
+    [
+      "環境省「いきものログのご紹介・操作方法」",
+      "https://www.env.go.jp/content/000321544.pdf",
+      "報告・検索・操作方法の公式資料"
+    ],
+    [
+      "いきものログ「使い方」",
+      "https://ikilog.biodic.go.jp/Guide/",
+      "観察報告と検索の手順"
+    ],
+    [
+      "いきものログ「FAQ」",
+      "https://ikilog.biodic.go.jp/Faq/",
+      "削除、写真、EXIF、位置情報、鳴き声、データ利用の注意"
+    ],
+    [
+      "いきものログ「使い方動画」",
+      "https://ikilog.biodic.go.jp/Doga/",
+      "画面操作を動画で確認する入口"
+    ]
+  ],
+  "competitorAngle": "Search intent splits between generic birdwatching starter pages, official field-survey manuals, and the Environment Ministry's own reporting platform. The guide's differentiation is an unknown-species-safe notebook, separate visual/acoustic records, downloadable templates, and a clear pre-submission warning about deletion, image rights and location data.",
+  "limitations": [
+    "No field observation was performed; every sample row is explicitly fictional",
+    "No login or actual report submission to Ikimono Log; the official public guide and FAQ were checked",
+    "No real-user usability test",
+    "Noindex retained pending CI and production publication decision"
+  ]
+}

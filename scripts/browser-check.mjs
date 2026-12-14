@@ -16,7 +16,7 @@ try{
   await page.addInitScript(()=>{window.print=()=>{window.__printCalled=true;};});
   await page.route(/^https:\/\/dl\.ndl\.go\.jp\/api\/iiif\//,r=>r.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="gray"/></svg>'}));
 
-  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/guides/historical-aerial-photos/","/guides/showa-coin-catalog/","/guides/moonrise-direction/","/guides/ndl-digital-archive/","/guides/contour-reading/","/guides/life-story-template/","/guides/life-story-template/workbook/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
+  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/guides/historical-aerial-photos/","/guides/showa-coin-catalog/","/guides/moonrise-direction/","/guides/ndl-digital-archive/","/guides/contour-reading/","/guides/life-story-template/","/guides/life-story-template/workbook/","/guides/bird-observation-log/","/guides/bird-observation-log/workbook/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);
    assert.ok(await page.locator("h1").isVisible(),path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+" "+path+" horizontal overflow");
@@ -53,11 +53,11 @@ try{
    const next=await page.locator(".exchange a").getAttribute("href");
    assert.ok(rooms.includes(next)&&next!==path);
   }
-  for(const [article,host] of [["historical-aerial-photos","tatsu"],["showa-coin-catalog","mame"],["moonrise-direction","rui"],["ndl-digital-archive","tatsu"],["contour-reading","tatsu"],["life-story-template","mame"]]){
+  for(const [article,host] of [["historical-aerial-photos","tatsu"],["showa-coin-catalog","mame"],["moonrise-direction","rui"],["ndl-digital-archive","tatsu"],["contour-reading","tatsu"],["life-story-template","mame"],["bird-observation-log","chiyo"]]){
    const url="/guides/"+article+"/";
    await page.goto(origin+url);
    assert.equal(await page.locator(".field-opening svg[role=img]").count(),1);
-   if(article==="life-story-template"){assert.equal(await page.locator(".field-host-stamp img").count(),1);assert.ok(await page.locator(".field-host-stamp img").evaluate(img=>img.complete&&img.naturalWidth>0));assert.match(await page.locator(".field-host-stamp").innerText(),/喫茶のマメ/);}
+   if(article==="life-story-template"){assert.equal(await page.locator(".field-host-stamp img").count(),1);assert.ok(await page.locator(".field-host-stamp img").evaluate(img=>img.complete&&img.naturalWidth>0));assert.match(await page.locator(".field-host-stamp").innerText(),/喫茶のマメ/);}if(article==="bird-observation-log"){assert.equal(await page.locator(".field-host-stamp img").count(),1);assert.ok(await page.locator(".field-host-stamp img").evaluate(img=>img.complete&&img.naturalWidth>0));assert.match(await page.locator(".field-host-stamp").innerText(),/鳥見のチヨ/);}
    assert.ok(await page.locator(".field-opening svg").isVisible());
    assert.ok(await page.locator('.guide-voice a[href="/people/'+host+'/"]').isVisible());
    assert.ok(await page.locator(".guide-voice img").evaluate(img=>img.complete&&img.naturalWidth>0));
@@ -67,7 +67,7 @@ try{
    assert.ok(await page.locator('.room-field-editions a[href="'+url+'"]').isVisible());
   }
   await page.goto(origin+"/guides/");
-  assert.equal(await page.locator(".field-guide-card svg").count(),6);
+  assert.equal(await page.locator(".field-guide-card svg").count(),7);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 
   await page.goto(origin+"/guides/life-story-template/");
@@ -92,6 +92,25 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/life-workbook-"+width+".png",fullPage:true});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.goto(origin+"/guides/bird-observation-log/");
+  const bird=page.locator("#bird-note-form");
+  await bird.locator('[name="species"]').fill("鳥類・種名未同定");
+  await bird.locator('[name="method"]').fill("声のみ");
+  await bird.locator('[name="voice"]').fill("高い短音、二回続く");
+  await bird.getByRole("button",{name:"観察メモを整える"}).click();
+  assert.match(await page.locator("#bird-note-preview").innerText(),/種名未同定/);
+  assert.match(await page.locator("#bird-note-preview").innerText(),/声のみ/);
+  const birdDl=page.waitForEvent("download");await bird.getByRole("button",{name:"テキストを保存"}).click();assert.equal((await birdDl).suggestedFilename(),"bird-observation-note.txt");
+  await page.locator('#bird-checklist input[name="date"]').check();await page.locator('#bird-checklist input[name="terms"]').check();assert.match(await page.locator("#bird-check-status").innerText(),/2 \/ 8/);
+  assert.equal(await page.locator(".bird-downloads a[download]").count(),4);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/bird-observation-"+width+".png",fullPage:true});
+  await page.goto(origin+"/guides/bird-observation-log/workbook/");
+  assert.equal(await page.locator(".bird-print-page").count(),3);
+  assert.equal(await page.locator(".bird-print-page table tbody tr").first().locator("th").innerText(),"1");
+  await page.locator("#bird-print").click();assert.equal(await page.evaluate(()=>window.__printCalled),true);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/bird-workbook-"+width+".png",fullPage:true});
   await page.goto(origin+"/guides/contour-reading/");
   assert.equal(await page.locator(".contour-real-pair img[alt]").count(),2);
   const gradeForm=page.locator("#contour-grade");

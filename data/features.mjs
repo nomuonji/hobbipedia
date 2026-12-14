@@ -1,3 +1,4 @@
+import {birdGuide} from "./bird-observation-guide.mjs";
 import {lifeGuide} from "./life-story-guide.mjs";
 import {contourGuide} from "./contour-guide.mjs";
 import {ndlGuide} from "./ndl-archive-guide.mjs";
@@ -61,5 +62,6 @@ coinGuide,
 moonGuide,
 ndlGuide,
 contourGuide,
-lifeGuide
+lifeGuide,
+birdGuide
 ];
