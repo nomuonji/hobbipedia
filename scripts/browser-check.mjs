@@ -12,7 +12,7 @@ try{
  for(const width of [320,390,768,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
-  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
+  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/guides/historical-aerial-photos/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);
    assert.ok(await page.locator("h1").isVisible(),path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+" "+path+" horizontal overflow");
@@ -49,6 +49,23 @@ try{
    const next=await page.locator(".exchange a").getAttribute("href");
    assert.ok(rooms.includes(next)&&next!==path);
   }
+  await page.goto(origin+"/guides/historical-aerial-photos/");
+  const compare=page.locator("#aerial-comparison");
+  assert.equal(await compare.locator("img").count(),0);
+  // Deterministic fixture: exercise load and failure without hammering GSI.
+  await page.route("https://cyberjapandata.gsi.go.jp/xyz/**",r=>r.request().url().includes("ort_riku10")?r.fulfill({status:404,body:"missing"}):r.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="gray"/></svg>'}));
+  await compare.getByRole("button",{name:"新旧の写真を表示"}).click();
+  await compare.getByRole("status").getByText(/4枚の画像を取得できません/).waitFor();
+  assert.equal(await compare.locator(".missing-tile").count(),4);
+  assert.equal(await compare.locator("img").count(),4);
+  await compare.locator('[name="location"]').selectOption("osaka");
+  await compare.locator('[name="old"]').selectOption("ort_1928");
+  await compare.getByRole("button",{name:"新旧の写真を表示"}).click();
+  await compare.getByRole("status").getByText(/8枚の地理院タイル/).waitFor();
+  assert.equal(await compare.locator("img").count(),8);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/aerial-comparison-"+width+".png",fullPage:true});
+  await page.unroute("https://cyberjapandata.gsi.go.jp/xyz/**");
   await page.goto(origin+"/hobbies/bonsai/");
   const paragraph=page.locator("#fieldnote p").last();
   const size=()=>paragraph.evaluate(p=>parseFloat(getComputedStyle(p).fontSize));

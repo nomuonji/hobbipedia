@@ -90,6 +90,8 @@ const select=(id,name,o)=>'<label>'+name+'<select name="'+id+'"><option value=""
 await rm(root,{recursive:true,force:true});await mkdir(join(root,"assets"),{recursive:true});
 await Promise.all([copyFile("public/site.css",join(root,"assets/site.css")),copyFile("public/site.mjs",join(root,"assets/site.mjs")),copyFile("public/search-ui.mjs",join(root,"assets/search-ui.mjs")),copyFile("scripts/search.mjs",join(root,"assets/search.mjs")),copyFile("scripts/filter.mjs",join(root,"assets/filter.mjs")),copyFile("scripts/journey.mjs",join(root,"assets/journey.mjs")),copyFile("public/journey-ui.mjs",join(root,"assets/journey-ui.mjs")),copyFile("public/favicon.svg",join(root,"favicon.svg")),writeFile(join(root,"assets/hobbies.json"),JSON.stringify({hobbies,categories,purposes,costs,places,spaces,sessions}))]);
 await copyFile("public/outings.mjs",join(root,"assets/outings.mjs"));
+await copyFile("public/aerial-compare.mjs",join(root,"assets/aerial-compare.mjs"));
+await copyFile("scripts/aerial-tiles.mjs",join(root,"assets/aerial-tiles.mjs"));
 await cp("public/cast",join(root,"cast"),{recursive:true});
 await cp("public/photos",join(root,"photos"),{recursive:true});
 validateFrontPage(hobbies,guides);

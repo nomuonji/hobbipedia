@@ -17,3 +17,14 @@ assert.equal(worksheetCsv.split("\r\n")[0].split(",").length,10);
 assert.equal(worksheetCsv.split("\r\n")[1].split(",").length,10);
 assert.ok(html.includes("現地訪問・利用者インタビューは実施していません"));
 });
+
+import {places,eras,tilesFor} from "../scripts/aerial-tiles.mjs";
+test("comparison requests the identical geographic extent in both eras and restricts 1928 coverage",()=>{
+ const a=tilesFor(places[0],eras[1]),b=tilesFor(places[0],eras.at(-1));
+ assert.equal(a.urls.length,4);assert.equal(new Set(a.urls).size,4);
+ assert.deepEqual(a.urls.map(u=>u.match(/\/16\/\d+\/\d+/)[0]),b.urls.map(u=>u.match(/\/16\/\d+\/\d+/)[0]));
+ assert.deepEqual(a.marker,b.marker);assert.ok(a.marker.x>=0&&a.marker.x<=100&&a.marker.y>=0&&a.marker.y<=100);
+ assert.throws(()=>tilesFor(places[0],eras[0]));
+ assert.ok(tilesFor(places[2],eras[0]).urls.every(u=>u.includes("/ort_1928/")));
+ assert.ok(renderAerialArticle().includes('id="aerial-comparison"'));
+});

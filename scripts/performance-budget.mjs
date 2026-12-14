@@ -6,13 +6,13 @@ const root="dist";
 const gzip=async file=>gzipSync(await readFile(file)).length;
 const assets=await readdir(join(root,"assets"));
 const sizes={};for(const name of assets) sizes[name]=await gzip(join(root,"assets",name));
-const pages=["/","/discover/","/start/","/search/","/compare/","/hobbies/bonsai/","/resources/","/equipment/","/guides/after-retirement/","/equipment/binoculars/"];
+const pages=["/","/discover/","/start/","/search/","/compare/","/hobbies/bonsai/","/resources/","/equipment/","/guides/after-retirement/","/guides/historical-aerial-photos/","/equipment/binoculars/"];
 const common=["site.css","site.mjs","filter.mjs"];
 const rows=[];
 for(const route of pages){
  const file=join(root,route,"index.html");
  const html=await gzip(file);
- const extras=route==="/search/"?["search-ui.mjs","search.mjs","search.json"]:route==="/start/"?["journey-ui.mjs","journey.mjs","hobbies.json"]:["/discover/","/compare/"].includes(route)?["hobbies.json"]:[];
+ const extras=route==="/guides/historical-aerial-photos/"?["aerial-compare.mjs","aerial-tiles.mjs"]:route==="/search/"?["search-ui.mjs","search.mjs","search.json"]:route==="/start/"?["journey-ui.mjs","journey.mjs","hobbies.json"]:["/discover/","/compare/"].includes(route)?["hobbies.json"]:[];
  const transferred=html+(route==="/"?sizes["outings.mjs"]+Math.max(...await Promise.all(Array.from({length:6},(_,i)=>gzip(join(root,"cast",i+"-s.webp")))))+(await Promise.all(Array.from({length:6},(_,i)=>gzip(join(root,"cast",i+"-icon.webp"))))).reduce((a,b)=>a+b,0):0)+[...new Set([...common,...extras])].reduce((n,a)=>n+(sizes[a]??0),0);
  assert.ok(html<=60*1024,route+" HTML budget "+html);
  assert.ok(transferred<=100*1024,route+" total gzip budget "+transferred);

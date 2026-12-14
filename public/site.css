@@ -505,3 +505,18 @@ main .home-features.digest{display:block}
  .room .scene-text{padding:22px}
  .room .scene-text p{font-size:1rem}
 }
+
+.aerial-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.aerial-controls label{display:block;font-weight:700;min-width:0}
+.aerial-controls select{display:block;width:100%;margin-top:.3rem;padding:.65rem;font:inherit;background:#fff;color:#263e31;border:1px solid #727668;border-radius:4px}
+.aerial-hint{background:#e7ebdf;padding:.8rem}
+.aerial-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+.aerial-views:empty{display:none}
+.aerial-views figure{margin:0;min-width:0}
+.aerial-views figcaption{font-weight:700;padding:.5rem 0;font-size:1rem}
+.aerial-tile-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;aspect-ratio:1;overflow:hidden;background:#e8e3d7}
+.aerial-tile-grid>div{min-width:0;aspect-ratio:1}
+.aerial-tile-grid img{display:block;width:100%;height:100%;object-fit:fill;max-width:none;border-radius:0}
+.aerial-marker{position:absolute;width:14px;height:14px;transform:translate(-50%,-50%);border:3px solid #a61e22;border-radius:50%;box-shadow:0 0 0 2px white;pointer-events:none}
+.missing-tile{display:grid;place-items:center;background:#e7e4da;color:#394238;font-size:.9rem}
+@media(max-width:600px){.aerial-controls{grid-template-columns:1fr}.aerial-views{gap:.4rem}.aerial-views figcaption{font-size:.85rem}}
