@@ -1,0 +1,57 @@
+{
+  "source": "Keywords Operator / Google Ads keyword volume proxy",
+  "fetchedAt": "2026-12-14T00:55:14.985Z",
+  "note": "広告競合指数でありSEO難易度ではない。初回の概況取得。追加調査で更新。",
+  "keywords": [
+    {
+      "keyword": "50代 趣味",
+      "monthly": 1900,
+      "adCompetition": 7
+    },
+    {
+      "keyword": "老後 趣味",
+      "monthly": 1300,
+      "adCompetition": 6
+    },
+    {
+      "keyword": "60代 趣味",
+      "monthly": 720,
+      "adCompetition": 12
+    },
+    {
+      "keyword": "定年後 趣味",
+      "monthly": 390,
+      "adCompetition": 7
+    },
+    {
+      "keyword": "老後 趣味 女性",
+      "monthly": 210,
+      "adCompetition": 12
+    },
+    {
+      "keyword": "老後 趣味 ランキング",
+      "monthly": 170,
+      "adCompetition": 3
+    },
+    {
+      "keyword": "70代 趣味",
+      "monthly": 140,
+      "adCompetition": 6
+    },
+    {
+      "keyword": "60代 習い事",
+      "monthly": 110,
+      "adCompetition": 18
+    },
+    {
+      "keyword": "70代 習い事",
+      "monthly": 30,
+      "adCompetition": 7
+    },
+    {
+      "keyword": "老後 趣味 男性",
+      "monthly": 20,
+      "adCompetition": 3
+    }
+  ]
+}
