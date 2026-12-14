@@ -37,6 +37,22 @@ try{
   await page.locator('#library-search select[name="type"]').selectOption("趣味");
   assert.ok(await page.locator('.search-result[href="/hobbies/birdwatching/"]').isVisible());
   assert.equal(await page.locator('.search-result[href="/equipment/binoculars/"]').count(),0);
+  if(width===390){
+   await page.goto(origin+"/");
+   await page.locator(".menu-toggle").click();
+   assert.ok(await page.locator("#secondary").isVisible());
+   await page.keyboard.press("Escape");
+   assert.ok(await page.locator("#primary").isHidden());
+   await page.goto(origin+"/hobbies/shogi/");
+   await page.locator(".trial-box a").click();
+   await page.waitForSelector(".trial-result");
+   assert.equal(await page.locator(".trial-result h3").first().innerText(),"将棋");
+   const more=page.locator("#trial-results + button");
+   for(let i=0;i<5&&await more.isVisible();i++)await more.click();
+   const ids=await page.locator(".trial-result h3 a").evaluateAll(as=>as.map(a=>a.pathname));
+   const {hobbies}=await (await page.request.get(origin+"/assets/hobbies.json")).json();
+   assert.deepEqual(ids.sort(),hobbies.map(h=>"/hobbies/"+h.id+"/").sort());
+  }
   await page.goto(origin+"/start/");
   await page.locator('#trial-form select[name="purpose"]').selectOption("create");
   await page.locator('#trial-form select[name="place"]').selectOption("home");
@@ -48,6 +64,7 @@ try{
   await page.locator(".plan-card textarea").fill("もう一度試したい");
   await page.reload();
   await page.waitForFunction(()=>document.querySelector(".plan-card textarea")?.value==="もう一度試したい");
+  assert.match(await page.locator(".plan-card .trial-instruction").innerText(),/^次に試すこと　.{10}/);
   assert.ok(await page.locator(".plan-card input[type=checkbox]").isChecked());
   assert.equal(await page.locator(".plan-card select").inputValue(),"again");
   await page.locator(".plan-card").getByRole("button",{name:"この体験を外す"}).click();
