@@ -31,5 +31,12 @@
     "scope": "1948–2024, 2025+ no mintage values",
     "dash": null,
     "zero": 0
+  },
+  "editorialDecision": {
+    "result": "editorial_target_met",
+    "date": "2026-12-14",
+    "basis": "CI 49305977383 and 49306748365 success; 30/30 official image transport; full 79 inscriptions; art direction integrated",
+    "publication": "noindex retained pending actual visual inspection and production QA",
+    "price": "internal target only"
   }
 }

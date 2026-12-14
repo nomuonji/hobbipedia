@@ -1,5 +1,6 @@
 // Subject-specific editorial illustrations, not reconstructed maps or coin photographs.
 const illustrations={
+ "moonrise-direction":"<svg viewBox=\"0 0 660 370\" role=\"img\" aria-label=\"夜の屋根の向こう、異なる日に月が昇る三方向の模式図\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"660\" height=\"370\" fill=\"#263458\"/><g fill=\"#eddfb0\"><circle cx=\"77\" cy=\"44\" r=\"2\"/><circle cx=\"350\" cy=\"69\" r=\"2\"/><circle cx=\"583\" cy=\"43\" r=\"2\"/></g><path d=\"M0 252L85 206 158 242 237 198 317 250 400 211 480 249 572 201 660 244V370H0Z\" fill=\"#141d35\"/><g fill=\"#f7dea1\"><circle cx=\"140\" cy=\"169\" r=\"29\"/><circle cx=\"330\" cy=\"169\" r=\"29\"/><circle cx=\"520\" cy=\"169\" r=\"29\"/></g><g stroke=\"#f7dea1\" stroke-dasharray=\"5 4\"><path d=\"M140 201v77M330 201v77M520 201v77\"/></g><g fill=\"#fff0c7\" font-size=\"17\" font-family=\"serif\" text-anchor=\"middle\"><text x=\"140\" y=\"321\">東より北</text><text x=\"330\" y=\"321\">真東</text><text x=\"520\" y=\"321\">東より南</text><text x=\"330\" y=\"351\" font-size=\"12\">異なる日の月の出を比較する模式図</text></g></svg>",
  "historical-aerial-photos":`<svg viewBox="0 0 660 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="古い航空写真と今の地図に見立てた二枚の図。同じ線路と橋の位置に印を付け、昔の水路と今の道路を見比べる模式図。">
  <rect width="660" height="370" fill="#deedf3"/><g transform="rotate(-5 184 185)"><rect x="38" y="40" width="281" height="284" rx="2" fill="#b4bdba" opacity=".45"/><rect x="32" y="32" width="281" height="284" rx="2" fill="#fff9e7" stroke="#887e68"/><rect x="46" y="65" width="253" height="222" fill="#e8d6ae"/>
  <g fill="#b6b194" stroke="#9b9076" stroke-width="1.5"><path d="M51 69h72v74H51zM51 163h72v65H51zM51 245h72v36H51zM211 70h81v48h-81zM211 135h81v62h-81zM211 216h81v63h-81z"/><path d="M60 80h50v45H60zM227 143h48v40h-48zM224 227h57v39h-57z" fill="#cbbd96"/></g>
@@ -21,6 +22,7 @@ const illustrations={
  <g transform="translate(583 24)"><circle cx="0" cy="0" r="53" fill="#b7997f" opacity=".35"/><circle cx="0" cy="0" r="47" fill="#fffae9" stroke="#8e745c" stroke-width="2"/><circle cx="0" cy="0" r="36" fill="#6b402d"/><path d="M36 10q30-1 28 16t-24 13" fill="none" stroke="#fffae9" stroke-width="11"/><path d="M-20-13q12-9 29-7" fill="none" stroke="#b68964" stroke-width="4" stroke-linecap="round"/></g></svg>`
 };
 export const fieldEditions={
+ "moonrise-direction":{"host":5,"kicker":"夜更けの観察帖","headline":"月が出る屋根は、毎日違う。","caption":"同じ東の空でも月が出る場所は変わる。三つの目印から暦と比べる。","action":"月の出の方角を見比べる","anchor":"moon-compass"},
  "historical-aerial-photos":{host:1,kicker:"町の観察帖",headline:"昔の川を、今の道に探す。",caption:"昔と今の二枚に同じ目印を付ける。水面がなくなっても、道の曲がりに痕跡が残るかもしれない。",action:"近くの駅から、二つの目印を探す",anchor:"compare-photos"},
  "showa-coin-catalog":{host:3,kicker:"喫茶室の小さな収集帖",headline:"同い年の五円玉、穴がひとつ違う。",caption:"1949年銘には穴なしと穴ありの二種類がある。年銘だけでなく、形からも確かめる。",action:"手元の一枚を、図鑑で照合する",anchor:"identify"}
 };

@@ -1,3 +1,4 @@
+import {moonGuide} from "./moonrise-guide.mjs";
 import {coinGuide} from "./showa-coin-guide.mjs";
 import {aerialPhotoGuide} from "./aerial-photo-guide.mjs";
 // Original editorial decision guides. Scenarios and schedules are examples, not surveys or guarantees.
@@ -53,5 +54,6 @@ cases:[["公開資料から","oldmaps","classics"],["手持ちの道具から","
 cases:[["静かに手を動かす","watercolor","haiku"],["一人で知識を深める","classics","local-history"],["好きな日に観察する","oldmaps","birdwatching"]],action:"一人で完結する体験を一つ選び、必要なら後から交流を追加する。",ids:["watercolor","haiku","classics","local-history","oldmaps","birdwatching"],sourceIds:["aozora","gsi-maps","wbsj-intro"]}
 ,
 aerialPhotoGuide,
-coinGuide
+coinGuide,
+moonGuide
 ];

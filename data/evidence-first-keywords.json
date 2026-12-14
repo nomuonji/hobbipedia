@@ -553,8 +553,9 @@
           "demandStatus": "measured_nonzero",
           "organicDifficulty": null,
           "priority": "validate_first",
-          "status": "stocked_not_published",
-          "artifactStatus": "not_built"
+          "status": "draft_created",
+          "artifactStatus": "implemented_pending_QA",
+          "articlePath": "/guides/moonrise-direction/"
         },
         {
           "keyword": "月の位置 調べ方",
@@ -564,8 +565,9 @@
           "demandStatus": "measured_nonzero",
           "organicDifficulty": null,
           "priority": "secondary",
-          "status": "stocked_not_published",
-          "artifactStatus": "not_built"
+          "status": "draft_created",
+          "artifactStatus": "implemented_pending_QA",
+          "articlePath": "/guides/moonrise-direction/"
         },
         {
           "keyword": "月 観察 記録",
@@ -575,8 +577,9 @@
           "demandStatus": "measured_nonzero",
           "organicDifficulty": null,
           "priority": "secondary",
-          "status": "stocked_not_published",
-          "artifactStatus": "not_built"
+          "status": "draft_created",
+          "artifactStatus": "implemented_pending_QA",
+          "articlePath": "/guides/moonrise-direction/"
         },
         {
           "keyword": "月齢 カレンダー 印刷",
