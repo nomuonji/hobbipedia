@@ -12,12 +12,19 @@ try{
  for(const width of [390,768,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
-  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/compare/","/equipment/","/calendar/"]){
+  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);
    assert.ok(await page.locator("h1").isVisible(),path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+" "+path+" horizontal overflow");
    const ids=await page.locator("[id]").evaluateAll(nodes=>nodes.map(n=>n.id));assert.equal(new Set(ids).size,ids.length,path+" duplicate IDs");
   }
+  await page.goto(origin+"/hobbies/birdwatching/");
+  await page.locator('#equipment a[href="/equipment/binoculars/"]').click();
+  assert.equal(new URL(page.url()).pathname,"/equipment/binoculars/");
+  assert.ok(await page.locator('a.cardlink[href="/hobbies/astronomy/"]').isVisible());
+  await page.locator('a.cardlink[href="/hobbies/birdwatching/"]').click();
+  await page.locator('#equipment a[href="/techniques/bird-field-mark/"]').click();
+  assert.equal(new URL(page.url()).pathname,"/techniques/bird-field-mark/");
   await page.goto(origin+"/discover/?purpose=explore");
   await page.waitForFunction(()=>document.querySelector("#result-count").textContent!=="25件の趣味");
   assert.equal(await page.locator('select[name="purpose"]').inputValue(),"explore");
