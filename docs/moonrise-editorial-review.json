@@ -34,5 +34,12 @@
     "no arbitrary-date ephemeris; direct official link",
     "latest CI and screenshot visual inspection pending",
     "no real commissioned quote"
-  ]
+  ],
+  "editorialDecision": {
+    "result": "editorial_target_met",
+    "date": "2026-12-14",
+    "basis": "CI 49309053474 success, 58 accessibility views zero automated violations, 93 rows confirmed against 3 official tables, seasonal data and observation planner",
+    "publication": "noindex retained pending production visual QA",
+    "price": "internal target only"
+  }
 }

@@ -12,7 +12,7 @@ try{
  for(const width of [320,390,768,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
-  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/guides/historical-aerial-photos/","/guides/showa-coin-catalog/","/guides/moonrise-direction/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
+  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/guides/historical-aerial-photos/","/guides/showa-coin-catalog/","/guides/moonrise-direction/","/guides/ndl-digital-archive/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);
    assert.ok(await page.locator("h1").isVisible(),path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+" "+path+" horizontal overflow");
@@ -49,7 +49,7 @@ try{
    const next=await page.locator(".exchange a").getAttribute("href");
    assert.ok(rooms.includes(next)&&next!==path);
   }
-  for(const [article,host] of [["historical-aerial-photos","tatsu"],["showa-coin-catalog","mame"],["moonrise-direction","rui"]]){
+  for(const [article,host] of [["historical-aerial-photos","tatsu"],["showa-coin-catalog","mame"],["moonrise-direction","rui"],["ndl-digital-archive","tatsu"]]){
    const url="/guides/"+article+"/";
    await page.goto(origin+url);
    assert.equal(await page.locator(".field-opening svg[role=img]").count(),1);
@@ -62,8 +62,16 @@ try{
    assert.ok(await page.locator('.room-field-editions a[href="'+url+'"]').isVisible());
   }
   await page.goto(origin+"/guides/");
-  assert.equal(await page.locator(".field-guide-card svg").count(),3);
+  assert.equal(await page.locator(".field-guide-card svg").count(),4);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.route("https://dl.ndl.go.jp/api/iiif/**",r=>r.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="gray"/></svg>'}));
+  await page.goto(origin+"/guides/ndl-digital-archive/");
+  assert.equal(await page.locator(".archive-specimen").count(),5);
+  assert.equal(await page.locator(".archive-specimen img[alt]").count(),5);
+  for(const item of await page.locator(".archive-specimen img").all()){await item.scrollIntoViewIfNeeded();await item.evaluate(img=>img.decode());}
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/ndl-archive-"+width+".png",fullPage:true});
+  await page.unroute("https://dl.ndl.go.jp/api/iiif/**");
   await page.goto(origin+"/guides/moonrise-direction/");
   const mf=page.locator("#moon-form");await mf.locator('[name="day"]').selectOption("2");
   assert.match(await page.locator("#moon-result").innerText(),/月の出なし/);

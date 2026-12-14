@@ -176,8 +176,9 @@
           "demandStatus": "measured_nonzero",
           "organicDifficulty": null,
           "priority": "validate_first",
-          "status": "stocked_not_published",
-          "artifactStatus": "not_built"
+          "status": "draft_created",
+          "artifactStatus": "implemented_pending_QA",
+          "articlePath": "/guides/ndl-digital-archive/"
         },
         {
           "keyword": "国会図書館 個人送信",
@@ -187,8 +188,9 @@
           "demandStatus": "measured_nonzero",
           "organicDifficulty": null,
           "priority": "secondary",
-          "status": "stocked_not_published",
-          "artifactStatus": "not_built"
+          "status": "draft_created",
+          "artifactStatus": "implemented_pending_QA",
+          "articlePath": "/guides/ndl-digital-archive/"
         },
         {
           "keyword": "絶版 本 調べ方",
@@ -264,8 +266,9 @@
           "demandStatus": "measured_nonzero",
           "organicDifficulty": null,
           "priority": "validate_first",
-          "status": "stocked_not_published",
-          "artifactStatus": "not_built"
+          "status": "draft_created",
+          "artifactStatus": "implemented_pending_QA",
+          "articlePath": "/guides/ndl-digital-archive/"
         },
         {
           "keyword": "国会図書館 デジタルコレクション 印刷",
