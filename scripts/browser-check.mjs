@@ -19,6 +19,19 @@ try{
    if(path==="/"){assert.equal(await page.locator(".home-directory a").count(),13);assert.equal(await page.locator(".home-features a").count(),3);assert.equal(await page.locator(".home-library > a").count(),6);assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<(innerWidth<=680?6500:5600)),width+" home excessive length");const lines=await page.locator(".hero h1 span").evaluateAll(nodes=>nodes.map(n=>({width:n.scrollWidth,client:n.clientWidth,height:n.getBoundingClientRect().height,line:parseFloat(getComputedStyle(n).lineHeight)})));assert.equal(lines.length,2);for(const line of lines){assert.ok(line.width<=line.client+1,width+" hero text overflow");assert.ok(line.height<=line.line+1,width+" hero unexpected line wrap");}}
    const ids=await page.locator("[id]").evaluateAll(nodes=>nodes.map(n=>n.id));assert.equal(new Set(ids).size,ids.length,path+" duplicate IDs");
   }
+  await page.goto(origin+"/hobbies/bonsai/");
+  const paragraph=page.locator("#fieldnote p").last();
+  const size=()=>paragraph.evaluate(p=>parseFloat(getComputedStyle(p).fontSize));
+  const normal=await size();
+  await page.locator(".size-switch").click();
+  assert.ok(await size()>=normal*1.15);
+  for(const path of ["/","/hobbies/","/guides/after-retirement/","/start/","/hobbies/bonsai/"]){
+   await page.goto(origin+path);
+   await page.waitForSelector('.size-switch[aria-pressed="true"]');
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+" large text overflow "+path);
+  }
+  await page.locator(".size-switch").click();
+  assert.equal(await size(),normal);
   await page.goto(origin+"/hobbies/oldmaps/#town");
   const town=page.locator("#town");
   assert.ok(await town.getByRole("img",{name:/昔。/}).isVisible());

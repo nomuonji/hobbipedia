@@ -39,3 +39,20 @@ if(menu){
   if(event.key==="Escape"&&header.classList.contains("expanded")){toggle(false);menu.focus();}
  });
 }
+
+const resize=document.querySelector(".size-switch");
+if(resize){
+ const preference="hobbipedia.large";
+ function setSize(on){
+  document.documentElement.classList.toggle("large-print",on);
+  resize.setAttribute("aria-pressed",String(on));
+  resize.textContent=on?"標準に戻す":"文字を大きく";
+ }
+ try{setSize(localStorage.getItem(preference)==="1");}catch{}
+ resize.hidden=false;
+ resize.onclick=()=>{
+  const on=resize.getAttribute("aria-pressed")!=="true";
+  setSize(on);
+  try{localStorage.setItem(preference,on?"1":"0");}catch{}
+ };
+}
