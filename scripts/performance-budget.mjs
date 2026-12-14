@@ -1,0 +1,25 @@
+import {readFile,readdir} from "node:fs/promises";
+import {join} from "node:path";
+import {gzipSync} from "node:zlib";
+import assert from "node:assert/strict";
+const root="dist";
+const gzip=async file=>gzipSync(await readFile(file)).length;
+const assets=await readdir(join(root,"assets"));
+const sizes={};for(const name of assets) sizes[name]=await gzip(join(root,"assets",name));
+const pages=["/","/discover/","/start/","/search/","/compare/","/hobbies/bonsai/","/resources/","/equipment/","/guides/after-retirement/","/equipment/binoculars/"];
+const common=["site.css","site.mjs","filter.mjs"];
+const rows=[];
+for(const route of pages){
+ const file=join(root,route,"index.html");
+ const html=await gzip(file);
+ const extras=route==="/search/"?["search-ui.mjs","search.mjs","search.json"]:route==="/start/"?["journey-ui.mjs","journey.mjs","hobbies.json"]:["/discover/","/compare/"].includes(route)?["hobbies.json"]:[];
+ const transferred=html+[...new Set([...common,...extras])].reduce((n,a)=>n+(sizes[a]??0),0);
+ assert.ok(html<=60*1024,route+" HTML budget "+html);
+ assert.ok(transferred<=100*1024,route+" total gzip budget "+transferred);
+ rows.push({route,htmlGzipBytes:html,estimatedInitialGzipBytes:transferred});
+}
+assert.ok(sizes["site.css"]<=16*1024,"CSS budget");
+assert.ok(sizes["site.mjs"]<=12*1024,"common JavaScript budget");
+const {writeFile}=await import("node:fs/promises");
+await writeFile("reports/performance-budget.json",JSON.stringify({method:"gzip estimate, not field Core Web Vitals",budgets:{html:61440,total:102400,css:16384,commonJs:12288},assets:sizes,pages:rows},null,2));
+console.log("Gzip budgets passed",JSON.stringify(rows));

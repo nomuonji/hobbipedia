@@ -9,16 +9,51 @@ try{
  for(let i=0;i<50;i++){try{if((await fetch(origin)).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
  browser=await chromium.launch({headless:true});
  await mkdir("qa-screenshots",{recursive:true});
- for(const width of [390,768,1440]){
+ for(const width of [320,390,768,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
-  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/compare/","/equipment/","/calendar/"]){
+  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);
    assert.ok(await page.locator("h1").isVisible(),path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+" "+path+" horizontal overflow");
+   if(path==="/"){assert.equal(await page.locator(".home-directory a").count(),13);assert.equal(await page.locator(".home-features a").count(),3);assert.equal(await page.locator(".home-library > a").count(),6);assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<(innerWidth<=680?6500:5600)),width+" home excessive length");const lines=await page.locator(".hero h1 span").evaluateAll(nodes=>nodes.map(n=>({width:n.scrollWidth,client:n.clientWidth,height:n.getBoundingClientRect().height,line:parseFloat(getComputedStyle(n).lineHeight)})));assert.equal(lines.length,2);for(const line of lines){assert.ok(line.width<=line.client+1,width+" hero text overflow");assert.ok(line.height<=line.line+1,width+" hero unexpected line wrap");}}
    const ids=await page.locator("[id]").evaluateAll(nodes=>nodes.map(n=>n.id));assert.equal(new Set(ids).size,ids.length,path+" duplicate IDs");
   }
+  await page.goto(origin+"/hobbies/oldmaps/");
+  assert.ok(await page.locator('#resources a[href="https://service.gsi.go.jp/map-photos/app/"]').isVisible());
+  await page.goto(origin+"/");
+  await page.keyboard.press("Tab");assert.equal(await page.evaluate(()=>document.activeElement.className),"skip");
+  await page.keyboard.press("Enter");assert.equal(await page.evaluate(()=>document.activeElement.id),"main");
+  await page.goto(origin+"/hobbies/birdwatching/");
+  await page.locator('#equipment a[href="/equipment/binoculars/"]').click();
+  assert.equal(new URL(page.url()).pathname,"/equipment/binoculars/");assert.ok(await page.getByRole("heading",{name:"買う前に、選び方を決める"}).isVisible());assert.equal(await page.locator(".commercial-panel").count(),0);
+  assert.ok(await page.locator('a.cardlink[href="/hobbies/astronomy/"]').isVisible());
+  await page.locator('a.cardlink[href="/hobbies/birdwatching/"]').click();
+  await page.locator('#equipment a[href="/techniques/bird-field-mark/"]').click();
+  assert.equal(new URL(page.url()).pathname,"/techniques/bird-field-mark/");
+  await page.goto(origin+"/search/?q="+encodeURIComponent("双眼鏡"));
+  await page.waitForFunction(()=>document.querySelectorAll(".search-result").length>0);
+  assert.equal(await page.locator(".search-result").first().getAttribute("href"),"/equipment/binoculars/");
+  await page.locator('#library-search select[name="type"]').selectOption("趣味");
+  assert.ok(await page.locator('.search-result[href="/hobbies/birdwatching/"]').isVisible());
+  assert.equal(await page.locator('.search-result[href="/equipment/binoculars/"]').count(),0);
+  await page.goto(origin+"/start/");
+  await page.locator('#trial-form select[name="purpose"]').selectOption("create");
+  await page.locator('#trial-form select[name="place"]').selectOption("home");
+  await page.locator('#trial-form button[type="submit"]').click();
+  await page.waitForFunction(()=>document.querySelectorAll(".trial-result").length>0);
+  await page.locator(".trial-result").first().getByRole("button",{name:"体験リストに追加"}).click();
+  await page.locator(".plan-card input[type=checkbox]").check();
+  await page.locator(".plan-card select").selectOption("again");
+  await page.locator(".plan-card textarea").fill("もう一度試したい");
+  await page.reload();
+  await page.waitForFunction(()=>document.querySelector(".plan-card textarea")?.value==="もう一度試したい");
+  assert.ok(await page.locator(".plan-card input[type=checkbox]").isChecked());
+  assert.equal(await page.locator(".plan-card select").inputValue(),"again");
+  await page.locator(".plan-card").getByRole("button",{name:"この体験を外す"}).click();
+  assert.equal(await page.locator(".plan-card").count(),0);
   await page.goto(origin+"/discover/?purpose=explore");
+  if(width<=680){await page.locator("#filter-jump").click();assert.equal(await page.evaluate(()=>document.activeElement.id),"result-count");}
   await page.waitForFunction(()=>document.querySelector("#result-count").textContent!=="25件の趣味");
   assert.equal(await page.locator('select[name="purpose"]').inputValue(),"explore");
   await page.locator('input[name="q"]').fill("古地図");
@@ -28,17 +63,25 @@ try{
   await page.waitForFunction(()=>!document.querySelector("#empty").hidden);
   await page.locator('button[type="reset"]').click();
   await page.waitForFunction(()=>document.querySelector("#result-count").textContent==="25件の趣味");
+  await page.locator('select[name="space"]').selectOption("garden");
+  await page.waitForFunction(()=>document.querySelector("#result-count").textContent==="2件の趣味");
+  assert.ok(await page.locator('[data-hobby="bonsai"]').isVisible());
+  assert.ok(!(await page.locator('[data-hobby="haiku"]').isVisible()));
+  await page.locator('select[name="session"]').selectOption("long");
+  await page.waitForFunction(()=>!document.querySelector("#empty").hidden);
+  await page.locator('button[type="reset"]').click();
+  await page.waitForFunction(()=>document.querySelector("#result-count").textContent==="25件の趣味");
   for(const id of ["bonsai","haiku","coffee"])await page.locator('[data-compare="'+id+'"]').check();
   assert.ok(await page.locator('[data-compare="guitar"]').isDisabled());
   await page.locator("#compare-dock a").click();
   await page.waitForFunction(()=>document.querySelector("#compare-status").textContent==="3件を比較中");
-  assert.equal(await page.locator("#comparison thead th").count(),4);
+  assert.equal(await page.locator("#comparison thead th").count(),4);assert.ok(await page.getByRole("rowheader",{name:"買う前の体験"}).isVisible());
   await page.reload();await page.waitForFunction(()=>document.querySelector("#compare-status").textContent==="3件を比較中");
   await page.locator("#clear-compare").click();
   assert.equal(await page.locator("#comparison table").count(),0);
-  for(const path of ["/","/discover/","/hobbies/bonsai/"]){await page.goto(origin+path);await page.screenshot({path:"qa-screenshots/"+width+"-"+(path==="/"?"home":path.split("/").filter(Boolean).join("-"))+".png",fullPage:true});}
+  for(const path of ["/","/discover/","/start/","/hobbies/bonsai/","/guides/after-retirement/","/equipment/binoculars/"]){await page.goto(origin+path);await page.screenshot({path:"qa-screenshots/"+width+"-"+(path==="/"?"home":path.split("/").filter(Boolean).join("-"))+".png",fullPage:true});}
   assert.deepEqual(errors,[],width+" browser errors");
   await page.close();
  }
- console.log("Browser checks passed at 390, 768 and 1440px");
+ console.log("Browser checks passed at 320, 390, 768 and 1440px");
 }finally{if(browser)await browser.close();server.kill();}

@@ -1,1 +1,34 @@
-import {readdir,readFile,stat} from "node:fs/promises";import {join,resolve} from "node:path";import assert from "node:assert/strict";const root=resolve("dist");async function walk(dir){const entries=await readdir(dir,{withFileTypes:true});return (await Promise.all(entries.map(e=>e.isDirectory()?walk(join(dir,e.name)):[join(dir,e.name)]))).flat();}const pages=(await walk(root)).filter(p=>p.endsWith(".html"));assert.ok(pages.length>=45);for(const file of pages){const html=await readFile(file,"utf8");assert.match(html,/<html lang="ja">/);assert.equal((html.match(/<h1[ >]/g)||[]).length,1,file);assert.match(html,/<meta name="description"/);assert.match(html,/<main id="main">/);for(const match of html.matchAll(/(?:href|src)="(\/[^"#?]*)(?:[?#][^"]*)?"/g)){let path=join(root,match[1]);const st=await stat(path).catch(()=>null);assert.ok(st,file+": "+match[1]);if(st.isDirectory())assert.ok(await stat(join(path,"index.html")).catch(()=>null));}if(!process.env.SITE_URL)assert.match(html,/noindex,follow/);}console.log("Verified",pages.length,"HTML pages and internal links");
+import {readdir,readFile,stat} from "node:fs/promises";
+import {join,resolve,relative} from "node:path";
+import assert from "node:assert/strict";
+import {clusters} from "../data/editorial-plan.mjs";
+const root=resolve("dist"),origin=(process.env.SITE_URL||"").replace(/\/$/,"");
+async function walk(dir){const entries=await readdir(dir,{withFileTypes:true});return(await Promise.all(entries.map(e=>e.isDirectory()?walk(join(dir,e.name)):[join(dir,e.name)]))).flat();}
+const files=(await walk(root)).filter(p=>p.endsWith(".html"));
+const pages=new Map(await Promise.all(files.map(async file=>["/"+relative(root,file).replace(/index\.html$/,""),await readFile(file,"utf8")])));
+const manifest=JSON.parse(await readFile("reports/page-manifest.json","utf8"));
+assert.equal(pages.size,manifest.length);assert.equal(new Set(manifest.map(p=>p.path)).size,manifest.length);
+const titles=new Set(),descs=new Set(),indexed=[];
+for(const p of manifest){
+ const html=pages.get(p.path);assert.ok(html,p.path);
+ assert.match(html,/<html lang="ja">/);assert.equal((html.match(/<h1[ >]/g)||[]).length,1,p.path);assert.match(html,/<main\b[^>]*\bid="main"[^>]*>/);
+ assert.ok(p.title&&p.description);assert.ok(!titles.has(p.title),"duplicate title "+p.title);titles.add(p.title);
+ if(p.indexed){assert.ok(origin);assert.ok(!descs.has(p.description),"duplicate indexed description "+p.path);descs.add(p.description);indexed.push(origin+p.path);}
+ assert.ok(html.includes('<meta name="robots" content="'+(p.indexed?"index,follow":"noindex,follow")+'">'),p.path);
+ if(origin){assert.ok(html.includes('<link rel="canonical" href="'+origin+p.path+'">'),p.path);}else{assert.ok(!html.includes('rel="canonical"'));assert.ok(!p.indexed);}
+ for(const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)(?:[?#][^"]*)?"/g)){
+ const target=join(root,m[1]);const s=await stat(target).catch(()=>null);assert.ok(s,p.path+": "+m[1]);if(s.isDirectory())assert.ok(await stat(join(target,"index.html")).catch(()=>null));
+ }
+ for(const m of html.matchAll(/href="#([^"]+)"/g)){assert.ok(html.includes('id="'+m[1]+'"'),p.path+" fragment "+m[1]);}
+ const jsonld=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+ assert.equal(jsonld.length>0,p.indexed,p.path);
+ for(const j of jsonld.filter(j=>j["@type"]==="BreadcrumbList"))for(const item of j.itemListElement)assert.ok(pages.has(item.item.slice(origin.length)),item.item);
+}
+if(origin){const sitemap=await readFile(join(root,"sitemap.xml"),"utf8");assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),indexed.sort());}
+else assert.ok(!(await stat(join(root,"sitemap.xml")).catch(()=>null)));
+const queryOwners=new Map();
+for(const c of clusters){assert.equal(pages.has(c.url),c.status!=="planned",c.id);for(const q of c.queries){assert.ok(!queryOwners.has(q),q+" duplicate cluster");queryOwners.set(q,c.url);}for(const url of c.links)assert.ok(pages.has(url.split("?")[0]),c.id+" "+url);}
+const search=JSON.parse(await readFile(join(root,"assets/search.json"),"utf8"));
+assert.equal(new Set(search.map(x=>x.url)).size,search.length);
+for(const x of search)assert.ok(pages.has(x.url),x.url);
+console.log("Verified",pages.size,"pages,",indexed.length,"indexable,",search.length,"search records and",clusters.length,"editorial clusters");
