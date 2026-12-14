@@ -13,6 +13,7 @@ try{
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   // Keep external-image fixtures active from the first navigation; lazy decoding is checked separately.
+  await page.addInitScript(()=>{window.print=()=>{window.__printCalled=true;};});
   await page.route(/^https:\/\/dl\.ndl\.go\.jp\/api\/iiif\//,r=>r.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="gray"/></svg>'}));
 
   for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/guides/historical-aerial-photos/","/guides/showa-coin-catalog/","/guides/moonrise-direction/","/guides/ndl-digital-archive/","/guides/contour-reading/","/guides/life-story-template/","/guides/life-story-template/workbook/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
@@ -85,6 +86,7 @@ try{
   assert.equal(await page.locator(".life-print-page table tbody tr").first().locator("th").innerText(),"1");
   assert.equal(await page.locator(".life-interview-print > div").count(),8);
   await page.locator("#life-print").click();
+  assert.equal(await page.evaluate(()=>window.__printCalled),true);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/life-workbook-"+width+".png",fullPage:true});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
