@@ -21,6 +21,12 @@ try{
     for(const button of await page.locator(".people button,.moods button").all()){
      await button.click();
      const person=await button.getAttribute("data-person"), mood=await button.getAttribute("data-mood");
+     if(person!==null){
+      const scene=page.locator(".spotlight");
+      assert.equal(await scene.getAttribute("data-host"),person);
+      assert.ok((await scene.locator("a").innerText()).includes(await button.locator("strong").innerText()));
+      await scene.locator("img").evaluate(img=>img.decode());
+     }
      const rows=await page.locator(".today article").evaluateAll(els=>els.map(e=>e.dataset));
      assert.equal(new Set(rows.map(r=>r.index)).size,3);
      assert.ok(rows.every(r=>person!==null?r.host===person:mood==="all"||r.tags.split(" ").includes(mood)));
@@ -31,6 +37,17 @@ try{
     assert.ok((await page.locator(".today h2").allTextContents()).every(t=>!before.includes(t)));
    }
    const ids=await page.locator("[id]").evaluateAll(nodes=>nodes.map(n=>n.id));assert.equal(new Set(ids).size,ids.length,path+" duplicate IDs");
+  }
+  await page.goto(origin+"/people/");
+  const rooms=await page.locator(".hall a").evaluateAll(links=>links.map(a=>a.pathname));
+  assert.equal(new Set(rooms).size,6);
+  for(const path of rooms){
+   await page.goto(origin+path);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+" "+width);
+   await page.locator(".scene img").evaluate(img=>img.decode());
+   assert.equal(new Set(await page.locator(".today img").evaluateAll(els=>els.map(i=>i.src))).size,3);
+   const next=await page.locator(".exchange a").getAttribute("href");
+   assert.ok(rooms.includes(next)&&next!==path);
   }
   await page.goto(origin+"/hobbies/bonsai/");
   const paragraph=page.locator("#fieldnote p").last();
