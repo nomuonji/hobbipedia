@@ -312,8 +312,9 @@
           "demandStatus": "measured_nonzero",
           "organicDifficulty": null,
           "priority": "validate_first",
-          "status": "stocked_not_published",
-          "artifactStatus": "not_built"
+          "status": "draft_created",
+          "artifactStatus": "implemented_pending_QA",
+          "articlePath": "/guides/showa-coin-catalog/"
         },
         {
           "keyword": "古いお札 種類",
@@ -356,8 +357,9 @@
           "demandStatus": "measured_nonzero",
           "organicDifficulty": null,
           "priority": "validate_first",
-          "status": "stocked_not_published",
-          "artifactStatus": "not_built"
+          "status": "draft_created",
+          "artifactStatus": "implemented_pending_QA",
+          "articlePath": "/guides/showa-coin-catalog/"
         },
         {
           "keyword": "ギザ十 何年",
@@ -367,8 +369,9 @@
           "demandStatus": "measured_nonzero",
           "organicDifficulty": null,
           "priority": "validate_first",
-          "status": "stocked_not_published",
-          "artifactStatus": "not_built"
+          "status": "draft_created",
+          "artifactStatus": "implemented_pending_QA",
+          "articlePath": "/guides/showa-coin-catalog/"
         },
         {
           "keyword": "寛永通宝 種類",

@@ -12,7 +12,7 @@ try{
  for(const width of [320,390,768,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
-  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/guides/historical-aerial-photos/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
+  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/guides/historical-aerial-photos/","/guides/showa-coin-catalog/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);
    assert.ok(await page.locator("h1").isVisible(),path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+" "+path+" horizontal overflow");
@@ -49,6 +49,20 @@ try{
    const next=await page.locator(".exchange a").getAttribute("href");
    assert.ok(rooms.includes(next)&&next!==path);
   }
+  await page.goto(origin+"/guides/showa-coin-catalog/");
+  const cf=page.locator("#coin-filter");
+  await cf.locator('[name="value"]').selectOption("5");
+  await cf.locator('[name="year"]').fill("1949");
+  await cf.getByRole("button",{name:"候補を絞り込む"}).click();
+  assert.equal(await page.locator("#coin-table tbody tr:visible").count(),2);
+  await cf.locator('[name="hole"]').selectOption("false");
+  await cf.getByRole("button",{name:"候補を絞り込む"}).click();
+  assert.equal(await page.locator("#coin-table tbody tr:visible").count(),1);
+  assert.equal(await page.locator("#coin-table tbody tr:visible").getAttribute("data-coin"),"5-diet");
+  await cf.getByRole("button",{name:"全種類に戻す"}).click();
+  assert.equal(await page.locator("#coin-table tbody tr:visible").count(),15);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/coin-catalog-"+width+".png",fullPage:true});
   await page.goto(origin+"/guides/historical-aerial-photos/");
   const compare=page.locator("#aerial-comparison");
   assert.equal(await compare.locator("img").count(),0);

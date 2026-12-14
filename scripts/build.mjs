@@ -1,3 +1,4 @@
+import {renderCoinArticle,coinCsv,ledgerCsv} from "./showa-coin-article.mjs";
 import {renderAerialArticle,worksheetCsv} from "./aerial-photo-article.mjs";
 import {cast,voice,roster,guideVoice} from "./cast.mjs";
 import {outings,rooms,room} from "./outings.mjs";
@@ -94,6 +95,7 @@ await Promise.all([copyFile("public/site.css",join(root,"assets/site.css")),copy
 await copyFile("public/outings.mjs",join(root,"assets/outings.mjs"));
 await copyFile("public/aerial-compare.mjs",join(root,"assets/aerial-compare.mjs"));
 await copyFile("scripts/aerial-tiles.mjs",join(root,"assets/aerial-tiles.mjs"));
+await copyFile("public/coin-filter.mjs",join(root,"assets/coin-filter.mjs"));
 await cp("public/cast",join(root,"cast"),{recursive:true});
 await cp("public/photos",join(root,"photos"),{recursive:true});
 validateFrontPage(hobbies,guides);
@@ -113,6 +115,7 @@ await page("/start/","趣味の体験プラン","暮らしに合う趣味を選�
 await page("/compare/","趣味を比較","最大3つの趣味を選んで、始め方や準備を比較する。",intro("COMPARE","趣味を比較する","最大3つの趣味を並べて、違いを見てみましょう。")+'<section class="wrap section"><form id="compare-form" class="compare-form">'+[0,1,2].map(i=>'<label>趣味 '+(i+1)+'<select name="h'+i+'"><option value="">選択してください</option>'+opts(Object.fromEntries(hobbies.map(h=>[h.id,h.name])))+'</select></label>').join("")+'<button type="button" id="clear-compare" class="btn outline">選択をクリア</button></form><p id="compare-status" role="status"></p><div id="comparison" class="table-scroll" role="region" aria-label="趣味比較表" tabindex="0"></div><noscript>比較にはJavaScriptが必要です。</noscript>'+link("/discover/","趣味を探しに戻る →","more")+'</section>',{noindex:true});
 await page("/guides/","余暇の読みもの","人生の転換期や暮らしの条件に合わせた趣味の選び方。",intro("JOURNAL","余暇の読みもの","これからの時間をどう使うか、考えるための小さなガイド。")+'<div class="wrap">'+roster()+'</div>'+'<div class="wrap"><a class="read-story" href="'+story.url+'">巻頭特集　'+story.title+' →</a></div>'+section("趣味との出会い","GUIDES",guideCards()));
 for(const g of guides){
+if(g.id==="showa-coin-catalog"){await writeFile(join(root,"assets/showa-coin-catalog.csv"),coinCsv);await writeFile(join(root,"assets/coin-collection-ledger.csv"),ledgerCsv);await page("/guides/"+g.id+"/",g.title,g.lead,intro("FIELD GUIDE / COLLECTION",g.title,g.lead)+renderCoinArticle(),{noindex:true});continue;}
 if(g.id==="historical-aerial-photos"){await writeFile(join(root,"assets/aerial-photo-research.csv"),worksheetCsv);await page("/guides/"+g.id+"/",g.title,g.lead,intro("FIELD GUIDE / ARCHIVE",g.title,g.lead)+guideVoice(g.id)+renderAerialArticle(),{noindex:true});continue;}
 const toc='<nav class="guide-toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol>'+g.sections.map(([t],i)=>'<li><a href="#chapter-'+(i+1)+'">'+esc(t)+'</a></li>').join("")+'</ol></nav>';
 const matrix='<div class="guide-matrix">'+g.cases.map(([label,...ids])=>'<div><h3>'+esc(label)+'</h3>'+ids.map(id=>{const h=byId(id);return '<article><h4>'+link(route(h),h.name)+'</h4><p>'+esc(h.trial)+'</p><p class="micro">続ける費用：'+esc(h.ongoing)+'</p></article>';}).join("")+'</div>').join("")+'</div>';

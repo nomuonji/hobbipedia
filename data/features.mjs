@@ -1,3 +1,4 @@
+import {coinGuide} from "./showa-coin-guide.mjs";
 import {aerialPhotoGuide} from "./aerial-photo-guide.mjs";
 // Original editorial decision guides. Scenarios and schedules are examples, not surveys or guarantees.
 export const features=[
@@ -51,5 +52,6 @@ cases:[["公開資料から","oldmaps","classics"],["手持ちの道具から","
 ["安全とプライバシーは自分のペースとは別に考える","外出時は天候、道、帰宅手段を確認し、立入禁止区域や撮影の許可に配慮します。オンラインで記録を公開するときは、住所や詳細な行動予定などを不用意に載せないようにしましょう。"]],
 cases:[["静かに手を動かす","watercolor","haiku"],["一人で知識を深める","classics","local-history"],["好きな日に観察する","oldmaps","birdwatching"]],action:"一人で完結する体験を一つ選び、必要なら後から交流を追加する。",ids:["watercolor","haiku","classics","local-history","oldmaps","birdwatching"],sourceIds:["aozora","gsi-maps","wbsj-intro"]}
 ,
-aerialPhotoGuide
+aerialPhotoGuide,
+coinGuide
 ];

@@ -35,5 +35,12 @@
     "real image human/browser visual review beyond transport and official photo screenshots",
     "no actual commissioned quote or user performance measurement"
   ],
-  "release": "noindex retained pending latest verification; do not label verified commissioned value"
+  "release": "noindex retained pending latest verification; do not label verified commissioned value",
+  "editorialDecision": {
+    "date": "2026-12-14",
+    "result": "editorial_target_met",
+    "basis": "Three source-correlated cases, comparison, original diagrams, completed example, worksheet, prior full CI and 8/8 tile transport, latest static tests. Remaining visual review and latest CI are publication QA, not a reason for endless copy changes.",
+    "price": "internal target only; no real quote",
+    "publication": "noindex remains until QA"
+  }
 }
