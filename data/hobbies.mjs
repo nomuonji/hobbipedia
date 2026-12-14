@@ -1,3 +1,4 @@
+import {profiles} from "./profiles.mjs";
 // 編集上の目安であり、実測価格・医療評価・ランキングではない。
 export const categories = [
 ["art","美術・表現","描く、書く、かたちにする","01"],
@@ -44,7 +45,7 @@ const rows=[
 ["electronics","電子工作","digital","medium","home","create master","部品を組み合わせ、小さな仕組みを動かす。","低電圧の入門キット","電池式のLED回路を説明書に沿って作る","部品の役割を学ぶ","センサーや簡単な制御に挑戦する","家庭用電源・高電圧は扱わず、安全なキットを使う"],
 ["volunteer","地域ボランティア","community","low","out","social explore","暮らす街で役割と交流を持つ。","活動団体の案内","自治体や社会福祉協議会の募集を調べる","単発活動で内容と負担を確認する","無理なく継続できる活動を選ぶ","活動条件、保険、個人情報の取り扱いを確認"]
 ];
-export const hobbies=rows.map(([id,name,category,cost,place,p,description,tools,first,month,long,consider])=>({id,name,category,cost,place,purposes:p.split(" "),description,tools,first,month,long,consider}));
+export const hobbies=rows.map(([id,name,category,cost,place,p,description,tools,first,month,long,consider])=>({id,name,category,cost,place,purposes:p.split(" "),description,tools,first,month,long,consider,...profiles[id]}));
 export const guides=[
 {id:"after-retirement",title:"定年後の趣味を探す",lead:"時間ができたとき、何を選ぶか。まずは小さく試して、自分に合う時間の使い方を見つける。",sections:[["生活のリズムから考える","毎日少しずつ取り組めるもの、週に一度外出するもの、季節を待つもの。生活の中で無理なく続けられる頻度を考えます。"],["道具より体験を先に","借りられる道具や体験教室、図書館を活用し、続けたいと思ってから専用の道具を揃えます。"]],ids:["bonsai","oldmaps","haiku","choir"]},
 {id:"in-your-50s",title:"50代から始める趣味",lead:"仕事や家庭と両立しながら、これから先も楽しめるものを見つける。",sections:[["小さな時間で始める","まずは一回30分程度で区切れる活動から。時間を固定するより、取り組める場所と手順を準備する方法もあります。"],["数年先の楽しみを想像する","完成した作品、訪れた場所、演奏できる曲など、自分が増やしたい経験で選んでみましょう。"]],ids:["watercolor","coffee","language","woodworking"]},
