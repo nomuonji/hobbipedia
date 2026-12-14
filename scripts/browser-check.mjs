@@ -81,6 +81,8 @@ try{
   await life.getByRole("button",{name:"入力を消す"}).click();assert.equal(await page.locator("#life-preview").innerText(),"");
   assert.equal(await page.locator(".life-downloads a[download]").count(),5);
   assert.equal(await page.locator("#life-preview").getAttribute("role"),"region");
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/life-story-"+width+".png",fullPage:true});
   await page.goto(origin+"/guides/life-story-template/workbook/");
   assert.equal(await page.locator(".life-print-page").count(),4);
   assert.equal(await page.locator(".life-print-page table tbody tr").first().locator("th").innerText(),"1");
@@ -90,7 +92,6 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/life-workbook-"+width+".png",fullPage:true});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/life-story-"+width+".png",fullPage:true});
   await page.goto(origin+"/guides/contour-reading/");
   assert.equal(await page.locator(".contour-real-pair img[alt]").count(),2);
   const gradeForm=page.locator("#contour-grade");
