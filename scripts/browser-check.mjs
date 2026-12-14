@@ -57,7 +57,7 @@ try{
    const url="/guides/"+article+"/";
    await page.goto(origin+url);
    assert.equal(await page.locator(".field-opening svg[role=img]").count(),1);
-   if(article==="life-story-template"){assert.equal(await page.locator(".field-host-stamp img").count(),1);assert.ok(await page.locator(".field-host-stamp img").evaluate(img=>img.complete&&img.naturalWidth>0));assert.match(await page.locator(".field-host-stamp").innerText(),/喫茶のマメ/);}if(article==="bird-observation-log"){assert.equal(await page.locator(".field-host-stamp img").count(),1);assert.ok(await page.locator(".field-host-stamp img").evaluate(img=>img.complete&&img.naturalWidth>0));assert.match(await page.locator(".field-host-stamp").innerText(),/鳥見のチヨ/);}
+   if(article==="life-story-template"){assert.equal(await page.locator(".field-host-stamp img").count(),1);assert.ok(await page.locator(".field-host-stamp img").evaluate(img=>img.complete&&img.naturalWidth>0));assert.match(await page.locator(".field-host-stamp").innerText(),/喫茶のマメ/);}if(article==="bird-observation-log"){assert.equal(await page.locator('link[href*="field-guides.css"]').count(),1);assert.equal(await page.locator(".bird-app-grid>div").count(),4);assert.equal(await page.locator(".field-host-stamp img").count(),1);assert.ok(await page.locator(".field-host-stamp img").evaluate(img=>img.complete&&img.naturalWidth>0));assert.match(await page.locator(".field-host-stamp").innerText(),/鳥見のチヨ/);}
    assert.ok(await page.locator(".field-opening svg").isVisible());
    assert.ok(await page.locator('.guide-voice a[href="/people/'+host+'/"]').isVisible());
    assert.ok(await page.locator(".guide-voice img").evaluate(img=>img.complete&&img.naturalWidth>0));
