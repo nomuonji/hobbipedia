@@ -73,6 +73,17 @@ try{
   assert.ok(await page.locator("#moon-bearing").isVisible());
   await mf.locator('[name="day"]').selectOption("23");
   assert.match(await page.locator("#moon-result").innerText(),/16:44、59.2/);
+  const planner=page.locator("#moon-landmark-form");
+  await planner.locator('[name="target"]').fill("85");
+  await planner.getByRole("button",{name:"目印と比較する"}).click();
+  assert.match(await planner.getByRole("status").innerText(),/正面の木.*北寄り5.0/);
+  assert.equal(await planner.locator("#moon-landmark-marks rect").count(),2);
+  await planner.locator('[name="angle1"]').fill("");
+  await planner.locator('[name="angle2"]').fill("");
+  await planner.getByRole("button",{name:"目印と比較する"}).click();
+  assert.match(await planner.getByRole("status").innerText(),/目印の名前と角度/);
+  if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/moon-observation-"+width+".png",fullPage:true});
+
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.goto(origin+"/guides/showa-coin-catalog/");
   const cf=page.locator("#coin-filter");

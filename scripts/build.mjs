@@ -102,6 +102,7 @@ await copyFile("scripts/coin-identification.mjs",join(root,"assets/coin-identifi
 await copyFile("scripts/coin-mintage.mjs",join(root,"assets/coin-mintage.mjs"));
 await copyFile("data/moonrise-guide.mjs",join(root,"assets/moonrise-data.mjs"));
 await copyFile("public/moonrise-ui.mjs",join(root,"assets/moonrise-ui.mjs"));
+await copyFile("scripts/moonrise-observation.mjs",join(root,"assets/moonrise-observation.mjs"));
 await cp("public/cast",join(root,"cast"),{recursive:true});
 await cp("public/photos",join(root,"photos"),{recursive:true});
 validateFrontPage(hobbies,guides);

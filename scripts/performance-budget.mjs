@@ -12,7 +12,7 @@ const rows=[];
 for(const route of pages){
  const file=join(root,route,"index.html");
  const html=await gzip(file);
- const extras=route==="/guides/moonrise-direction/"?["moonrise-ui.mjs","moonrise-data.mjs"]:route==="/guides/showa-coin-catalog/"?["coin-filter.mjs","coin-identification.mjs","coin-mintage.mjs"]:route==="/guides/historical-aerial-photos/"?["aerial-compare.mjs","aerial-tiles.mjs"]:route==="/search/"?["search-ui.mjs","search.mjs","search.json"]:route==="/start/"?["journey-ui.mjs","journey.mjs","hobbies.json"]:["/discover/","/compare/"].includes(route)?["hobbies.json"]:[];
+ const extras=route==="/guides/moonrise-direction/"?["moonrise-ui.mjs","moonrise-data.mjs","moonrise-observation.mjs"]:route==="/guides/showa-coin-catalog/"?["coin-filter.mjs","coin-identification.mjs","coin-mintage.mjs"]:route==="/guides/historical-aerial-photos/"?["aerial-compare.mjs","aerial-tiles.mjs"]:route==="/search/"?["search-ui.mjs","search.mjs","search.json"]:route==="/start/"?["journey-ui.mjs","journey.mjs","hobbies.json"]:["/discover/","/compare/"].includes(route)?["hobbies.json"]:[];
  const fieldIcon=route==="/guides/moonrise-direction/"?await gzip(join(root,"cast","5-icon.webp")):route==="/guides/historical-aerial-photos/"?await gzip(join(root,"cast","1-icon.webp")):route==="/guides/showa-coin-catalog/"?await gzip(join(root,"cast","3-icon.webp")):0;
  const transferred=html+fieldIcon+(route==="/"?sizes["outings.mjs"]+Math.max(...await Promise.all(Array.from({length:6},(_,i)=>gzip(join(root,"cast",i+"-s.webp")))))+(await Promise.all(Array.from({length:6},(_,i)=>gzip(join(root,"cast",i+"-icon.webp"))))).reduce((a,b)=>a+b,0):0)+[...new Set([...common,...extras])].reduce((n,a)=>n+(sizes[a]??0),0);
  assert.ok(html<=60*1024,route+" HTML budget "+html);

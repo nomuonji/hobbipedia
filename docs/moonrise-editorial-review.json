@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-14",
+  "article": "/guides/moonrise-direction/",
+  "host": "夜更けのルイ",
+  "priorCI": 49308442714,
+  "officialSources": [
+    "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/m1303.html",
+    "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/m1306.html",
+    "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/m1309.html",
+    "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/m1312.html",
+    "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/m0012.html",
+    "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/m4812.html",
+    "https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou263.html",
+    "https://eco.mtk.nao.ac.jp/koyomi/site/"
+  ],
+  "data": "3 cities x 31 calendar days; rise time and azimuth checked against public tables; four dates of full moon and corresponding Tokyo rise values independently cross-referenced",
+  "competition": [
+    {
+      "url": "https://nightscape.tokyo/moon/",
+      "strength": "arbitrary-location map and date calculation"
+    },
+    {
+      "url": "https://yorozu-craft.com/hoshizora-sanpo/tsuki/guide.html",
+      "strength": "monthly data and explanation"
+    },
+    {
+      "url": "https://www.dainippon-tosho.co.jp/star/special/20090121_moon/index.html",
+      "strength": "historical photo comparison and periodic movement"
+    }
+  ],
+  "difference": "Not a live ephemeris service. Compare seasons and latitudes, then transfer official azimuth to two named landmarks, journal for seven days. No location collection or fabricated field observations.",
+  "limits": [
+    "original 93 rows are calculations, not observed photographs",
+    "no arbitrary-date ephemeris; direct official link",
+    "latest CI and screenshot visual inspection pending",
+    "no real commissioned quote"
+  ]
+}
