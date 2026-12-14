@@ -6,7 +6,7 @@ const root="dist";
 const gzip=async file=>gzipSync(await readFile(file)).length;
 const assets=await readdir(join(root,"assets"));
 const sizes={};for(const name of assets) sizes[name]=await gzip(join(root,"assets",name));
-const pages=["/","/discover/","/start/","/search/","/compare/","/hobbies/bonsai/","/resources/","/equipment/"];
+const pages=["/","/discover/","/start/","/search/","/compare/","/hobbies/bonsai/","/resources/","/equipment/","/guides/after-retirement/","/equipment/binoculars/"];
 const common=["site.css","site.mjs","filter.mjs"];
 const rows=[];
 for(const route of pages){
