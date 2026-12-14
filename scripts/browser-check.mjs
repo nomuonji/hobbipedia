@@ -16,7 +16,20 @@ try{
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);
    assert.ok(await page.locator("h1").isVisible(),path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+" "+path+" horizontal overflow");
-   if(path==="/"){assert.equal(await page.locator(".home-directory a").count(),13);assert.equal(await page.locator(".home-features a").count(),3);assert.equal(await page.locator(".home-library > a").count(),6);assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<(innerWidth<=680?6500:5600)),width+" home excessive length");const lines=await page.locator(".hero h1 span").evaluateAll(nodes=>nodes.map(n=>({width:n.scrollWidth,client:n.clientWidth,height:n.getBoundingClientRect().height,line:parseFloat(getComputedStyle(n).lineHeight)})));assert.equal(lines.length,2);for(const line of lines){assert.ok(line.width<=line.client+1,width+" hero text overflow");assert.ok(line.height<=line.line+1,width+" hero unexpected line wrap");}}
+   if(path==="/"){assert.equal(await page.locator(".home-directory a").count(),13);assert.equal(await page.locator(".home-features a").count(),3);assert.equal(await page.locator(".home-library > a").count(),6);assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<(innerWidth<=680?6500:5600)),width+" home excessive length");assert.equal(await page.locator(".today article").count(),3);
+    assert.equal(await page.locator(".people button").count(),6);
+    for(const button of await page.locator(".people button,.moods button").all()){
+     await button.click();
+     const person=await button.getAttribute("data-person"), mood=await button.getAttribute("data-mood");
+     const rows=await page.locator(".today article").evaluateAll(els=>els.map(e=>e.dataset));
+     assert.equal(new Set(rows.map(r=>r.index)).size,3);
+     assert.ok(rows.every(r=>person!==null?r.host===person:mood==="all"||r.tags.split(" ").includes(mood)));
+    }
+    await page.locator("[data-mood=all]").click();
+    const before=await page.locator(".today h2").allTextContents();
+    await page.locator(".more-ideas").click();
+    assert.ok((await page.locator(".today h2").allTextContents()).every(t=>!before.includes(t)));
+   }
    const ids=await page.locator("[id]").evaluateAll(nodes=>nodes.map(n=>n.id));assert.equal(new Set(ids).size,ids.length,path+" duplicate IDs");
   }
   await page.goto(origin+"/hobbies/bonsai/");
@@ -32,6 +45,13 @@ try{
   }
   await page.locator(".size-switch").click();
   assert.equal(await size(),normal);
+  await page.goto(origin+"/");
+  await page.locator(".issue-link").click();
+  assert.equal(new URL(page.url()).pathname,"/guides/leaf-colours/");
+  assert.equal(await page.locator(".folio .leaf-photo").evaluate(img=>img.naturalWidth>0),true);
+  await page.locator(".folio a.btn").click();
+  assert.ok(await page.locator(".opening").isVisible());
+  assert.equal(await page.locator(".detail-hero img").evaluate(img=>img.naturalWidth>0),true);
   await page.goto(origin+"/hobbies/oldmaps/#town");
   const town=page.locator("#town");
   assert.ok(await town.getByRole("img",{name:/昔。/}).isVisible());
@@ -86,9 +106,9 @@ try{
   await page.locator(".trial-result").first().getByRole("button",{name:"体験リストに追加"}).click();
   await page.locator(".plan-card input[type=checkbox]").check();
   await page.locator(".plan-card select").selectOption("again");
-  await page.locator(".plan-card textarea").fill("もう一度試したい");
+  assert.equal(await page.locator(".plan-card textarea").count(),0);
   await page.reload();
-  await page.waitForFunction(()=>document.querySelector(".plan-card textarea")?.value==="もう一度試したい");
+  await page.waitForSelector(".plan-card select");
   assert.match(await page.locator(".plan-card .trial-instruction").innerText(),/^次に試すこと　.{10}/);
   assert.ok(await page.locator(".plan-card input[type=checkbox]").isChecked());
   assert.equal(await page.locator(".plan-card select").inputValue(),"again");

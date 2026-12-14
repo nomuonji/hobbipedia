@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 1,
+  "site": "HOBBIPEDIA",
+  "researchDate": "2026-12-14",
+  "purpose": "独自成果物を提供しやすい検索意図の候補。AI検出器を欺く目的ではなく、検索者に追加価値を提供する。Googleの順位・判定は保証しない。",
+  "relatedStock": "data/edge-keywords.json",
+  "source": {
+    "provider": "google_ads_keyword_volume_proxy",
+    "fetchedAt": "2026-12-14T13:18:06.582Z",
+    "geo": "Japan (2392)",
+    "language": "Japanese (1005)",
+    "period": "2025-12 to 2026-11",
+    "policy": [
+      "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content/",
+      "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    ]
+  },
+  "summary": {
+    "total": 50,
+    "nonzero": 35,
+    "missing": 15,
+    "priority": 23,
+    "groups": 5
+  },
+  "releaseRules": [
+    "一次資料のURLだけでは合格としない。各KWのdeliverableを制作・実データで確認する。",
+    "既存公式サイトで完結する検索（ナビゲーション意図）は原則保留、独立した比較・調査手順・記録用途がある場合に限る。",
+    "独自データ・画像の権利・出典・観測日・検証方法を保存する。現地観察・商品使用・操作を行っていない場合は行ったと書かない。",
+    "検索意図が重複するKWは同じページへ統合、地名・日付・年齢差し替えだけでページ量産しない。",
+    "広告競合指数はSEO難易度ではない。全KWの自然検索競合は未確認。検索量0/履歴なしは欠測扱い。",
+    "医療・資産価値の断定を避ける。出典不足・実物未制作・競合と比較して固有価値なしなら公開しない。"
+  ],
+  "groups": [
+    {
+      "id": "historical-map-lab",
+      "name": "昔の街を自分で調べる",
+      "sources": [
+        "https://service.gsi.go.jp/map-photos/app/map",
+        "https://maps.gsi.go.jp/help/intro/looklist/2-nendai.html",
+        "https://maps.gsi.go.jp/development/ichiran.html"
+      ],
+      "asset": "同一地点・同一縮尺の年代別比較と読図用の注釈、出典・撮影年・利用条件を付した事例集。",
+      "gate": "最低3地点を実際に比較。画像・タイルの利用条件と出典を確認し、変化の解釈と観測を分離。",
+      "sourceStatus": "official_source_pages_verified_2026-12-14; actual_artifact_not_built",
+      "keywords": [
+        {
+          "keyword": "昭和の航空写真",
+          "deliverable": "昭和の年代別写真の収録範囲と実際の比較例",
+          "monthly": 140,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "地理院地図 昔の写真",
+          "deliverable": "年代レイヤーの操作と対象地域の見え方",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_or_no_history",
+          "organicDifficulty": null,
+          "priority": "hold_for_evidence",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "昔の航空写真 ダウンロード",
+          "deliverable": "閲覧・取得・転載の違いと公式操作手順",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_or_no_history",
+          "organicDifficulty": null,
+          "priority": "hold_for_evidence",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "航空写真 1945年",
+          "deliverable": "撮影時期・場所・画像欠落の具体例",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_or_no_history",
+          "organicDifficulty": null,
+          "priority": "hold_for_evidence",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "古地図 現在 比較",
+          "deliverable": "同地点の比較画像と変化を読める注釈",
+          "monthly": 10,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "secondary",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "地形図 読み方",
+          "deliverable": "凡例付きの実例問題と解答",
+          "monthly": 170,
+          "adCompetition": 5,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "地形図 等高線",
+          "deliverable": "実際の地形図から断面図を作成",
+          "monthly": 480,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "旧版地形図",
+          "deliverable": "縮尺と刊行年による調査経路表",
+          "monthly": 390,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "地理院地図 断面図",
+          "deliverable": "実ルートの標高断面・操作確認",
+          "monthly": 170,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "地理院地図 距離 測定",
+          "deliverable": "実際の散歩ルートで距離計測の再現例",
+          "monthly": 10,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "secondary",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        }
+      ]
+    },
+    {
+      "id": "archive-reading",
+      "name": "昭和の資料・絶版資料を発掘する",
+      "sources": [
+        "https://www.ndl.go.jp/use/digital_transmission_individuals",
+        "https://www.ndl.go.jp/help/service_digi_individuals",
+        "https://www.ndl.go.jp/news/fy2026/261204_01",
+        "https://ndlsearch.ndl.go.jp/"
+      ],
+      "asset": "書誌・公開区分・年代・検索語・資料IDを記録したテーマ別の読書目録、検索の再現手順。",
+      "gate": "実在する資料5件以上について書誌と閲覧条件を確認。閲覧できることを転載可能と扱わない。",
+      "sourceStatus": "official_source_pages_verified_2026-12-14; actual_artifact_not_built",
+      "keywords": [
+        {
+          "keyword": "国会図書館 デジタルコレクション 使い方",
+          "deliverable": "公開区分ごとの検索操作と具体的資料ID",
+          "monthly": 110,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "国会図書館 個人送信",
+          "deliverable": "2026年12月の対象拡大を含む利用条件と事例",
+          "monthly": 10,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "secondary",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "絶版 本 調べ方",
+          "deliverable": "実在する絶版本の書誌・所蔵・閲覧経路比較",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_or_no_history",
+          "organicDifficulty": null,
+          "priority": "hold_for_evidence",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "昔の新聞 閲覧",
+          "deliverable": "時代と公開区分別の所蔵調査例",
+          "monthly": 50,
+          "adCompetition": 6,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "昔の雑誌 読みたい",
+          "deliverable": "実在雑誌の号単位の探索例",
+          "monthly": 30,
+          "adCompetition": 12,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "昭和 雑誌 アーカイブ",
+          "deliverable": "閲覧可能な雑誌・刊年・目次リンク",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_or_no_history",
+          "organicDifficulty": null,
+          "priority": "hold_for_evidence",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "昔の教科書 閲覧",
+          "deliverable": "年代別の実在教科書と閲覧条件",
+          "monthly": 20,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "secondary",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "古い本 デジタル",
+          "deliverable": "実際に読める古書のテーマ別目録",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_or_no_history",
+          "organicDifficulty": null,
+          "priority": "hold_for_evidence",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "国会図書館 デジタルコレクション ダウンロード",
+          "deliverable": "公開区分ごとの実操作・制約比較",
+          "monthly": 50,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "国会図書館 デジタルコレクション 印刷",
+          "deliverable": "公開区分別の印刷可否の公式仕様比較",
+          "monthly": 40,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        }
+      ]
+    },
+    {
+      "id": "coin-catalog",
+      "name": "手元の古いお金を調べる",
+      "sources": [
+        "https://www.imes.boj.or.jp/cm/research/",
+        "https://www.imes.boj.or.jp/cm/history/haifu/",
+        "https://www.imes.boj.or.jp/cm/service/index.html",
+        "https://www.imes.boj.or.jp/cm/history/index.html"
+      ],
+      "asset": "公式資料で確認した年号・寸法・材質・意匠の比較表、識別フローと印刷用収集台帳。",
+      "gate": "記載値を個々の公式資料と照合。画像は利用条件を確認し、真贋や市場価格・投資利益の断定をしない。",
+      "sourceStatus": "official_source_pages_verified_2026-12-14; actual_artifact_not_built",
+      "keywords": [
+        {
+          "keyword": "古銭 種類 一覧",
+          "deliverable": "時代・額面・材質の比較可能な目録",
+          "monthly": 390,
+          "adCompetition": 5,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "昔のお金 一覧",
+          "deliverable": "明治以降の貨幣・紙幣の年代順表",
+          "monthly": 210,
+          "adCompetition": 2,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "古いお札 種類",
+          "deliverable": "発行時期と意匠の識別表",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_or_no_history",
+          "organicDifficulty": null,
+          "priority": "hold_for_evidence",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "記念硬貨 一覧",
+          "deliverable": "公式発行資料照合と収集チェックリスト",
+          "monthly": 320,
+          "adCompetition": 8,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "硬貨 年号 一覧",
+          "deliverable": "年号・額面・発行情報の照合表",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_or_no_history",
+          "organicDifficulty": null,
+          "priority": "hold_for_evidence",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "穴のない5円玉",
+          "deliverable": "意匠・年号・仕様の公式根拠付き識別表",
+          "monthly": 30,
+          "adCompetition": 4,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "ギザ十 何年",
+          "deliverable": "年号と意匠を公式資料で照合",
+          "monthly": 40,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "寛永通宝 種類",
+          "deliverable": "所蔵資料ID付きの分類例・判別限界",
+          "monthly": 390,
+          "adCompetition": 8,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "古銭 重さ",
+          "deliverable": "公式寸法・重量と家庭測定の限界の表",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_or_no_history",
+          "organicDifficulty": null,
+          "priority": "hold_for_evidence",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "古銭 台帳",
+          "deliverable": "出典欄・状態欄付き印刷用収集台帳",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_or_no_history",
+          "organicDifficulty": null,
+          "priority": "hold_for_evidence",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        }
+      ]
+    },
+    {
+      "id": "citizen-naturalist",
+      "name": "観察を記録・研究に変える",
+      "sources": [
+        "https://ikilog.biodic.go.jp/",
+        "https://ikilog.biodic.go.jp/Investigation/",
+        "https://www.env.go.jp/nature/biodic/ikilog/",
+        "https://www.kahaku.go.jp/kenkyu/data.html"
+      ],
+      "asset": "実在する市民参加型調査・標本DBの使い方、観察項目と印刷用記録カード。",
+      "gate": "調査・データの実在、募集状態、記録条件を確認。観察の実体験を捏造せず、希少種の位置情報に配慮。",
+      "sourceStatus": "official_source_pages_verified_2026-12-14; actual_artifact_not_built",
+      "keywords": [
+        {
+          "keyword": "いきものログ",
+          "deliverable": "参加可能な調査と入力項目・条件の確認",
+          "monthly": 720,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "市民科学 日本",
+          "deliverable": "実在する調査の主催・対象・参加条件比較",
+          "monthly": 10,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "secondary",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "生き物 観察 記録",
+          "deliverable": "日付・場所・特徴・写真の記録シート",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_or_no_history",
+          "organicDifficulty": null,
+          "priority": "hold_for_evidence",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "野鳥 観察 記録",
+          "deliverable": "種名未確定も扱えるフィールドノート",
+          "monthly": 90,
+          "adCompetition": 1,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "野鳥 観察 ノート",
+          "deliverable": "記録の具体例と印刷用台帳",
+          "monthly": 40,
+          "adCompetition": 60,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "植物 観察 記録",
+          "deliverable": "同じ植物の季節変化を比較する観察表",
+          "monthly": 20,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "secondary",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "植物 標本 データベース",
+          "deliverable": "標本資料ID・学名・採集情報の検索事例",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_or_no_history",
+          "organicDifficulty": null,
+          "priority": "hold_for_evidence",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "昆虫 標本 データベース",
+          "deliverable": "標本画像の検索経路と識別の限界",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_or_no_history",
+          "organicDifficulty": null,
+          "priority": "hold_for_evidence",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "自然観察 ノート",
+          "deliverable": "季節別の観察欄と見本データ（架空例と明記）",
+          "monthly": 10,
+          "adCompetition": 27,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "secondary",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "野鳥 分布 図",
+          "deliverable": "公開データの範囲・時点・偏りを示す地図読解例",
+          "monthly": 10,
+          "adCompetition": 4,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "secondary",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        }
+      ]
+    },
+    {
+      "id": "astronomy-calendar",
+      "name": "星空を観察するための暦と記録",
+      "sources": [
+        "https://eco.mtk.nao.ac.jp/koyomi/",
+        "https://eco.mtk.nao.ac.jp/koyomi/koyomix/",
+        "https://eco.mtk.nao.ac.jp/koyomi/dni/index.html"
+      ],
+      "asset": "公式暦との照合に基づく場所別の観察計画表、月の出入り・高度方位を含む記録シート。",
+      "gate": "公式計算結果と例示日時・地域を照合。日時・タイムゾーン・地平線条件を明記し、単純な日別ページ量産はしない。",
+      "sourceStatus": "official_source_pages_verified_2026-12-14; actual_artifact_not_built",
+      "keywords": [
+        {
+          "keyword": "月の出 方角",
+          "deliverable": "特定日・特定地点の方角・時刻の比較事例",
+          "monthly": 590,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "月の位置 調べ方",
+          "deliverable": "日時・地点を変えた公式計算の実例",
+          "monthly": 10,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "secondary",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "月 観察 記録",
+          "deliverable": "月相・高度・時刻を記録する印刷用シート",
+          "monthly": 20,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "secondary",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "月齢 カレンダー 印刷",
+          "deliverable": "公式暦で検証した月間観察用フォーマット",
+          "monthly": 10,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "secondary",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "星座 観察 記録",
+          "deliverable": "日時・方角・条件を記録するシート",
+          "monthly": 10,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "secondary",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "星空 方角 調べ方",
+          "deliverable": "実際の日時・地点を用いた方角確認手順",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_or_no_history",
+          "organicDifficulty": null,
+          "priority": "hold_for_evidence",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "日の入り 方角",
+          "deliverable": "同地点・季節別の方角比較と計算の根拠",
+          "monthly": 590,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "月の満ち欠け 観察",
+          "deliverable": "一か月分の観察計画・理論値と観測値の区別",
+          "monthly": 40,
+          "adCompetition": 0,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "月の出 時刻 地域",
+          "deliverable": "公式データの複数地点比較",
+          "monthly": null,
+          "adCompetition": null,
+          "demandStatus": "provider_zero_or_no_history",
+          "organicDifficulty": null,
+          "priority": "hold_for_evidence",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        },
+        {
+          "keyword": "天体観測 ノート",
+          "deliverable": "月・星座・天候・機材の記録テンプレート",
+          "monthly": 260,
+          "adCompetition": 9,
+          "demandStatus": "measured_nonzero",
+          "organicDifficulty": null,
+          "priority": "validate_first",
+          "status": "stocked_not_published",
+          "artifactStatus": "not_built"
+        }
+      ]
+    }
+  ]
+}
