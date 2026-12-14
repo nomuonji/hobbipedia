@@ -51,5 +51,12 @@
     ],
     "checked": "GSI images opened and visually checked; city official text; paper extracted text p.76; PDF screenshot failed",
     "limitations": "Not current surveyed elevation or route measurement; image rendering in page unverified."
+  },
+  "editorialDecision": {
+    "result": "editorial_target_met",
+    "date": "2026-12-14",
+    "basis": "CI 49313073662 success; 62 accessibility views zero automated violations; GSI two images and municipal data reverified; study indexed excerpt corroborates elevation figures",
+    "publication": "noindex retained pending production visual QA",
+    "price": "internal target only"
   }
 }

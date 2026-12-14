@@ -1,3 +1,4 @@
+import {lifeGuide} from "./life-story-guide.mjs";
 import {contourGuide} from "./contour-guide.mjs";
 import {ndlGuide} from "./ndl-archive-guide.mjs";
 import {moonGuide} from "./moonrise-guide.mjs";
@@ -59,5 +60,6 @@ aerialPhotoGuide,
 coinGuide,
 moonGuide,
 ndlGuide,
-contourGuide
+contourGuide,
+lifeGuide
 ];

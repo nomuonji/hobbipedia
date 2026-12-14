@@ -336,8 +336,10 @@
           "demandStatus": "measured_nonzero",
           "measurementBatch": "A",
           "priority": "A_validate",
-          "status": "stocked_not_published",
-          "organicDifficulty": null
+          "status": "draft_created",
+          "organicDifficulty": null,
+          "articlePath": "/guides/life-story-template/",
+          "artifactStatus": "implemented_pending_QA"
         },
         {
           "keyword": "家系図 自分で 作り方",
@@ -366,8 +368,10 @@
           "demandStatus": "measured_nonzero",
           "measurementBatch": "B",
           "priority": "benchmark",
-          "status": "stocked_not_published",
-          "organicDifficulty": null
+          "status": "draft_created",
+          "organicDifficulty": null,
+          "articlePath": "/guides/life-story-template/",
+          "artifactStatus": "implemented_pending_QA"
         },
         {
           "keyword": "自分史 年表",
@@ -376,8 +380,10 @@
           "demandStatus": "measured_nonzero",
           "measurementBatch": "B",
           "priority": "B_validate",
-          "status": "stocked_not_published",
-          "organicDifficulty": null
+          "status": "draft_created",
+          "organicDifficulty": null,
+          "articlePath": "/guides/life-story-template/",
+          "artifactStatus": "implemented_pending_QA"
         },
         {
           "keyword": "自分史 ノート",
@@ -396,8 +402,10 @@
           "demandStatus": "measured_nonzero",
           "measurementBatch": "B",
           "priority": "A_validate",
-          "status": "stocked_not_published",
-          "organicDifficulty": null
+          "status": "draft_created",
+          "organicDifficulty": null,
+          "articlePath": "/guides/life-story-template/",
+          "artifactStatus": "implemented_pending_QA"
         },
         {
           "keyword": "家系図 作り方",

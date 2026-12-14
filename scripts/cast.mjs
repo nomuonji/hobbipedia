@@ -61,6 +61,7 @@ export function bookshelf(c){
 }
 
 export const reading={
+ "life-story-template":[3,"写真の裏に昭和四十三年と書いてありましてね。どこの駅だったか、珈琲が冷めるまで考えてみましょう。"],
  "contour-reading":[1,"坂の上の道は地図だと線が詰まっている。今度は、川のほうへ下りる道を一本選んでみるか。"],
  "ndl-digital-archive":[1,"昔の町の本を開いたら、いつもの橋に別の名前が書いてあった。今日は地図と本を並べてみるか。"],
  "moonrise-direction":[5,"昨日の屋根から昇ると思って本を伏せたら、まだいない。今日は隣の煙突の向こうを先に見てみよう。"],

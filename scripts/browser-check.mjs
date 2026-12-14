@@ -15,7 +15,7 @@ try{
   // Keep external-image fixtures active from the first navigation; lazy decoding is checked separately.
   await page.route(/^https:\/\/dl\.ndl\.go\.jp\/api\/iiif\//,r=>r.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="gray"/></svg>'}));
 
-  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/guides/historical-aerial-photos/","/guides/showa-coin-catalog/","/guides/moonrise-direction/","/guides/ndl-digital-archive/","/guides/contour-reading/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
+  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/resources/","/guides/in-your-60s/","/guides/in-your-70s/","/guides/historical-aerial-photos/","/guides/showa-coin-catalog/","/guides/moonrise-direction/","/guides/ndl-digital-archive/","/guides/contour-reading/","/guides/life-story-template/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);
    assert.ok(await page.locator("h1").isVisible(),path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+" "+path+" horizontal overflow");
@@ -52,7 +52,7 @@ try{
    const next=await page.locator(".exchange a").getAttribute("href");
    assert.ok(rooms.includes(next)&&next!==path);
   }
-  for(const [article,host] of [["historical-aerial-photos","tatsu"],["showa-coin-catalog","mame"],["moonrise-direction","rui"],["ndl-digital-archive","tatsu"],["contour-reading","tatsu"]]){
+  for(const [article,host] of [["historical-aerial-photos","tatsu"],["showa-coin-catalog","mame"],["moonrise-direction","rui"],["ndl-digital-archive","tatsu"],["contour-reading","tatsu"],["life-story-template","mame"]]){
    const url="/guides/"+article+"/";
    await page.goto(origin+url);
    assert.equal(await page.locator(".field-opening svg[role=img]").count(),1);
@@ -65,9 +65,21 @@ try{
    assert.ok(await page.locator('.room-field-editions a[href="'+url+'"]').isVisible());
   }
   await page.goto(origin+"/guides/");
-  assert.equal(await page.locator(".field-guide-card svg").count(),5);
+  assert.equal(await page.locator(".field-guide-card svg").count(),6);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 
+  await page.goto(origin+"/guides/life-story-template/");
+  const life=page.locator("#life-scene-form");
+  await life.locator('[name="memory"]').fill("赤い屋根");
+  await life.locator('[name="unknown"]').fill("駅名は不明");
+  await life.getByRole("button",{name:"記録を整える"}).click();
+  assert.match(await page.locator("#life-preview").innerText(),/覚えていること.*赤い屋根/s);
+  assert.match(await page.locator("#life-preview").innerText(),/未確認のこと.*駅名は不明/s);
+  const dlPromise=page.waitForEvent("download");await life.getByRole("button",{name:"テキストを保存"}).click();assert.equal((await dlPromise).suggestedFilename(),"my-life-story.txt");
+  await life.getByRole("button",{name:"入力を消す"}).click();assert.equal(await page.locator("#life-preview").innerText(),"");
+  assert.equal(await page.locator(".life-downloads a[download]").count(),4);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/life-story-"+width+".png",fullPage:true});
   await page.goto(origin+"/guides/contour-reading/");
   assert.equal(await page.locator(".contour-real-pair img[alt]").count(),2);
   const gradeForm=page.locator("#contour-grade");

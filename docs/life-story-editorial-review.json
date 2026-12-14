@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-14",
+  "article": "/guides/life-story-template/",
+  "host": "喫茶のマメ",
+  "sources": [
+    [
+      "一般社団法人自分史活用推進協議会：自分年表作成と写真整理③",
+      "https://jibun-shi.org/howtomake/nenpyotophoto3/"
+    ],
+    [
+      "同：自分年表作成と写真整理④-3",
+      "https://jibun-shi.org/howtomake/jibunnenpyotoshasinseiri4-3/"
+    ],
+    [
+      "国立国会図書館：年表から日記を見る",
+      "https://www.ndl.go.jp/nikki/timeline/"
+    ],
+    [
+      "警視庁：個人情報流出防止",
+      "https://www.keishicho.metro.tokyo.lg.jp/kurashi/cyber/notes/personal_info.html"
+    ],
+    [
+      "法務省：SNSは便利で怖い",
+      "https://www.moj.go.jp/seinen/chapter_06/commentary.html"
+    ]
+  ],
+  "competitorReview": [
+    "https://jp.klang.ai/use-cases/life-story/",
+    "https://insight.pohoda.jp/guide/jibunshi-template",
+    "https://msgc.snaptools.jp/guide/life-timeline.php"
+  ],
+  "difference": "Evidence-aware timeline, separates remembered events, document evidence and unresolved detail; local-only note export; free printable and CSV templates; links to historical sources.",
+  "limits": [
+    "No interviews or usability tests with older readers",
+    "All example stories fictional",
+    "No production screenshot review or index release",
+    "Internal price benchmark not a commissioned quote"
+  ]
+}
