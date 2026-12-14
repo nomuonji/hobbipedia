@@ -28,7 +28,15 @@ export const lifeGuide={
       "仕上げは、事実確認と共有範囲の確認",
       "年号・地名・人名など、調べられる事実は資料で確かめ、資料名や写真番号を残します。公開する版では、住所・電話番号・勤務先・生活圏が分かる背景、他人の顔や私生活の情報を見直します。原本、編集用、家族に渡す版を分けて保存すれば、あとから修正しやすくなります。"
     ]
-  ]
+  ],
+  "cases": [
+    ["写真の手がかりを整理する", "film-photo", "local-history"],
+    ["昔の町の資料を探す", "oldmaps", "local-history"],
+    ["短い文章を読み、書いてみる", "classics", "haiku"]
+  ],
+  "action": "写真一枚を選び、確かめたこと・覚えていること・分からないことを三行にする。",
+  "ids": ["film-photo", "local-history", "oldmaps", "classics", "haiku"],
+  "sourceIds": ["ndl-digital"]
 };
 export const prompts=[
   [
