@@ -12,7 +12,7 @@ try{
  for(const width of [390,768,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
-  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
+  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);
    assert.ok(await page.locator("h1").isVisible(),path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+" "+path+" horizontal overflow");
@@ -25,6 +25,12 @@ try{
   await page.locator('a.cardlink[href="/hobbies/birdwatching/"]').click();
   await page.locator('#equipment a[href="/techniques/bird-field-mark/"]').click();
   assert.equal(new URL(page.url()).pathname,"/techniques/bird-field-mark/");
+  await page.goto(origin+"/search/?q="+encodeURIComponent("双眼鏡"));
+  await page.waitForFunction(()=>document.querySelectorAll(".search-result").length>0);
+  assert.equal(await page.locator(".search-result").first().getAttribute("href"),"/equipment/binoculars/");
+  await page.locator('#library-search select[name="type"]').selectOption("趣味");
+  assert.ok(await page.locator('.search-result[href="/hobbies/birdwatching/"]').isVisible());
+  assert.equal(await page.locator('.search-result[href="/equipment/binoculars/"]').count(),0);
   await page.goto(origin+"/start/");
   await page.locator('#trial-form select[name="purpose"]').selectOption("create");
   await page.locator('#trial-form select[name="place"]').selectOption("home");
