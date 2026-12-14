@@ -46,10 +46,4 @@ const rows=[
 ["volunteer","地域ボランティア","community","low","out","social explore","暮らす街で役割と交流を持つ。","活動団体の案内","自治体や社会福祉協議会の募集を調べる","単発活動で内容と負担を確認する","無理なく継続できる活動を選ぶ","活動条件、保険、個人情報の取り扱いを確認"]
 ];
 export const hobbies=rows.map(([id,name,category,cost,place,p,description,tools,first,month,long,consider])=>({id,name,category,cost,place,purposes:p.split(" "),description,tools,first,month,long,consider,...profiles[id]}));
-export const guides=[
-{id:"after-retirement",title:"定年後の趣味を探す",lead:"時間ができたとき、何を選ぶか。まずは小さく試して、自分に合う時間の使い方を見つける。",sections:[["生活のリズムから考える","毎日少しずつ取り組めるもの、週に一度外出するもの、季節を待つもの。生活の中で無理なく続けられる頻度を考えます。"],["道具より体験を先に","借りられる道具や体験教室、図書館を活用し、続けたいと思ってから専用の道具を揃えます。"]],ids:["bonsai","oldmaps","haiku","choir"]},
-{id:"in-your-50s",title:"50代から始める趣味",lead:"仕事や家庭と両立しながら、これから先も楽しめるものを見つける。",sections:[["小さな時間で始める","まずは一回30分程度で区切れる活動から。時間を固定するより、取り組める場所と手順を準備する方法もあります。"],["数年先の楽しみを想像する","完成した作品、訪れた場所、演奏できる曲など、自分が増やしたい経験で選んでみましょう。"]],ids:["watercolor","coffee","language","woodworking"]},
-{id:"lifelong",title:"一生かけて深める趣味",lead:"上手さだけでなく、知識や記録、作品が積み重なる趣味を選ぶ。",sections:[["記録を残す","作品・観察日・読んだ資料を記録すると、後から以前の自分と比べられます。"],["目標を自分で選び直す","資格や発表会は選択肢の一つ。楽しみ方や体力の変化に合わせて目標を調整します。"]],ids:["bonsai","local-history","classics","guitar"]},
-{id:"small-budget",title:"お金をかけずに趣味を始める",lead:"無料の資料、身近な道具、公共施設を上手に使う。",sections:[["手持ちのものを確認する","新しい道具を買う前に、家にある紙や筆記具、スマートフォン、図書館の資料で試せないか考えます。"],["続ける費用も確認する","会費や交通費、消耗品など、初期費用以外にかかる費用も確認しましょう。"]],ids:["haiku","oldmaps","classics","walking"]},
-{id:"solo",title:"一人で楽しめる趣味",lead:"自分のペースで過ごす時間を、少し豊かにする。",sections:[["自宅と外出を組み合わせる","読書や制作に加えて散歩や観察を取り入れると、気分や天候に応じて選択できます。"],["誰かと共有する選択肢も残す","作品の公開や講座参加は必須ではありません。希望する場合だけ交流を増やせます。"]],ids:["watercolor","classics","birdwatching","coffee"]}
-];
+export {features as guides} from "./features.mjs";
