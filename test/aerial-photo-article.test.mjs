@@ -28,3 +28,11 @@ test("comparison requests the identical geographic extent in both eras and restr
  assert.ok(tilesFor(places[2],eras[0]).urls.every(u=>u.includes("/ort_1928/")));
  assert.ok(renderAerialArticle().includes('id="aerial-comparison"'));
 });
+
+test("conceptual diagrams and completed sample are distinguishable from actual observations",()=>{
+ const html=renderAerialArticle();
+ assert.equal((html.match(/class="aerial-diagram"/g)||[]).length,3);
+ assert.equal((html.match(/実際の地図・写真・縮尺ではありません/g)||[]).length,3);
+ assert.ok(html.includes("記入見本：東京駅東側の外濠"));
+ assert.ok(html.includes("まだ分からないこと"));
+});

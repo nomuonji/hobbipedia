@@ -155,8 +155,8 @@ export const aerialPhotoGuide = {
       "observation": "国土地理院の操作解説資料では、畑や森林などから住宅地への変化を示す新旧写真を事例に挙げている。",
       "question": "最初の宅地化と道路整備はどの年代に見えるか。",
       "method": "1979–1983年、1984–1986年、1987–1990年の順に確認し、境界や道路が変わった時期を記録する。開発の理由は市の計画資料で確認する。",
-      "source": "https://www.gsi.go.jp/common/000250319.pdf#page=11",
-      "sourceLabel": "国土地理院・操作解説資料11頁（説明文確認、写真再検収は未実施）",
+      "source": "https://www.gsi.go.jp/common/000258107.pdf#page=12",
+      "sourceLabel": "国土地理院・2024年6月11日操作解説資料12頁（説明・画像記述確認、原画像の再目視は未実施）",
       "map": "https://maps.gsi.go.jp/"
     }
   ],
@@ -198,5 +198,5 @@ export const aerialPhotoGuide = {
     ]
   ],
   "checked": "2026-12-14",
-  "reviewStatus": "draft_evidence_checked_pending_browser_and_third_image"
+  "reviewStatus": "draft_diagrams_added_pending_live_tiles_browser_and_third_image"
 };

@@ -9,9 +9,10 @@ if(form){
   form.querySelector(".aerial-hint").textContent=place.hint;
  }
  loc.addEventListener("change",options);options();
+ for(const s of [loc,old,newer])s.addEventListener("change",()=>{revision++;panel.replaceChildren();status.textContent="条件を変更しました。新旧の写真を表示してください。";});
  form.addEventListener("submit",e=>{
   e.preventDefault();const current=++revision,place=places.find(p=>p.id===loc.value),selected=[old,newer].map(s=>eras.find(e=>e.id===s.value));
-  if(selected[0]===selected[1]){status.textContent="異なる年代を選んでください。";return;}
+  if(selected[0]===selected[1]){panel.replaceChildren();status.textContent="異なる年代を選んでください。";return;}
   panel.replaceChildren();status.textContent="国土地理院から写真を読み込んでいます。";let loaded=0,failed=0;
   for(const era of selected){
    const fig=document.createElement("figure"),cap=document.createElement("figcaption"),grid=document.createElement("div"),result=tilesFor(place,era);

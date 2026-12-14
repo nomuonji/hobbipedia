@@ -1,0 +1,5 @@
+import {places,eras,tilesFor} from "./aerial-tiles.mjs";
+import {mkdir,writeFile} from "node:fs/promises";
+const targets=[["tokyo","ort_riku10"],["tokyo","seamlessphoto"]].flatMap(([p,e])=>tilesFor(places.find(x=>x.id===p),eras.find(x=>x.id===e)).urls);
+const rows=await Promise.all(targets.map(async url=>{try{const r=await fetch(url,{signal:AbortSignal.timeout(12000)}),type=r.headers.get("content-type"),bytes=Buffer.from(await r.arrayBuffer());const signature=bytes.subarray(0,8).toString("hex");const valid=r.ok&&((type?.includes("png")&&signature==="89504e470d0a1a0a")||(type?.includes("jpeg")&&signature.startsWith("ffd8ff")));return {url,status:r.status,type,bytes:bytes.length,valid:!!valid};}catch(e){return{url,valid:false,error:String(e)}}}));
+await mkdir("reports",{recursive:true});await writeFile("reports/aerial-live-probe.json",JSON.stringify({observedAt:new Date().toISOString(),note:"Transport and image signature only, not visual inspection. Remote service failure is recorded rather than misreported as success.",rows},null,2));console.log("GSI live tiles:",rows.filter(r=>r.valid).length+"/"+rows.length,JSON.stringify(rows));
