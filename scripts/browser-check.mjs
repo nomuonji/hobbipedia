@@ -12,7 +12,7 @@ try{
  for(const width of [390,768,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
-  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
+  for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);
    assert.ok(await page.locator("h1").isVisible(),path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+" "+path+" horizontal overflow");
@@ -25,6 +25,21 @@ try{
   await page.locator('a.cardlink[href="/hobbies/birdwatching/"]').click();
   await page.locator('#equipment a[href="/techniques/bird-field-mark/"]').click();
   assert.equal(new URL(page.url()).pathname,"/techniques/bird-field-mark/");
+  await page.goto(origin+"/start/");
+  await page.locator('#trial-form select[name="purpose"]').selectOption("create");
+  await page.locator('#trial-form select[name="place"]').selectOption("home");
+  await page.locator('#trial-form button[type="submit"]').click();
+  await page.waitForFunction(()=>document.querySelectorAll(".trial-result").length>0);
+  await page.locator(".trial-result").first().getByRole("button",{name:"体験リストに追加"}).click();
+  await page.locator(".plan-card input[type=checkbox]").check();
+  await page.locator(".plan-card select").selectOption("again");
+  await page.locator(".plan-card textarea").fill("もう一度試したい");
+  await page.reload();
+  await page.waitForFunction(()=>document.querySelector(".plan-card textarea")?.value==="もう一度試したい");
+  assert.ok(await page.locator(".plan-card input[type=checkbox]").isChecked());
+  assert.equal(await page.locator(".plan-card select").inputValue(),"again");
+  await page.locator(".plan-card").getByRole("button",{name:"この体験を外す"}).click();
+  assert.equal(await page.locator(".plan-card").count(),0);
   await page.goto(origin+"/discover/?purpose=explore");
   await page.waitForFunction(()=>document.querySelector("#result-count").textContent!=="25件の趣味");
   assert.equal(await page.locator('select[name="purpose"]').inputValue(),"explore");
@@ -51,7 +66,7 @@ try{
   await page.reload();await page.waitForFunction(()=>document.querySelector("#compare-status").textContent==="3件を比較中");
   await page.locator("#clear-compare").click();
   assert.equal(await page.locator("#comparison table").count(),0);
-  for(const path of ["/","/discover/","/hobbies/bonsai/"]){await page.goto(origin+path);await page.screenshot({path:"qa-screenshots/"+width+"-"+(path==="/"?"home":path.split("/").filter(Boolean).join("-"))+".png",fullPage:true});}
+  for(const path of ["/","/discover/","/start/","/hobbies/bonsai/"]){await page.goto(origin+path);await page.screenshot({path:"qa-screenshots/"+width+"-"+(path==="/"?"home":path.split("/").filter(Boolean).join("-"))+".png",fullPage:true});}
   assert.deepEqual(errors,[],width+" browser errors");
   await page.close();
  }
