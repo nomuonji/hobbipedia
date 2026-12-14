@@ -9,13 +9,14 @@ try{
  for(let i=0;i<50;i++){try{if((await fetch(origin)).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
  browser=await chromium.launch({headless:true});
  await mkdir("qa-screenshots",{recursive:true});
- for(const width of [390,768,1440]){
+ for(const width of [320,390,768,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   for(const path of ["/","/hobbies/","/hobbies/bonsai/","/discover/","/start/","/search/","/compare/","/equipment/","/equipment/binoculars/","/techniques/","/techniques/bird-field-mark/","/calendar/"]){
    const res=await page.goto(origin+path);assert.equal(res.status(),200,path);
    assert.ok(await page.locator("h1").isVisible(),path);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+" "+path+" horizontal overflow");
+   if(path==="/"){const lines=await page.locator(".hero h1 span").evaluateAll(nodes=>nodes.map(n=>({width:n.scrollWidth,client:n.clientWidth,height:n.getBoundingClientRect().height,line:parseFloat(getComputedStyle(n).lineHeight)})));assert.equal(lines.length,2);for(const line of lines){assert.ok(line.width<=line.client+1,width+" hero text overflow");assert.ok(line.height<=line.line+1,width+" hero unexpected line wrap");}}
    const ids=await page.locator("[id]").evaluateAll(nodes=>nodes.map(n=>n.id));assert.equal(new Set(ids).size,ids.length,path+" duplicate IDs");
   }
   await page.goto(origin+"/hobbies/birdwatching/");
@@ -47,6 +48,7 @@ try{
   await page.locator(".plan-card").getByRole("button",{name:"この体験を外す"}).click();
   assert.equal(await page.locator(".plan-card").count(),0);
   await page.goto(origin+"/discover/?purpose=explore");
+  if(width<=680){await page.locator("#filter-jump").click();assert.equal(await page.evaluate(()=>document.activeElement.id),"result-count");}
   await page.waitForFunction(()=>document.querySelector("#result-count").textContent!=="25件の趣味");
   assert.equal(await page.locator('select[name="purpose"]').inputValue(),"explore");
   await page.locator('input[name="q"]').fill("古地図");
@@ -76,5 +78,5 @@ try{
   assert.deepEqual(errors,[],width+" browser errors");
   await page.close();
  }
- console.log("Browser checks passed at 390, 768 and 1440px");
+ console.log("Browser checks passed at 320, 390, 768 and 1440px");
 }finally{if(browser)await browser.close();server.kill();}
