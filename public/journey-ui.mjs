@@ -37,7 +37,7 @@ if(app)try{
      select.value==="later"?"続ける前に確認　"+h.burden:select.value==="stop"?h.alternative:"";
    }
    select.addEventListener("change",suggest);suggest();card.append(next);
-   const note=el("label","気づいたこと・次に確認すること（任意）","plan-label"),input=el("textarea");input.maxLength=500;input.rows=3;input.value=p.note;input.addEventListener("input",()=>change(p.id,{note:input.value}));note.append(input);card.append(note);
+   if(p.note)card.append(el("p",p.note,"legacy-note"));
    card.append(btn("この体験を外す",()=>{plan=plan.filter(x=>x.id!==p.id);renderPlan();renderResults();},"plain-action"));list.append(card);
   }save();
  }
