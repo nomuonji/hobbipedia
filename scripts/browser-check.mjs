@@ -67,6 +67,21 @@ try{
   await page.route("https://dl.ndl.go.jp/api/iiif/**",r=>r.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="gray"/></svg>'}));
   await page.goto(origin+"/guides/ndl-digital-archive/");
   assert.equal(await page.locator(".archive-specimen").count(),5);
+  const ndl=page.locator("#archive-route-form");
+  await ndl.locator('[name="scope"]').selectOption("onsite");
+  await ndl.locator('[name="purpose"]').selectOption("save");
+  assert.match(await ndl.getByRole("status").innerText(),/遠隔複写/);
+  assert.equal(await ndl.locator("#archive-route-link").getAttribute("href"),"https://ndlsearch.ndl.go.jp/rnavi/plan/fulltext_copy");
+  await ndl.locator('[name="scope"]').selectOption("transmission");
+  assert.match(await ndl.getByRole("status").innerText(),/印刷用PDF/);
+  const terms=page.locator("#archive-terms-form");
+  await terms.locator('[name="place"]').fill("熊谷");
+  await terms.locator('[name="oldName"]').fill("熊谷");
+  await terms.locator('[name="feature"]').fill("駅");
+  await terms.getByRole("button",{name:"検索語候補を作る"}).click();
+  assert.equal(await terms.locator("li").count(),4);
+  assert.match(await terms.locator("ul").innerText(),/熊谷 駅/);
+
   assert.equal(await page.locator(".archive-specimen img[alt]").count(),5);
   for(const item of await page.locator(".archive-specimen img").all()){await item.scrollIntoViewIfNeeded();await item.evaluate(img=>img.decode());}
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

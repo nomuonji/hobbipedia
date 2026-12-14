@@ -1,0 +1,3 @@
+import {materials} from "../data/ndl-archive-guide.mjs";import {mkdir,writeFile} from "node:fs/promises";
+const rows=[];for(const r of materials){try{const resp=await fetch(r.image,{signal:AbortSignal.timeout(15000)}),b=Buffer.from(await resp.arrayBuffer());rows.push({pid:r.pid,url:r.image,status:resp.status,bytes:b.length,valid:resp.ok&&b.subarray(0,3).toString("hex")==="ffd8ff"});}catch(e){rows.push({pid:r.pid,url:r.image,valid:false,error:String(e)});}}
+await mkdir("reports",{recursive:true});await writeFile("reports/ndl-live-probe.json",JSON.stringify({rows,date:new Date().toISOString()},null,2));console.log("NDL live images:",rows.filter(x=>x.valid).length+"/"+rows.length);if(rows.some(x=>!x.valid))console.log(JSON.stringify(rows.filter(x=>!x.valid)));

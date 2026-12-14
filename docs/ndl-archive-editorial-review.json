@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-14",
+  "article": "/guides/ndl-digital-archive/",
+  "host": "路地のタツ",
+  "previousCommit": "ea0137ff32f9e30186ea306919d62deb2ff093f9",
+  "previousCI": 49310385525,
+  "verified": [
+    "NDL exhibition pages and rights conditions",
+    "NDL personal transmission terms and print workflow",
+    "NDL research navigation fulltext and remote copying",
+    "1834 Edo meisho zue direct links to frames 4 and 5"
+  ],
+  "sources": [
+    "https://www.ndl.go.jp/landmarks/about/",
+    "https://www.ndl.go.jp/use/digital_transmission_individuals",
+    "https://ndlsearch.ndl.go.jp/rnavi/plan/fulltext_copy",
+    "https://ndlsearch.ndl.go.jp/rnavi/plan/post_987",
+    "https://www.ndl.go.jp/use/reproduction",
+    "https://www.ndl.go.jp/landmarks/sights/asakusa"
+  ],
+  "difference": "5 curated historic materials + source IDs + research ledger + access decision tool + query suggestions + linked follow-up evidence. Not an alternative search engine or legal determination.",
+  "limits": [
+    "No logged-in operational testing or full original book review",
+    "No verified search hit counts for generated queries",
+    "Images transport probe and latest browser visual QA pending",
+    "Noindex retained; no actual commissioned quote"
+  ]
+}
