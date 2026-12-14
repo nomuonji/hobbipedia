@@ -100,5 +100,36 @@
     "birdnet": "Cornell Lab official BirdNET App page explains audio suggestions and confidence; BirdNET Live is a distinct 2026 offline real-time app.",
     "ebird": "Japan Bird Society describes eBird as observation-data sharing/citizen science, distinct from automated sound identification."
   },
-  "differentiation": "undefined Adds dated, official comparison of Merlin, BirdNET, BirdNET Live and eBird; clearly separates coverage from accuracy and identification suggestions from confirmed observations."
+  "differentiation": "undefined Adds dated, official comparison of Merlin, BirdNET, BirdNET Live and eBird; clearly separates coverage from accuracy and identification suggestions from confirmed observations.",
+  "editorialDecision": {
+    "result": "target_met",
+    "date": "2026-12-14",
+    "ciRun": 49322172425,
+    "checks": {
+      "browserWidths": [
+        320,
+        390,
+        768,
+        1440
+      ],
+      "browser": "passed",
+      "accessibilityViews": 70,
+      "accessibilityViolations": 0,
+      "articleEstimatedInitialGzipBytes": 34232,
+      "workbookEstimatedInitialGzipBytes": 24688,
+      "templates": 4,
+      "printPages": 3,
+      "localOnlyNoteBuilder": true,
+      "preSubmitChecklist": 8,
+      "characterArtDirection": "Chiyo icon and original bird observation illustration visually checked at desktop and mobile.",
+      "performance": "passed; article styles are route-specific to keep shared CSS under budget"
+    },
+    "publication": "noindex retained until production publication release",
+    "limits": [
+      "No field observation was performed; examples are explicitly fictional",
+      "No login or report submission to Ikimono Log; official public guidance and FAQ only",
+      "No real-user usability test",
+      "No commissioned quote; 500,000 JPY is an internal editorial benchmark, not a market quote"
+    ]
+  }
 }

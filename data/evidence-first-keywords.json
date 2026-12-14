@@ -435,9 +435,10 @@
           "demandStatus": "measured_nonzero",
           "organicDifficulty": null,
           "priority": "validate_first",
-          "status": "draft_created",
-          "artifactStatus": "implemented_pending_QA",
-          "articlePath": "/guides/bird-observation-log/"
+          "status": "qa_passed_noindex",
+          "artifactStatus": "qa_passed_noindex",
+          "articlePath": "/guides/bird-observation-log/",
+          "qaRun": 49322172425
         },
         {
           "keyword": "市民科学 日本",
@@ -469,9 +470,10 @@
           "demandStatus": "measured_nonzero",
           "organicDifficulty": null,
           "priority": "validate_first",
-          "status": "draft_created",
-          "artifactStatus": "implemented_pending_QA",
-          "articlePath": "/guides/bird-observation-log/"
+          "status": "qa_passed_noindex",
+          "artifactStatus": "qa_passed_noindex",
+          "articlePath": "/guides/bird-observation-log/",
+          "qaRun": 49322172425
         },
         {
           "keyword": "野鳥 観察 ノート",
@@ -481,9 +483,10 @@
           "demandStatus": "measured_nonzero",
           "organicDifficulty": null,
           "priority": "validate_first",
-          "status": "draft_created",
-          "artifactStatus": "implemented_pending_QA",
-          "articlePath": "/guides/bird-observation-log/"
+          "status": "qa_passed_noindex",
+          "artifactStatus": "qa_passed_noindex",
+          "articlePath": "/guides/bird-observation-log/",
+          "qaRun": 49322172425
         },
         {
           "keyword": "植物 観察 記録",
