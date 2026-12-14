@@ -27,7 +27,8 @@ test("field editions use their assigned host, a unique meaningful subject illust
   const html=fieldOpening(g,guideVoice);
   assert.match(html,/<svg[^>]*role="img"[^>]*aria-label="[^"]+"/);
   assert.ok(html.includes('href="'+cast[m.host].url+'"'));
-  assert.ok(html.includes('href="#'+m.anchor+'"'));
+  assert.ok(html.includes('href="'+(m.href||('#'+m.anchor))+'"'));
+  if(m.showHostInLead){assert.ok(html.includes('/cast/'+m.host+'-icon.webp'));assert.ok(html.includes(m.hostName));}
   assert.ok(html.includes("実物の再現ではありません"));
   assert.equal((html.match(/<h1>/g)||[]).length,1);
   const card=fieldCard(g,cast);
