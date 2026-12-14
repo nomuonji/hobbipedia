@@ -19,6 +19,18 @@ try{
    if(path==="/"){assert.equal(await page.locator(".home-directory a").count(),13);assert.equal(await page.locator(".home-features a").count(),3);assert.equal(await page.locator(".home-library > a").count(),6);assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<(innerWidth<=680?6500:5600)),width+" home excessive length");const lines=await page.locator(".hero h1 span").evaluateAll(nodes=>nodes.map(n=>({width:n.scrollWidth,client:n.clientWidth,height:n.getBoundingClientRect().height,line:parseFloat(getComputedStyle(n).lineHeight)})));assert.equal(lines.length,2);for(const line of lines){assert.ok(line.width<=line.client+1,width+" hero text overflow");assert.ok(line.height<=line.line+1,width+" hero unexpected line wrap");}}
    const ids=await page.locator("[id]").evaluateAll(nodes=>nodes.map(n=>n.id));assert.equal(new Set(ids).size,ids.length,path+" duplicate IDs");
   }
+  await page.goto(origin+"/hobbies/oldmaps/#town");
+  const town=page.locator("#town");
+  assert.ok(await town.getByRole("img",{name:/昔。/}).isVisible());
+  await town.getByLabel("今の図").check();
+  assert.equal(await town.getByRole("img").count(),1);
+  assert.ok(await town.getByRole("img",{name:/今。/}).isVisible());
+  await town.getByText("野鳥観察 →").click();
+  await town.getByLabel("観察のあと").check();
+  assert.ok(await town.getByRole("img",{name:/東岸/}).isVisible());
+  await town.locator("summary").click();
+  assert.ok(await town.locator("details p").isVisible());
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.goto(origin+"/hobbies/oldmaps/");
   assert.ok(await page.locator('#resources a[href="https://service.gsi.go.jp/map-photos/app/"]').isVisible());
   await page.goto(origin+"/");
