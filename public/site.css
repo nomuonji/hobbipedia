@@ -415,3 +415,93 @@ main .home-features.digest{display:block}
 .aerial-sources a,.aerial-case a{overflow-wrap:anywhere}
 @media(max-width:600px){.aerial-sheet dl{grid-template-columns:1fr}.aerial-case,.aerial-sheet{padding:1rem}.aerial-feature table{font-size:.95rem}}
 @media print{body:has(.aerial-feature) header,body:has(.aerial-feature) footer,body:has(.aerial-feature) .breadcrumb,body:has(.aerial-feature) .guide-toc,body:has(.aerial-feature) .aerial-sheet .btn{display:none!important}.aerial-case,.aerial-sheet{break-inside:avoid}.aerial-table{overflow:visible}.aerial-feature table{min-width:0;font-size:9pt}}
+/* The six rooms share a paper stock and each has its own ink. */
+.tone0,[data-person="0"]{--tint:#fceaca;--tone:#8b3414}
+.tone1,[data-person="1"]{--tint:#deedf3;--tone:#154779}
+.tone2,[data-person="2"]{--tint:#e3edcf;--tone:#28532c}
+.tone3,[data-person="3"]{--tint:#f3dfca;--tone:#713419}
+.tone4,[data-person="4"]{--tint:#f5e2de;--tone:#892a2b}
+.tone5,[data-person="5"]{--tint:#e8e6f9;--tone:#363478}
+.outings,.rooms,.room{padding-block:22px 44px}
+.outing-head h1,.rooms h1{font:800 clamp(1.65rem,3.2vw,2.55rem)/1.4 var(--serif)}
+.outing-head{margin-bottom:14px}
+.spotlight,#ideas{scroll-margin-top:10px}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:stretch;background:var(--tint);color:#211f1a;border-radius:6px;overflow:hidden}
+.scene{display:grid;align-items:center;position:relative}
+.scene img{width:100%;height:auto;display:block}
+.scene-text{align-self:center;padding:clamp(16px,2vw,38px)}
+.imprint,.hall strong,.voice strong{font-size:1rem;font-weight:bold;color:var(--tone);letter-spacing:.04em}
+.scene-text h2,.scene-text h1{font:800 clamp(1.55rem,2.4vw,2.25rem)/1.46 var(--serif);margin:10px 0;text-wrap:balance}
+.scene-text p{line-height:1.8;font-size:1.08rem}
+.scene-text a,.voice a{display:inline-block;padding:8px 0;min-height:44px;color:var(--tone);font-weight:700;text-underline-offset:5px}
+.scene-text a{margin-top:10px;border-bottom:1px solid;text-decoration:none}
+.scene-text a:hover,.voice a:hover{text-decoration:underline}
+.stage.tone5{background:#1c2850;color:#fff8e3;--tone:#ffda82}
+.people{margin:14px 0 20px;gap:8px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.people button{padding:6px 3px;border-radius:6px;border-bottom:3px solid var(--tint);position:relative}
+.people button:hover,.people button.speaking{background:var(--tint);border-color:transparent;border-bottom-color:var(--tone)}
+.people button[aria-pressed=true]{border-color:var(--tone);background:var(--tint)}
+.people button.speaking:before{content:"";width:12px;height:12px;background:var(--tone);position:absolute;top:-5px;left:calc(50% - 6px);transform:rotate(45deg);z-index:-1}
+.people button img{width:78px;max-width:100%;height:auto}
+.people button strong{font-size:1rem;color:var(--tone)}
+.people button span{font-size:.88rem}
+.moods{border:none;padding-top:0}
+.today .byline,.today .byline a{font-size:.95rem;color:var(--tone);font-weight:bold}
+.today .byline a{display:inline;padding:4px 0}
+.room>section,.roster{margin:42px auto;border-top:1px solid var(--line);padding-top:24px}
+.room>section>h2{font-size:clamp(1.45rem,2.7vw,2rem);margin-bottom:22px}
+.voice{display:flex;gap:20px;align-items:center;padding:18px 24px;background:var(--tint);border-radius:6px;color:#201e1c}
+.detail>.voice{max-width:850px;margin:24px auto}
+.voice img{width:84px;height:auto;flex-shrink:0}
+.voice p{font:600 1.15rem/1.8 var(--serif)}
+.exchange{max-width:860px}
+.exchange .voice{margin-right:12%}
+.exchange .voice+.voice{margin:18px 0 0 12%;flex-direction:row-reverse;justify-content:space-between}
+.shelf,.hall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.shelf a,.hall a{display:block;text-decoration:none;padding:20px;background:var(--white);border:1px solid var(--line)}
+.shelf strong{color:var(--accent)}
+.hall{margin-top:24px}
+.hall a{padding:0;background:var(--tint);border:0;border-radius:6px;overflow:hidden}
+.hall img{display:block;width:100%;height:auto}
+.hall a div{padding:18px}
+.hall h2{font-size:1.45rem;margin-top:6px}
+.hall a:hover h2,.shelf a:hover strong{text-decoration:underline}
+.roster{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.roster a{display:grid;justify-items:center;text-align:center;font-weight:bold;font-size:1rem}
+.roster img{width:min(90px,100%);height:auto}
+@media(max-width:940px){
+ .stage{display:block}
+ .scene img{width:100%;max-height:380px;object-fit:contain}
+ .scene-text{padding:18px 22px}
+ .scene-text h2{margin:4px 0}
+ .scene-text a{margin-top:2px}
+ .people button strong,.roster a{font-size:.93rem}
+}
+@media(max-width:720px){
+ .outings{padding-block:14px 24px}
+ .outing-head{margin-bottom:10px}
+ .scene-text{padding:12px 16px}
+ .scene-text h2,.scene-text h1{font-size:1.4rem;line-height:1.42;margin:4px 0}
+ .scene-text p{font-size:1rem;line-height:1.65}
+ .imprint,.scene-text a{font-size:.94rem}
+ .scene-text a{border:0;text-decoration:underline;padding-bottom:4px}
+ .people,.roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .people button img{width:64px}
+ .people button span{display:none}
+ .people button strong{font-size:.9rem;letter-spacing:-.03em;margin:2px 0 0}
+ .people button{padding:5px 0 3px}
+ .voice{gap:10px;align-items:start;padding:12px}
+ .voice img{width:22%;max-width:76px}
+ .voice p{font-size:1rem}
+ .exchange .voice,.exchange .voice+.voice{margin:10px 0}
+ .shelf,.hall{grid-template-columns:1fr}
+ .room>section,.roster{margin:25px 0}
+}
+.stage .scene-text p,.stage .scene-text h1,.stage .scene-text h2{color:inherit}.stage.tone5 .scene-text{color:#fff8e3}
+.guide-voice{max-width:935px;margin-block:22px}
+.scene-text a:focus-visible{outline-color:currentColor}
+@media(min-width:941px){
+ .room .stage{grid-template-columns:1.3fr 1fr}
+ .room .scene-text{padding:22px}
+ .room .scene-text p{font-size:1rem}
+}
