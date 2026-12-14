@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-14",
+  "policy": "AGENTS.md at 7f0fd89a, existing cast / tone / rooms",
+  "editions": [
+    {
+      "id": "historical-aerial-photos",
+      "host": "路地のタツ",
+      "illustration": "二枚の観察図を赤い印でつなぎ、同じ橋・線路から水路と道路を比較する",
+      "action": "比較機能を開く"
+    },
+    {
+      "id": "showa-coin-catalog",
+      "host": "喫茶のマメ",
+      "illustration": "喫茶室の机に並ぶ1949年の穴なし・穴あり5円の模式図",
+      "action": "識別機能を開く"
+    }
+  ],
+  "note": "既存キャラクター原画・顔アイコンを変更せず使用。新規人物描画なし。題材固有の自作SVGは史料・実物の再現ではない。原画像とデータの機能は維持。",
+  "verification": "CIにPC・スマホ・文字拡大・人物リンク・画像ロードの回帰を追加。最新CI・スクリーンショットの目視確認は未実施。"
+}

@@ -532,3 +532,28 @@ main .home-features.digest{display:block}
 .coin-feature #coin-filter input{width:100%;min-width:0;display:block;margin-top:.3rem;padding:.65rem;font:inherit;border:1px solid #727668;border-radius:4px;background:#fff;color:#263e31}.coin-actions{margin:1rem 0;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}.coin-feature tr[hidden]{display:none!important}.coin-diagram{margin:1.3rem 0;padding:1rem;border:1px solid #c5c2b5;background:#fffdf6}.coin-specimens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;text-align:center}.coin-specimens>div{min-width:0;display:flex;flex-direction:column;gap:.25rem;align-items:center}.coin-specimens svg{width:100%;max-width:120px;height:auto}.coin-specimens span{font-size:.86rem}.coin-diagram figcaption{font-size:.95rem;margin-top:1rem}.coin-diagram strong{font-size:1rem;overflow-wrap:anywhere}@media(max-width:420px){.coin-diagram{padding:.5rem}.coin-specimens{gap:.25rem}.coin-specimens strong{font-size:.85rem}}@media print{.coin-feature #coin-filter,.coin-actions{display:none}.coin-feature tr[hidden]{display:table-row!important}.coin-diagram{break-inside:avoid}}
 
 .coin-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.coin-photo-card{padding:1rem;background:#fcfaf3;border:1px solid #b9b7a8;min-width:0}.coin-photo-card[hidden]{display:none!important}.coin-photo-card h3{margin:.4rem 0}.coin-photo-detail summary{font-weight:700;cursor:pointer;color:#263e31;padding:.5rem 0}.coin-photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;text-align:center}.coin-photo-pair a{min-width:0;overflow-wrap:anywhere}.coin-photo-pair img{display:block;max-width:100%;width:120px;height:auto;margin:.4rem auto;object-fit:contain}.coin-feature #coin-filter .aerial-controls{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.coin-photo-grid,.coin-feature #coin-filter .aerial-controls{grid-template-columns:1fr}}@media print{.coin-photo-grid,.coin-photo-pair,.coin-diagram{display:none!important}}
+
+/* Field editions — the six-host magazine language, shared by evidence-first guides. */
+.field-opening{max-width:1100px;padding-block:32px 8px}
+.field-heading{max-width:930px;margin:0 auto 24px}
+.field-heading .eyebrow,.field-lead .eyebrow,.field-card-byline{color:var(--tone,var(--accent))}
+.field-heading h1{font-size:clamp(1.9rem,3.8vw,3.25rem);text-wrap:balance;line-height:1.5}
+.field-spread{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:0;border:1px solid var(--line);background:var(--tint);border-radius:6px;overflow:hidden;align-items:center}
+.field-art{margin:0;min-width:0}
+.field-art svg,.field-card-art svg{display:block;width:100%;height:auto}
+.field-art figcaption{padding:12px 18px;font-size:.93rem;line-height:1.7;color:#283b32}
+.field-art figcaption span{display:block;font-size:.85rem;margin-top:4px}
+.field-lead{padding:clamp(20px,3vw,36px);min-width:0}
+.field-lead h2{font-size:clamp(1.5rem,2.5vw,2.15rem);line-height:1.5;margin:8px 0 16px}
+.field-lead p:not(.eyebrow){color:var(--ink);line-height:1.9;font-size:1.08rem}
+.field-lead .btn{margin-top:20px;background:var(--white);color:var(--tone);border-color:var(--tone);font-size:1rem}
+.field-guide-card .field-card-art{margin:-23px -23px 18px;border-bottom:1px solid var(--line);overflow:hidden}
+.field-card-art svg{aspect-ratio:660/370}
+.field-guide-card .field-card-byline{display:block;line-height:1.6}
+.room-field-editions{margin-block:24px}
+body:has(.field-opening.tone1) .aerial-feature .feature-thesis{background:#deedf3;border-color:#154779}
+body:has(.field-opening.tone1) .aerial-feature .aerial-case{border-left-color:#154779}
+body:has(.field-opening.tone3) .coin-feature .feature-thesis{background:#f3dfca;border-color:#713419}
+body:has(.field-opening.tone3) .coin-feature .coin-photo-card{background:#fffaf0;border-color:#c6ae95}
+@media(max-width:760px){.field-spread{grid-template-columns:1fr}.field-opening{padding-block:24px 4px}.field-heading{margin-bottom:16px}.field-art figcaption{padding:10px 14px}.field-lead{padding:18px}.field-guide-card .field-card-art{margin:-23px -23px 16px}}
+@media print{.field-opening .field-art,.field-opening .btn,.field-opening+.guide-voice{display:none}.field-spread{display:block;border:0;background:transparent}.field-lead{padding:0}}

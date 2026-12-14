@@ -1,3 +1,5 @@
+import {fieldEditions} from "./field-editions.mjs";
+import {features} from "../data/features.mjs";
 import {resources} from "../data/resources.mjs";
 import {hobbies} from "../data/hobbies.mjs";
 
@@ -32,7 +34,7 @@ function card([who,tags,id,photo,title,body,source,action],i){
  <img width="412" height="412" src="/photos/${photo}.webp" alt="" loading="lazy">
  <div><div class="byline tone${who}"><a href="${cast[who].url}">${cast[who].name}</a> · ${hobby.name}</div><h2>${title}</h2><p>${body}</p>
  ${resource?`<a href="${resource.url}" rel="noopener noreferrer">${action} ↗</a>`:""}
- ${source==="gsi-maps"&&photo==="walking"?'<a href="/guides/historical-aerial-photos/">航空写真の読み方と実例 →</a>':""}<a href="/hobbies/${id}/">${hobby.name}の楽しみ方 →</a></div></article>`;
+ ${id==="coins"?'<a href="/guides/showa-coin-catalog/">昭和の硬貨を見分ける図鑑 →</a>':""}${source==="gsi-maps"&&photo==="walking"?'<a href="/guides/historical-aerial-photos/">航空写真の読み方と実例 →</a>':""}<a href="/hobbies/${id}/">${hobby.name}の楽しみ方 →</a></div></article>`;
 }
 export const outings=`<section class="wrap outings" aria-label="今日のおすすめ">
  <div class="outing-head"><h1>今日は何しよう。</h1><a href="/people/">六人の部屋 →</a></div>
@@ -47,5 +49,5 @@ export const outings=`<section class="wrap outings" aria-label="今日のおす�
 export const rooms=`<section class="wrap rooms"><h1>六人の部屋</h1><p>気になる場所から、どうぞ。</p><div class="hall">${cast.map(c=>`<a class="tone${c.i}" href="${c.url}"><img src="/cast/${c.i}-s.webp" alt="${c.alt}" width="576" height="284" loading="lazy"><div><strong>${c.name}　／　${c.place}</strong><h2>${c.line}</h2></div></a>`).join("")}</div></section>`;
 export function room(c){
  return `<article class="wrap room">${stage(c,true)}<section id="ideas"><h2>${c.name}の三つの楽しみ</h2><div class="today">${items.map((item,i)=>item[0]===c.i?card(item,i):"").join("")}</div></section>
- <section><h2>${c.place}の本棚</h2>${bookshelf(c)}</section>${exchange(c)}${roster()}</article>`;
+ <section><h2>${c.place}の本棚</h2>${bookshelf(c)}</section>${Object.entries(fieldEditions).some(([,m])=>m.host===c.i)?`<section class="room-field-editions"><h2>今日の発見を、もう少し深く。</h2><div class="shelf">${Object.entries(fieldEditions).filter(([,m])=>m.host===c.i).map(([id,m])=>`<a href="/guides/${id}/"><strong>${features.find(g=>g.id===id).title} →</strong><p>${m.headline}</p></a>`).join("")}</div></section>`:""}${exchange(c)}${roster()}</article>`;
 }

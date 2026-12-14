@@ -15,3 +15,24 @@ test("every hobby has a unique line and every host can be reached by following t
  assert.equal(current,cast[0]);
  assert.equal(seen.size,6);
 });
+
+import {reading,guideVoice} from "../scripts/cast.mjs";
+import {fieldEditions,fieldOpening,fieldCard} from "../scripts/field-editions.mjs";
+import {features} from "../data/features.mjs";
+test("field editions use their assigned host, a unique meaningful subject illustration and a real article",()=>{
+ const visuals=[];
+ for(const [id,m] of Object.entries(fieldEditions)){
+  const g=features.find(x=>x.id===id);assert.ok(g,id);
+  assert.equal(reading[id][0],m.host);
+  const html=fieldOpening(g,guideVoice);
+  assert.match(html,/<svg[^>]*role="img"[^>]*aria-label="[^"]+"/);
+  assert.ok(html.includes('href="'+cast[m.host].url+'"'));
+  assert.ok(html.includes('href="#'+m.anchor+'"'));
+  assert.ok(html.includes("実物の再現ではありません"));
+  assert.equal((html.match(/<h1>/g)||[]).length,1);
+  const card=fieldCard(g,cast);
+  assert.ok(card.includes(cast[m.host].name));
+  visuals.push(card.match(/<svg[\s\S]*?<\/svg>/)[0]);
+ }
+ assert.equal(new Set(visuals).size,visuals.length);
+});

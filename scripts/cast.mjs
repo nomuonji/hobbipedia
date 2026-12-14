@@ -60,7 +60,7 @@ export function bookshelf(c){
  return `<div class="shelf">${hobbies.filter(h=>voices[h.id][0]===c.i).map(h=>`<a href="/hobbies/${h.id}/"><strong>${h.name} →</strong><p>${voices[h.id][1]}</p></a>`).join("")}</div>`;
 }
 
-const reading={
+export const reading={
  "after-retirement":[3,"曜日の名前、ひとつくらい替えてもいいでしょう。うちでは水曜が「まだ入ったことのない店の日」です。"],
  "in-your-50s":[0,"三十分のつもりで始めて、片づけに二十分。それで今は、小皿一枚に出せる色だけにしています。"],
  "in-your-60s":[1,"十年先の景色はわからないけれど、今日の一枚が、そのころには立派な古写真だよ。"],
@@ -69,6 +69,7 @@ const reading={
  "small-budget":[3,"一人分で足りるのか、二人分も淹れたいのか。大きなポットを買う前に、お客さんを一度呼びます。"],
  solo:[5,"一人だと、雲が通り過ぎるのを好きなだけ待てます。今日は待たずに寝るのも自由です。"],
  "historical-aerial-photos":[1,"昔の写真で自分の家が見つからない？　それなら少し引いて、川の曲がりから探そう。"],
+ "showa-coin-catalog":[3,"昭和二十四年の五円玉が二枚。年は同じなのに、片方は向こうが見える。今日はお釣りをよく眺めてみましょう。"],
  "leaf-colours":[0,"赤い葉っぱはすぐ見つかる。私が欲しいのは、黄色をやめたばかりの一枚。"]
 };
 export function guideVoice(id){

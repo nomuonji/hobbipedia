@@ -49,6 +49,21 @@ try{
    const next=await page.locator(".exchange a").getAttribute("href");
    assert.ok(rooms.includes(next)&&next!==path);
   }
+  for(const [article,host] of [["historical-aerial-photos","tatsu"],["showa-coin-catalog","mame"]]){
+   const url="/guides/"+article+"/";
+   await page.goto(origin+url);
+   assert.equal(await page.locator(".field-opening svg[role=img]").count(),1);
+   assert.ok(await page.locator(".field-opening svg").isVisible());
+   assert.ok(await page.locator('.guide-voice a[href="/people/'+host+'/"]').isVisible());
+   assert.ok(await page.locator(".guide-voice img").evaluate(img=>img.complete&&img.naturalWidth>0));
+   if(width===390||width===1440)await page.screenshot({path:"qa-screenshots/field-edition-"+article+"-"+width+".png",fullPage:false});
+   await page.locator('.guide-voice a[href="/people/'+host+'/"]').click();
+   assert.equal(new URL(page.url()).pathname,"/people/"+host+"/");
+   assert.ok(await page.locator('.room-field-editions a[href="'+url+'"]').isVisible());
+  }
+  await page.goto(origin+"/guides/");
+  assert.equal(await page.locator(".field-guide-card svg").count(),2);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.goto(origin+"/guides/showa-coin-catalog/");
   const cf=page.locator("#coin-filter");
   await cf.locator('[name="value"]').selectOption("5");
@@ -105,7 +120,7 @@ try{
   const normal=await size();
   await page.locator(".size-switch").click();
   assert.ok(await size()>=normal*1.15);
-  for(const path of ["/","/hobbies/","/guides/after-retirement/","/start/","/hobbies/bonsai/"]){
+  for(const path of ["/","/hobbies/","/guides/after-retirement/","/guides/historical-aerial-photos/","/guides/showa-coin-catalog/","/start/","/hobbies/bonsai/"]){
    await page.goto(origin+path);
    await page.waitForSelector('.size-switch[aria-pressed="true"]');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+" large text overflow "+path);
