@@ -11,16 +11,9 @@ const selections=[
 ];
 export const photos=new Map(selections.map(([id,,,alt])=>[id,alt]));
 const coverImage='<img class="leaf-photo" width="912" height="608" fetchpriority="high" src="/photos/leaves.webp" alt="緑、黄、朱、えび茶へと、色の順に落ち葉を広げる手">';
-export const cover=`<section class="hero wrap issue">
- <a class="issue-link" href="${story.url}">
-  <div class="issue-copy"><p>巻頭特集　色を集める</p>
-  <h1><span>一本の木から、</span><span>何色拾えるか。</span></h1>
-  <p class="standfirst">近所の桜に、ひと月通ってみる。</p>
-  <span class="read-story">特集を読む　↗</span></div>${coverImage}
- </a></section>
- <section class="wrap picks"><div class="pick-head"><h2>今日の寄り道</h2><a href="/hobbies/">趣味一覧へ →</a></div>
- <div class="pick-grid">${selections.slice(0,3).map(([id,name,title])=>`<a href="/hobbies/${id}/"><img loading="lazy" src="/photos/${id}.webp" width="621" height="621" alt=""><span>${name}</span><h3>${title}</h3></a>`).join('')}</div>
- <div class="routes"><a href="/discover/">条件から趣味を探す →</a><a href="/hobbies/oldmaps/#town">絵地図で遊ぶ →</a></div></section>`;
+export const cover=`<section class="wrap weekly"><a class="issue-link" href="${story.url}">
+ <div><p class="eyebrow">季節の特集</p><h2>一本の木から、何色拾えるか。</h2><span class="read-story">特集を読む →</span></div>
+ ${coverImage.replace('fetchpriority="high"','loading="lazy"')}</a></section>`;
 export const essay=`<article class="wrap folio">
  <p class="eyebrow">巻頭特集　／　色を集める</p><h1>${story.title}</h1>
  <p class="lead">桜の木を一本、花のない季節に待ち合わせ場所にしてみる。持ち物は白い紙と、鉛筆を一本。</p>

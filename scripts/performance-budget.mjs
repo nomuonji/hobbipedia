@@ -13,7 +13,7 @@ for(const route of pages){
  const file=join(root,route,"index.html");
  const html=await gzip(file);
  const extras=route==="/search/"?["search-ui.mjs","search.mjs","search.json"]:route==="/start/"?["journey-ui.mjs","journey.mjs","hobbies.json"]:["/discover/","/compare/"].includes(route)?["hobbies.json"]:[];
- const transferred=html+(route==="/"?await gzip(join(root,"photos","leaves.webp")):0)+[...new Set([...common,...extras])].reduce((n,a)=>n+(sizes[a]??0),0);
+ const transferred=html+(route==="/"?sizes["outings.mjs"]+(await Promise.all(Array.from({length:6},(_,i)=>gzip(join(root,"photos","host-"+i+".webp"))))).reduce((a,b)=>a+b,0):0)+[...new Set([...common,...extras])].reduce((n,a)=>n+(sizes[a]??0),0);
  assert.ok(html<=60*1024,route+" HTML budget "+html);
  assert.ok(transferred<=100*1024,route+" total gzip budget "+transferred);
  rows.push({route,htmlGzipBytes:html,estimatedInitialGzipBytes:transferred});
