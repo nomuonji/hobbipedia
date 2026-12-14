@@ -28,7 +28,15 @@ export const birdGuide={
       "投稿前に、削除・写真・位置情報の条件を確認する",
       "いきものログのFAQでは、投稿した報告を利用者が自分で削除できないこと、写真の利用範囲、観察地点の扱いなどが説明されています。画像のEXIF情報が削除されても、観察記録として登録した場所まで消えるわけではありません。公開後に困らないよう、報告内容と共有範囲を先に確かめます。"
     ]
-  ]
+  ],
+  "cases": [
+    ["姿を観察する", "birdwatching", "walking"],
+    ["鳴き声を聞き分ける", "birdwatching", "haiku"],
+    ["記録を資料と照合する", "birdwatching", "local-history"]
+  ],
+  "action": "今日聞こえた声を一つ選び、時刻・方向・音の特徴をノートに残す。",
+  "ids": ["birdwatching", "walking", "local-history", "haiku"],
+  "sourceIds": ["wbsj-intro"]
 };
 export const prompts=[
   [
