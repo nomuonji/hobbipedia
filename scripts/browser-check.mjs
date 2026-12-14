@@ -26,7 +26,7 @@ try{
   await page.keyboard.press("Enter");assert.equal(await page.evaluate(()=>document.activeElement.id),"main");
   await page.goto(origin+"/hobbies/birdwatching/");
   await page.locator('#equipment a[href="/equipment/binoculars/"]').click();
-  assert.equal(new URL(page.url()).pathname,"/equipment/binoculars/");
+  assert.equal(new URL(page.url()).pathname,"/equipment/binoculars/");assert.ok(await page.getByRole("heading",{name:"買う前に、選び方を決める"}).isVisible());assert.equal(await page.locator(".commercial-panel").count(),0);
   assert.ok(await page.locator('a.cardlink[href="/hobbies/astronomy/"]').isVisible());
   await page.locator('a.cardlink[href="/hobbies/birdwatching/"]').click();
   await page.locator('#equipment a[href="/techniques/bird-field-mark/"]').click();
