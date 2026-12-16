@@ -14,6 +14,8 @@ export const resources=[
 ["bonsai-academy","さいたま国際盆栽アカデミー","大宮盆栽美術館","https://www.bonsai-art-museum.jp/ja/academy/","体験","bonsai","盆栽を体系的に学ぶ公的な学習プログラムの案内。","目的・カリキュラムを読み、新着情報から募集の有無・日程を確認する。"],
 ["maff-seeds","種苗法に関する一般的な質問","農林水産省","https://www.maff.go.jp/j/kanbo/tizai/brand/syubyo_top/faq.html","利用条件","vegetables orchids","種苗の増殖・譲渡などに関する公式FAQ。","栽培の技術指導とは別の資料。登録品種の取扱いなど、必要な条件を確認する。"],
 ["philocoffea-brew","粕谷哲の4:6メソッド","PHILOCOFFEA","https://philocoffea.com/pages/how-to-brew","入門","coffee","湯量と注ぐ回数を変えて味を調整する抽出方法の公式解説。豆・器具も販売する運営元の資料。","まず手持ちの対応器具で基本の淹れ方を試す。好みの味に近づくかを確かめてから道具を検討。","2026-12-16","provider_commercial"],
-["life-coffee-tools","暮らしと珈琲道具展","暮らしと珈琲","https://lifecoffee.base.shop/","比較・体験","coffee","ミルなどの比較動画と店舗での試用案内。運営元自身が器具を販売している。","動画で音・大きさ・扱い方を見比べる。購入前の試し挽きは店舗の案内を確認し、販売元の評価と独立した評価を区別する。","2026-12-16","provider_commercial"]
+["life-coffee-tools","暮らしと珈琲道具展","暮らしと珈琲","https://lifecoffee.base.shop/","比較・体験","coffee","ミルなどの比較動画と店舗での試用案内。運営元自身が器具を販売している。","動画で音・大きさ・扱い方を見比べる。購入前の試し挽きは店舗の案内を確認し、販売元の評価と独立した評価を区別する。","2026-12-16","provider_commercial"],
+["yamaha-classical-guitar-posture","クラシックギターの構え方","ヤマハ","https://www.yamaha.com/ja/musical_instrument_guide/classical_guitar/play/","入門","guitar","座る位置、足台、両手の使い方のメーカーによる解説。楽器販売元の資料。","試奏時に、楽器を支えるために肩や手首に無理な力が入らないかを確認する。","2026-12-16","provider_commercial"],
+["yamaha-classical-guitar-selection","クラシックギターの選び方","ヤマハ","https://www.yamaha.com/ja/musical_instrument_guide/classical_guitar/selection/","比較","guitar","ネックの形や手に持った感触、楽器店での選び方のメーカー解説。楽器販売元の資料。","同じ短いフレーズで何本か試奏し、音色だけでなく左手の感触や構えやすさを比べる。まだ弾けなければ店員に相談する。","2026-12-16","provider_commercial"]
 ].map(([id,name,provider,url,type,ids,description,next,checkedAt="2026-12-14",relationship="independent"])=>({id,name,provider,url,type,hobbyIds:ids.split(" "),description,next,checkedAt,relationship}));
 export const resourcesFor=id=>resources.filter(r=>r.hobbyIds.includes(id));

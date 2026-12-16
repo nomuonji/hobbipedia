@@ -255,6 +255,10 @@ try{
   const coffeeResources=page.locator('#resources .resource-card');
   assert.equal(await coffeeResources.count(),2);
   for(const card of await coffeeResources.all())assert.ok(await card.locator('.resource-disclosure').isVisible());
+  await page.goto(origin+'/hobbies/guitar/');
+  const guitarResources=page.locator('#resources .resource-card');
+  assert.equal(await guitarResources.count(),2);
+  for(const card of await guitarResources.all())assert.ok(await card.locator('.resource-disclosure').isVisible());
   await page.goto(origin+"/");
   await page.keyboard.press("Tab");assert.equal(await page.evaluate(()=>document.activeElement.className),"skip");
   await page.keyboard.press("Enter");assert.equal(await page.evaluate(()=>document.activeElement.id),"main");
