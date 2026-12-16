@@ -251,6 +251,10 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.goto(origin+"/hobbies/oldmaps/");
   assert.ok(await page.locator('#resources a[href="https://service.gsi.go.jp/map-photos/app/"]').isVisible());
+  await page.goto(origin+'/hobbies/coffee/');
+  const coffeeResources=page.locator('#resources .resource-card');
+  assert.equal(await coffeeResources.count(),2);
+  for(const card of await coffeeResources.all())assert.ok(await card.locator('.resource-disclosure').isVisible());
   await page.goto(origin+"/");
   await page.keyboard.press("Tab");assert.equal(await page.evaluate(()=>document.activeElement.className),"skip");
   await page.keyboard.press("Enter");assert.equal(await page.evaluate(()=>document.activeElement.id),"main");
