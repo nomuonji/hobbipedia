@@ -233,6 +233,10 @@ try{
   await page.goto(origin+"/");
   await page.locator(".issue-link").click();
   assert.equal(new URL(page.url()).pathname,"/guides/leaf-colours/");
+  await page.locator(".folio .leaf-photo").evaluate(img=>new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>reject(new Error("Leaf photo decode timed out after 5000ms")),5000);
+   img.decode().then(resolve,reject).finally(()=>clearTimeout(timer));
+  }),undefined,{timeout:5000});
   assert.equal(await page.locator(".folio .leaf-photo").evaluate(img=>img.naturalWidth>0),true);
   await page.locator(".folio a.btn").click();
   assert.ok(await page.locator(".opening").isVisible());
