@@ -259,6 +259,8 @@ try{
   const coffeeResources=page.locator('#resources .resource-card');
   assert.equal(await coffeeResources.count(),2);
   for(const card of await coffeeResources.all())assert.ok(await card.locator('.resource-disclosure').isVisible());
+  await page.goto(origin+'/equipment/coffee-dripper/');
+  const choice=page.locator('#coffee-choice');assert.ok(await choice.isVisible());assert.equal(await choice.locator('.purchase-stages > div').count(),3);assert.ok(await choice.getByText('杯数と実用容量は同じ指標ではありません。',{exact:false}).isVisible());assert.equal(await choice.locator('a[href^="https://shop.hariocorp.co.jp/"]').count(),3);assert.equal(await page.locator('.commercial-panel').count(),0);
   await page.goto(origin+'/hobbies/guitar/');
   const guitarResources=page.locator('#resources .resource-card');
   assert.equal(await guitarResources.count(),2);

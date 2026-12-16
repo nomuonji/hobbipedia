@@ -44,3 +44,5 @@ for(const h of catalog.hobbies){
 for(const html of pages.values())for(const [,path] of html.matchAll(/href="([^"]+)#town"/g)){
  assert.ok(pages.get(path)?.includes('id="town"'),"Broken map link "+path);
 }
+
+const coffeePage=pages.get("/equipment/coffee-dripper/");assert.ok(coffeePage);assert.match(coffeePage,/id="coffee-choice"/);for(const code of ["VDR-01-T","SSD-200-B","SSD-360-B"])assert.ok(coffeePage.includes(code));assert.match(coffeePage,/杯数と実用容量は同じ指標ではありません/);assert.ok(!coffeePage.includes('class="commercial-panel"'));for(const [path,html] of pages)if(path!=="/equipment/coffee-dripper/")assert.ok(!html.includes('id="coffee-choice"'),path);
