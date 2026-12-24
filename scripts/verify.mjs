@@ -2,6 +2,7 @@ import {readdir,readFile,stat} from "node:fs/promises";
 import {join,resolve,relative} from "node:path";
 import assert from "node:assert/strict";
 import {clusters} from "../data/editorial-plan.mjs";
+import {verifiedSitemapLastmod} from "./seo.mjs";
 const root=resolve("dist"),origin=(process.env.SITE_URL||"").replace(/\/$/,"");
 async function walk(dir){const entries=await readdir(dir,{withFileTypes:true});return(await Promise.all(entries.map(e=>e.isDirectory()?walk(join(dir,e.name)):[join(dir,e.name)]))).flat();}
 const files=(await walk(root)).filter(p=>p.endsWith(".html"));
@@ -24,7 +25,16 @@ for(const p of manifest){
  assert.equal(jsonld.length>0,p.indexed,p.path);
  for(const j of jsonld.filter(j=>j["@type"]==="BreadcrumbList"))for(const item of j.itemListElement)assert.ok(pages.has(item.item.slice(origin.length)),item.item);
 }
-if(origin){const sitemap=await readFile(join(root,"sitemap.xml"),"utf8");assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),indexed.sort());}
+if(origin){
+ const sitemap=await readFile(join(root,"sitemap.xml"),"utf8");
+ assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),indexed.sort());
+ const rows=[...sitemap.matchAll(/<url><loc>(.*?)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)];
+ assert.equal(rows.length,indexed.length,"sitemap rows");
+ const actual=rows.filter(m=>m[2]).map(m=>[m[1],m[2]]).sort();
+ const expected=manifest.filter(p=>p.indexed).map(p=>[origin+p.path,verifiedSitemapLastmod(p.path,pages.get(p.path),origin)]).filter(([,day])=>day).sort();
+ assert.deepEqual(actual,expected,"only exact verified versions have lastmod");
+ console.log("Verified sitemap lastmod:",JSON.stringify(actual),"undated:",rows.length-actual.length);
+}
 else assert.ok(!(await stat(join(root,"sitemap.xml")).catch(()=>null)));
 const queryOwners=new Map();
 for(const c of clusters){assert.equal(pages.has(c.url),c.status!=="planned",c.id);for(const q of c.queries){assert.ok(!queryOwners.has(q),q+" duplicate cluster");queryOwners.set(q,c.url);}for(const url of c.links)assert.ok(pages.has(url.split("?")[0]),c.id+" "+url);}

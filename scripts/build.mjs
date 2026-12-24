@@ -26,7 +26,7 @@ import {spaces,sessions} from "../data/profiles.mjs";
 import {tools as equipment,toolsFor} from "../data/tools.mjs";
 import {techniques,techniquesFor} from "../data/techniques.mjs";
 import {renderPlate} from "../data/plates.mjs";
-import {breadcrumbs,schemaFor,safeJson} from "./seo.mjs";
+import {breadcrumbs,schemaFor,safeJson,verifiedSitemapLastmod} from "./seo.mjs";
 import {clusters} from "../data/editorial-plan.mjs";
 import {resources,resourcesFor} from "../data/resources.mjs";
 import {features as guides} from "../data/features.mjs";
@@ -45,7 +45,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const cat=id=>categories.find(c=>c.id===id);
 const route=h=>"/hobbies/"+h.id+"/";
 const byId=id=>hobbies.find(h=>h.id===id);
-const urls=[],manifest=[];
+const urls=[],manifest=[],sitemapLastmod=new Map();
 const labels={"/people/":"六人の部屋",...Object.fromEntries(cast.map(c=>[c.url,c.name])),[story.url]:story.title,"/":"ホーム","/hobbies/":"趣味図鑑","/categories/":"ジャンル","/discover/":"趣味を探す","/start/":"体験プラン","/compare/":"趣味を比較","/guides/":"余暇の読みもの","/search/":"サイト内検索","/equipment/":"道具図鑑","/techniques/":"技法図鑑","/about/":"運営・編集方針","/privacy/":"プライバシー","/resources/":"学びの資料室",...Object.fromEntries(collections.map(g=>["/"+g.id+"/",g.name])),...Object.fromEntries(hobbies.map(h=>[route(h),h.name])),...Object.fromEntries(categories.map(c=>["/categories/"+c.id+"/",c.name])),...Object.fromEntries(equipment.map(t=>["/equipment/"+t.id+"/",t.name])),...Object.fromEntries(techniques.map(t=>["/techniques/"+t.id+"/",t.name])),...Object.fromEntries(guides.map(g=>["/guides/"+g.id+"/",g.title]))};
 delete labels["/categories/"]; // No phantom parent route.
 
@@ -66,7 +66,7 @@ function layout(path,title,description,body,{noindex=false,styles=[]}={}){
  manifest.push({path,title,description,indexed,canonical:origin?origin+path:null});
  return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' | 余暇図鑑</title><meta name="description" content="'+esc(description)+'"><meta name="robots" content="'+(indexed?"index,follow":"noindex,follow")+'">'+canonical+structured+'<meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'">'+(origin?'<meta property="og:url" content="'+origin+path+'">':"")+'<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v='+styleVersion+'" >'+extraStyles+analytics+'</head><body><a class="skip" href="#main">本文へ移動</a><header><div class="wrap head">'+brand+'<button type="button" class="size-switch" aria-pressed="false" hidden>文字を大きく</button><button class="menu-toggle" hidden aria-controls="primary secondary" aria-expanded="false">メニュー ＋</button>'+nav.replace('href="'+path+'"','href="'+path+'" aria-current="page"')+'</div>'+subnav.replace('href="'+path+'"','href="'+path+'" aria-current="page"')+'</header><main id="main" tabindex="-1">'+crumbNav+body+'</main>'+footer+'<script type="module" src="/assets/site.mjs"></script></body></html>';
 }
-async function page(path,title,desc,body,opt){const dir=join(root,path);await mkdir(dir,{recursive:true});await writeFile(join(dir,"index.html"),layout(path,title,desc,body,opt));}
+async function page(path,title,desc,body,opt){const dir=join(root,path);await mkdir(dir,{recursive:true});const html=layout(path,title,desc,body,opt);const day=verifiedSitemapLastmod(path,html,origin);if(day)sitemapLastmod.set(path,day);await writeFile(join(dir,"index.html"),html);}
 const crumb=(title)=>'<div class="crumb">'+link("/","ホーム")+' <span> / </span>'+esc(title)+'</div>';
 const intro=(eyebrow,title,desc)=>'<section class="intro wrap"><p class="eyebrow">'+esc(eyebrow)+'</p><h1>'+esc(title)+'</h1><p class="lead">'+esc(desc)+'</p></section>';
 const art=(c,large=false)=>'<div aria-hidden="true" class="art art-'+c.id+(large?" large":"")+'"><svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">'+motifs[c.id]+'<path d="M24 24h18m-18 0v18m352 174h-18m18 0v-18" fill="none" stroke="currentColor" opacity=".5"/></svg><span>'+c.no+' / FIELD NOTES</span></div>';
@@ -171,7 +171,7 @@ await page("/about/","運営・編集方針","余暇図鑑の目的、掲載基�
 await page("/privacy/","プライバシー","余暇図鑑のプライバシー方針。",intro("PRIVACY","プライバシー","会員登録を必要としないサイトです。")+'<article class="wrap prose reading"><h2>端末内の保存</h2><p>趣味の比較選択と体験リスト・感想を端末のローカルストレージに保存します。比較ページまたは体験リストから個別に消去できます。入力内容はサーバーに送信しません。</p><h2>外部サービス</h2><p>ホスティング事業者（Cloudflare）がアクセスログやアクセス解析情報を処理する場合があります。Google Analyticsを有効にしている場合、ページの閲覧状況・参照元等をサイト改善に利用し、GoogleがCookie等を用いて処理します。サイト内検索の入力内容、体験の感想・記録、URLのクエリ・フラグメントをGoogle Analyticsへの計測項目として送信しないよう設定します。広告向けパーソナライズは無効にします。Google Analyticsの停止方法は<a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer">Google Analyticsオプトアウト</a>をご確認ください。外部リンク先は各サービスの方針が適用されます。</p></article>');
 await writeFile(join(root,"404.html"),layout("/404.html","ページが見つかりません","指定のページが見つかりません。",intro("404","ページが見つかりません","URLを確認してください。")+'<div class="wrap section">'+link("/","ホームに戻る","btn primary")+'</div>',{noindex:true}));
 await writeFile(join(root,"robots.txt"),"User-agent: *\nAllow: /\n"+(origin?"Sitemap: "+origin+"/sitemap.xml\n":""));
-if(origin)await writeFile(join(root,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+esc(origin+u)+'</loc></url>').join("")+'</urlset>');
+if(origin)await writeFile(join(root,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+esc(origin+u)+'</loc>'+(sitemapLastmod.has(u)?'<lastmod>'+sitemapLastmod.get(u)+'</lastmod>':'')+'</url>').join("")+'</urlset>');
 await writeFile(join(root,"_headers"),"/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n/assets/*\n  Cache-Control: public, max-age=3600\n");
 await mkdir("reports",{recursive:true});
 await writeFile("reports/page-manifest.json",JSON.stringify(manifest,null,2));
