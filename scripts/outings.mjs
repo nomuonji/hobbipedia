@@ -17,7 +17,7 @@ const items=[
  [2,"walk","birdwatching","birdwalk","鳥の名前を知らないまま、探鳥会へ","双眼鏡を買う前に、近くの初心者向けの会を探してみる。集合場所と貸し出しの有無を先に確認。","wbsj-event","日本野鳥の会で探す"],
  [3,"home night","coins","coins","財布の中で一番の古株は？","同じ額面の硬貨を、年号を隠して古そうな順に並べる。いちばん擦れた一枚は、本当に最年長？","coins-museum","貨幣博物館をのぞく"],
  [4,"home hand","pottery","pottery","器を裏返すと、誰の仕事が見える？","食器棚から小鉢を三つ。底の輪の高さ、削り跡、釉薬が途切れたところを見比べてみる。","bunka","文化遺産オンラインで器を探す"],
- [5,"home night","classics","classics","寝る前に、百年前の短い夢を一つ","青空文庫で夏目漱石の『夢十夜』を探す。今夜は「第一夜」だけ。最後の一行から、冒頭に戻ってみる。","aozora","青空文庫を開く"],
+ [5,"home night","classics","classics","寝る前に、百年前の短い夢を一つ","青空文庫で夏目漱石の『夢十夜』を開く。今夜は「第一夜」だけ。最後の一行から、冒頭に戻ってみる。","aozora","青空文庫で「第一夜」を読む","cards/000148/files/799_14972.html"],
  [0,"home hand","calligraphy","calligraphy","一本の線を、三つの速さで","筆ペンを右へすっと引く。次はゆっくり、最後は途中で一度休む。線のどこに時間が残るでしょう。","bunka","書の作品を探す"],
  [1,"home night","local-history","classics","最寄り駅の、昔の呼び名","国立国会図書館で地元の市町村名と「案内」を組み合わせて検索。古い旅案内の目次から馴染みの地名を探します。","ndl-digital","古い旅案内を探す"],
  [2,"home walk","birdwatching","birdsong","鳴き声で、朝の一番乗りを探す","窓を開けて、最初に聞こえた声を口まねしてみる。次の声は屋根の上から？　それとも植え込みから？","wbsj-intro","観察の手引きを見る"],
@@ -26,14 +26,14 @@ const items=[
  [5,"night","astronomy","stars","星座より先に、一番明るい光を探す","日が暮れたら、空の明るい点をひとつ選ぶ。今月の星空案内を開いて、見えている方角と比べよう。","naoj","国立天文台の今月の空へ"]
 ];
 const filters=[["all","おまかせ"],["home","家で少し"],["walk","散歩のついで"],["hand","手仕事"],["night","今夜"]];
-function card([who,tags,id,photo,title,body,source,action],i){
+function card([who,tags,id,photo,title,body,source,action,sourcePath],i){
  const resource=resources.find(r=>r.id===source);
  const hobby=hobbies.find(h=>h.id===id);
  if(!hobby||!cast[who]||(source&&!resource?.hobbyIds.includes(id)))throw Error("Invalid outing "+title);
  return `<article data-host="${who}" data-tags="${tags}" data-index="${i}">
  <img width="412" height="412" src="/photos/${photo}.webp" alt="" loading="lazy">
  <div><div class="byline tone${who}"><a href="${cast[who].url}">${cast[who].name}</a> · ${hobby.name}</div><h2>${title}</h2><p>${body}</p>
- ${resource?`<a href="${resource.url}" rel="noopener noreferrer">${action} ↗</a>`:""}
+ ${resource?`<a href="${sourcePath?new URL(sourcePath,resource.url).href:resource.url}" rel="noopener noreferrer">${action} ↗</a>`:""}
  ${id==="coins"?'<a href="/guides/showa-coin-catalog/">昭和の硬貨を見分ける図鑑 →</a>':""}${source==="gsi-maps"&&photo==="walking"?'<a href="/guides/historical-aerial-photos/">航空写真の読み方と実例 →</a>':""}<a href="/hobbies/${id}/">${hobby.name}の楽しみ方 →</a></div></article>`;
 }
 export const outings=`<section class="wrap outings" aria-label="今日のおすすめ">
